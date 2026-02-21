@@ -1,7 +1,17 @@
 {
   "name": "ePelajar KK Kulim - Portal Pelajar Kolej Komuniti",
+  "short_name": "ePelajar",
   "description": "Portal sehenti untuk pelajar Kolej Komuniti Kulim mengakses sistem akademik, borang, aktiviti dan hebahan terkini.",
-  "requestFramePermissions": [
-    "microphone"
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
