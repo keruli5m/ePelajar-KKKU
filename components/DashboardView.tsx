@@ -12,7 +12,8 @@ import {
   Clock,
   MapPin,
   Sparkles,
-  ArrowRight
+  ArrowRight,
+  RotateCw
 } from 'lucide-react';
 
 interface Props {
@@ -20,16 +21,18 @@ interface Props {
   notes: any[];
   onViewChange: (view: View) => void;
   activities: Activity[];
-  sessionText: string;
   announcements: Announcement[];
   importantDates: ImportantDate[];
+  onRefresh: () => void;
+  isRefreshing: boolean;
 }
 
 const DashboardView: React.FC<Props> = ({
   activities,
-  sessionText,
   announcements,
   importantDates,
+  onRefresh,
+  isRefreshing
 }) => {
   // Selection/Detail States
   const [selectedAnnouncement, setSelectedAnnouncement] = useState<Announcement | null>(null);
@@ -45,7 +48,13 @@ const DashboardView: React.FC<Props> = ({
 
   const formatDisplayDate = (dateStr: string) => {
     if (!dateStr) return '';
+    // If it looks like a range or has text that isn't a standard date format, return as is
+    if (dateStr.includes(' - ') || dateStr.includes('–')) return dateStr;
+
     const date = new Date(dateStr);
+    // Check if date is valid
+    if (isNaN(date.getTime())) return dateStr;
+
     const months = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogos', 'Sep', 'Okt', 'Nov', 'Dis'];
     const day = getMalayDay(dateStr);
     return `${day}, ${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
@@ -75,8 +84,16 @@ const DashboardView: React.FC<Props> = ({
                     <div 
                       className="flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-widest transition-all border backdrop-blur-md bg-white/10 text-indigo-200 border-white/20"
                     >
-                      SESI: {sessionText}
+                      SESI II 2025/2026
                     </div>
+                    <button 
+                      onClick={onRefresh}
+                      disabled={isRefreshing}
+                      className="p-2.5 rounded-full bg-white/10 text-indigo-200 border border-white/20 hover:bg-white/20 transition-all active:scale-95"
+                      title="Refresh Data"
+                    >
+                      <RotateCw size={14} className={isRefreshing ? 'animate-spin' : ''} />
+                    </button>
                 </div>
               </div>
             </div>
@@ -114,7 +131,7 @@ const DashboardView: React.FC<Props> = ({
                     <div className="flex-1 p-6">
                       <div className="flex items-center gap-3 mb-2">
                         <span className="px-2 py-0.5 rounded-md text-[9px] font-black bg-slate-100 text-slate-600 uppercase">{ann.category}</span>
-                        <div className="text-xs text-slate-400 font-bold">{ann.date.includes('-') ? formatDisplayDate(ann.date) : ann.date}</div>
+                        <div className="text-xs text-slate-400 font-bold">{formatDisplayDate(ann.date)}</div>
                       </div>
                       <h4 className="font-bold text-slate-900 group-hover:text-indigo-600 truncate">{ann.title}</h4>
                     </div>
