@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { HashRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
 import { 
@@ -21,6 +20,22 @@ import BantuanView from './components/BantuanView';
 import ActivitiesView from './components/ActivitiesView';
 import DirectoryView from './components/DirectoryView';
 import NoticeBoardView from './components/NoticeBoardView';
+
+// --- FUNGSI BARU: TUKAR CSV KE ARRAY ---
+const parseCSV = (text: string) => {
+  const lines = text.split('\n').filter(line => line.trim() !== '');
+  if (lines.length === 0) return [];
+  
+  const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+  return lines.slice(1).map((line, index) => {
+    const data = line.split(',').map(d => d.trim());
+    const obj: any = { id: String(index + 1) };
+    headers.forEach((header, i) => {
+      obj[header] = data[i] || '';
+    });
+    return obj;
+  });
+};
 
 interface NavigationProps {
   isSidebarOpen: boolean;
@@ -107,25 +122,48 @@ const App: React.FC = () => {
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [importantDates, setImportantDates] = useState<ImportantDate[]>([]);
 
+  // --- LOGIK BARU: TARIK DATA DARI GOOGLE SHEETS ---
   useEffect(() => {
-    const savedActs = localStorage.getItem('kk_activities_v3');
-    const initialActs = savedActs ? JSON.parse(savedActs) : [
-      { id: '1', title: 'Bengkel Resume & Kerjaya', date: '12 Mac 2026', time: '9:00 AM - 1:00 PM', location: 'Bilik Seminar 1', description: 'Persediaan kerjaya.' },
-      { id: '2', title: 'Pertandingan Inovasi Pelajar', date: '20 April 2026', time: '8:30 AM - 5:00 PM', location: 'Dewan Utama', description: 'Platform kreativiti.' },
-      { id: '3', title: "Ceramah Ihya' Ramadan", date: '5 Mac 2026', time: '10:00 AM - 12:00 PM', location: 'Bilik Persidangan', description: "Ceramah Ihya’ Ramadan di Kolej Komuniti Kulim merupakan satu program pengisian rohani yang diadakan sempena bulan Ramadan bagi menyemarakkan suasana ibadah dan meningkatkan kesedaran spiritual dalam kalangan warga kolej. Program ini bertujuan menghayati hikmah Ramadan melalui perkongsian ilmu berkaitan puasa, akhlak, keikhlasan, pengurusan masa, serta pembentukan sahsiah diri sebagai pelajar dan penjawat awam." }
-    ];
-    setActivities(initialActs);
-    localStorage.setItem('kk_activities_v3', JSON.stringify(initialActs));
-    
-    const savedAnn = localStorage.getItem('kk_announcements');
-    const initialAnn = savedAnn ? JSON.parse(savedAnn) : [
-      { id: '1', title: 'Pendaftaran Kursus', date: '15 Mac 2024', category: 'AKADEMIK', content: 'Sila daftar.' }
-    ];
-    setAnnouncements(initialAnn);
+    const fetchLiveDetails = async () => {
+      try {
+        const urlHebahan = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSPWN-2m2uVb53ty4YaUJFCgBq5vzi1zBmXvREspuWlan3FudxTjxP1DvqcNSytiGN30baD-v2t8qzn/pub?gid=0&single=true&output=csv";
+        const urlAktiviti = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSPWN-2m2uVb53ty4YaUJFCgBq5vzi1zBmXvREspuWlan3FudxTjxP1DvqcNSytiGN30baD-v2t8qzn/pub?gid=513107008&single=true&output=csv";
 
-    // Update key to kk_dates_v2 to force refresh for existing users
-    const savedDates = localStorage.getItem('kk_dates_v2');
-    const initialDates = savedDates ? JSON.parse(savedDates) : [
+        const [resH, resA] = await Promise.all([fetch(urlHebahan), fetch(urlAktiviti)]);
+        const [textH, textA] = await Promise.all([resH.text(), resA.text()]);
+
+        // Proses Hebahan (Tukar kolom 'tajuk' jadi 'title' dan 'deskripsi' jadi 'content')
+        const rawHebahan = parseCSV(textH);
+        const mappedHebahan = rawHebahan.map(h => ({
+          id: h.id,
+          title: h.tajuk || 'Hebahan',
+          date: h.tarikh || '',
+          category: 'HEBAHAN',
+          content: h.deskripsi || ''
+        }));
+        setAnnouncements(mappedHebahan);
+
+        // Proses Aktiviti (Tukar 'program' jadi 'title')
+        const rawAktiviti = parseCSV(textA);
+        const mappedAktiviti = rawAktiviti.map(a => ({
+          id: a.id,
+          title: a.program || 'Aktiviti',
+          date: a.tarikh || '',
+          time: a.waktu || '',
+          location: a.lokasi || 'Kolej Komuniti Kulim',
+          description: a.deskripsi || ''
+        }));
+        setActivities(mappedAktiviti);
+
+      } catch (error) {
+        console.error("Gagal menarik data dari Sheets:", error);
+      }
+    };
+
+    fetchLiveDetails();
+
+    // Data Tarikh Penting (Kekal manual buat masa ni)
+    const initialDates = [
       { id: '1', label: 'Pendaftaran Pelajar Baharu', date: '4 Jan 2026' },
       { id: '2', label: 'Mula Kuliah Sesi II', date: '11 Jan 2026' },
       { id: '3', label: 'Cuti Pertengahan Semester', date: '22 - 28 Mac 2026' },
@@ -133,7 +171,6 @@ const App: React.FC = () => {
       { id: '5', label: 'Cuti Akhir Semester', date: 'Mula 17 Mei 2026' },
     ];
     setImportantDates(initialDates);
-    localStorage.setItem('kk_dates_v2', JSON.stringify(initialDates));
 
     if (window.innerWidth < 1024) setIsSidebarOpen(false);
   }, []);
@@ -147,10 +184,7 @@ const App: React.FC = () => {
         />
         <main className="flex-1 flex flex-col min-w-0 bg-slate-50 overflow-hidden">
           
-          {/* HEADER */}
           <header className="h-20 bg-white border-b border-slate-200 px-4 lg:px-8 flex items-center justify-between shrink-0 z-40 relative w-full">
-            
-            {/* KIRI: Toggle Sidebar */}
             <div className="flex items-center justify-start w-14">
               <button 
                 onClick={() => setIsSidebarOpen(!isSidebarOpen)}
@@ -161,13 +195,11 @@ const App: React.FC = () => {
               </button>
             </div>
             
-            {/* TENGAH: Teks Identiti Sistem */}
             <div className="flex-1 flex flex-col items-center justify-center text-center min-w-0 px-2">
               <span className="text-sm md:text-base font-black text-indigo-600 tracking-tight leading-tight uppercase whitespace-nowrap">SISTEM E-PELAJAR</span>
               <span className="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-0.5 whitespace-nowrap">Kolej Komuniti Kulim</span>
             </div>
 
-            {/* KANAN: Kosong */}
             <div className="flex justify-end w-14">
             </div>
           </header>
