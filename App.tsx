@@ -75,21 +75,56 @@ const App: React.FC = () => {
     { id: '5', label: 'Cuti Akhir Semester', date: 'Mula 17 Mei 2026' },
   ]);
 
-  useEffect(() => {
+useEffect(() => {
     const fetchData = async () => {
       try {
-        const urlH = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSPWN-2m2uVb53ty4YaUJFCgBq5vzi1zBmXvREspuWlan3FudxTjxP1DvqcNSytiGN30baD-v2t8qzn/pub?gid=0&single=true&output=csv";
-        const urlA = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSPWN-2m2uVb53ty4YaUJFCgBq5vzi1zBmXvREspuWlan3FudxTjxP1DvqcNSytiGN30baD-v2t8qzn/pub?gid=513107008&single=true&output=csv";
-        const [resH, resA] = await Promise.all([fetch(urlH, { cache: 'no-cache' }), fetch(urlA, { cache: 'no-cache' })]);
+        // Kita tambah timestamp di hujung link untuk paksa Google bagi data paling segar (bypass cache)
+        const timestamp = new Date().getTime();
+        const urlH = `https://docs.google.com/spreadsheets/d/e/2PACX-1vSPWN-2m2uVb53ty4YaUJFCgBq5vzi1zBmXvREspuWlan3FudxTjxP1DvqcNSytiGN30baD-v2t8qzn/pub?gid=0&single=true&output=csv&t=${timestamp}`;
+        const urlA = `https://docs.google.com/spreadsheets/d/e/2PACX-1vSPWN-2m2uVb53ty4YaUJFCgBq5vzi1zBmXvREspuWlan3FudxTjxP1DvqcNSytiGN30baD-v2t8qzn/pub?gid=513107008&single=true&output=csv&t=${timestamp}`;
+
+        const [resH, resA] = await Promise.all([
+          fetch(urlH),
+          fetch(urlA)
+        ]);
+
+        if (!resH.ok || !resA.ok) throw new Error("Gagal akses Google Sheets");
+
         const textH = await resH.text();
         const textA = await resA.text();
 
-        setAnnouncements(parseCSV(textH).map(h => ({ id: h.id, title: h.tajuk || 'Hebahan', date: h.tarikh || '', category: 'UMUM', content: h.deskripsi || '' })));
-        setActivities(parseCSV(textA).map(a => ({ id: a.id, title: a.program || 'Aktiviti', date: a.tarikh || '', time: a.waktu || '', location: 'KK Kulim', description: a.deskripsi || '' })));
-      } catch (e) { console.error("Error", e); }
+        // Debug: Kita hantar data ke console untuk pastikan data sampai
+        console.log("Hebahan Raw:", textH);
+        console.log("Aktiviti Raw:", textA);
+
+        const dataH = parseCSV(textH);
+        const dataA = parseCSV(textA);
+
+        if (dataH.length > 0) {
+          setAnnouncements(dataH.map(h => ({
+            id: h.id || Math.random().toString(),
+            title: h.tajuk || 'Tiada Tajuk',
+            date: h.tarikh || '',
+            category: 'UMUM',
+            content: h.deskripsi || ''
+          })));
+        }
+
+        if (dataA.length > 0) {
+          setActivities(dataA.map(a => ({
+            id: a.id || Math.random().toString(),
+            title: a.program || 'Aktiviti',
+            date: a.tarikh || '',
+            time: a.waktu || '',
+            location: 'KK Kulim',
+            description: a.deskripsi || ''
+          })));
+        }
+      } catch (e) {
+        console.error("Error tarik data:", e);
+      }
     };
     fetchData();
-    if (window.innerWidth < 1024) setIsSidebarOpen(false);
   }, []);
 
   return (
