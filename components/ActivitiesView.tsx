@@ -6,7 +6,8 @@ import {
   Search, 
   Clock, 
   MapPin, 
-  Sparkles
+  Sparkles,
+  Calendar
 } from 'lucide-react';
 
 interface Props {
@@ -44,6 +45,7 @@ const ActivitiesView: React.FC<Props> = ({ activities }) => {
                 <div className="p-4 bg-amber-50 text-amber-600 rounded-2xl w-fit mb-6 group-hover:bg-amber-500 group-hover:text-white transition-colors shadow-sm"><Sparkles size={24} /></div>
                 <h3 className="text-xl md:text-2xl font-black text-slate-900 mb-6 leading-tight group-hover:text-amber-600 transition-colors">{activity.title}</h3>
                 <div className="space-y-3 pt-6 border-t border-slate-50 font-bold text-slate-500 text-[10px] md:text-sm uppercase tracking-widest">
+                  {activity.date && <div className="flex items-center gap-3"><Calendar size={16} className="text-amber-500" /> <span className="text-amber-600/70">{activity.date}</span></div>}
                   <div className="flex items-center gap-3"><Clock size={16} className="text-amber-500" /> <span className="text-amber-600/70">{activity.time}</span></div>
                   <div className="flex items-center gap-3"><MapPin size={16} className="text-amber-500" /> <span className="text-amber-600/70 line-clamp-1">{activity.location}</span></div>
                 </div>

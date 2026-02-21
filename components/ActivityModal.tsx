@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { X, Clock, MapPin, Sparkles, Info } from 'lucide-react';
+import { X, Clock, MapPin, Sparkles, Info, Calendar } from 'lucide-react';
 import { Activity } from '../types';
 
 interface ActivityModalProps {
@@ -35,7 +35,18 @@ const ActivityModal: React.FC<ActivityModalProps> = ({ activity, onClose }) => {
         {/* Content Section */}
         <div className="p-8 md:p-12 bg-white overflow-y-auto flex-1 space-y-8 no-scrollbar">
           {/* Quick Info Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-6">
+            {activity.date && (
+              <div className="flex items-center gap-4 p-4 bg-amber-50 rounded-2xl border border-amber-100/50">
+                <div className="p-3 bg-white text-amber-600 rounded-xl shadow-sm">
+                  <Calendar size={20} />
+                </div>
+                <div className="space-y-0.5">
+                  <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Tarikh Program</p>
+                  <p className="font-bold text-slate-900 text-sm md:text-base">{activity.date}</p>
+                </div>
+              </div>
+            )}
             <div className="flex items-center gap-4 p-4 bg-amber-50 rounded-2xl border border-amber-100/50">
               <div className="p-3 bg-white text-amber-600 rounded-xl shadow-sm">
                 <Clock size={20} />
