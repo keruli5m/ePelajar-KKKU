@@ -209,8 +209,15 @@ const App: React.FC = () => {
     setActivities(initialActs);
     localStorage.setItem('kk_activities_v5', JSON.stringify(initialActs));
     
-    const savedAnn = localStorage.getItem('kk_announcements_v3');
+    const savedAnn = localStorage.getItem('kk_announcements_v4');
     const initialAnn = savedAnn ? JSON.parse(savedAnn) : [
+      { 
+        id: '2', 
+        title: "Tatacara pemakaian pelajar kekal", 
+        date: '23 Feb 2026', 
+        category: 'HEP', 
+        content: "Tatacara pemakaian pelajar kekal walaupun cuaca panas di bulan Ramadan" 
+      },
       { 
         id: '1', 
         title: "Kuliah PdP 'Online' Sempena Tahun Baru Cina 2026", 
@@ -220,7 +227,7 @@ const App: React.FC = () => {
       }
     ];
     setAnnouncements(initialAnn);
-    localStorage.setItem('kk_announcements_v3', JSON.stringify(initialAnn));
+    localStorage.setItem('kk_announcements_v4', JSON.stringify(initialAnn));
 
     if (window.innerWidth < 1024) setIsSidebarOpen(false);
   }, []);
