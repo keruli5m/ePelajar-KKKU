@@ -23,15 +23,18 @@ import NoticeBoardView from './components/NoticeBoardView';
 
 // --- FUNGSI BARU: TUKAR CSV KE ARRAY ---
 const parseCSV = (text: string) => {
-  const lines = text.split('\n').filter(line => line.trim() !== '');
-  if (lines.length === 0) return [];
-  
+  const lines = text.split('\n').map(line => line.trim()).filter(line => line !== '');
+  if (lines.length < 2) return [];
+
   const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+  
   return lines.slice(1).map((line, index) => {
-    const data = line.split(',').map(d => d.trim());
+    // Guna regex untuk elakkan masalah komma dalam ayat
+    const data = line.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || line.split(',');
     const obj: any = { id: String(index + 1) };
     headers.forEach((header, i) => {
-      obj[header] = data[i] || '';
+      let value = data[i] ? data[i].replace(/^"|"$/g, '').trim() : '';
+      obj[header] = value;
     });
     return obj;
   });
