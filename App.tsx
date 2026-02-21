@@ -108,12 +108,14 @@ const App: React.FC = () => {
   const [importantDates, setImportantDates] = useState<ImportantDate[]>([]);
 
   useEffect(() => {
-    const savedActs = localStorage.getItem('kk_activities');
+    const savedActs = localStorage.getItem('kk_activities_v2');
     const initialActs = savedActs ? JSON.parse(savedActs) : [
       { id: '1', title: 'Bengkel Resume & Kerjaya', time: '9:00 AM - 1:00 PM', location: 'Bilik Seminar 1', description: 'Persediaan kerjaya.' },
-      { id: '2', title: 'Pertandingan Inovasi Pelajar', time: '8:30 AM - 5:00 PM', location: 'Dewan Utama', description: 'Platform kreativiti.' }
+      { id: '2', title: 'Pertandingan Inovasi Pelajar', time: '8:30 AM - 5:00 PM', location: 'Dewan Utama', description: 'Platform kreativiti.' },
+      { id: '3', title: "Ceramah Ihya' Ramadan", time: '10:00 AM - 12:00 PM', location: 'Bilik Persidangan', description: "Ceramah Ihya’ Ramadan di Kolej Komuniti Kulim merupakan satu program pengisian rohani yang diadakan sempena bulan Ramadan bagi menyemarakkan suasana ibadah dan meningkatkan kesedaran spiritual dalam kalangan warga kolej. Program ini bertujuan menghayati hikmah Ramadan melalui perkongsian ilmu berkaitan puasa, akhlak, keikhlasan, pengurusan masa, serta pembentukan sahsiah diri sebagai pelajar dan penjawat awam." }
     ];
     setActivities(initialActs);
+    localStorage.setItem('kk_activities_v2', JSON.stringify(initialActs));
     
     const savedAnn = localStorage.getItem('kk_announcements');
     const initialAnn = savedAnn ? JSON.parse(savedAnn) : [
