@@ -77,53 +77,55 @@ const App: React.FC = () => {
 
 useEffect(() => {
     const fetchData = async () => {
-      try {
-        // Kita tambah timestamp di hujung link untuk paksa Google bagi data paling segar (bypass cache)
-        const timestamp = new Date().getTime();
-        const urlH = `https://docs.google.com/spreadsheets/d/e/2PACX-1vSPWN-2m2uVb53ty4YaUJFCgBq5vzi1zBmXvREspuWlan3FudxTjxP1DvqcNSytiGN30baD-v2t8qzn/pub?gid=0&single=true&output=csv&t=${timestamp}`;
-        const urlA = `https://docs.google.com/spreadsheets/d/e/2PACX-1vSPWN-2m2uVb53ty4YaUJFCgBq5vzi1zBmXvREspuWlan3FudxTjxP1DvqcNSytiGN30baD-v2t8qzn/pub?gid=513107008&single=true&output=csv&t=${timestamp}`;
+      // @ts-ignore (Guna PapaParse dari CDN)
+      const Papa = window.Papa;
 
-        const [resH, resA] = await Promise.all([
-          fetch(urlH),
-          fetch(urlA)
+      const urlH = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSPWN-2m2uVb53ty4YaUJFCgBq5vzi1zBmXvREspuWlan3FudxTjxP1DvqcNSytiGN30baD-v2t8qzn/pub?gid=0&single=true&output=csv";
+      const urlA = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSPWN-2m2uVb53ty4YaUJFCgBq5vzi1zBmXvREspuWlan3FudxTjxP1DvqcNSytiGN30baD-v2t8qzn/pub?gid=513107008&single=true&output=csv";
+
+      const loadSheet = (url: string) => {
+        return new Promise((resolve) => {
+          Papa.parse(url, {
+            download: true,
+            header: true,
+            skipEmptyLines: true,
+            complete: (results: any) => resolve(results.data),
+            error: () => resolve([])
+          });
+        });
+      };
+
+      try {
+        const [dataH, dataA]: any = await Promise.all([
+          loadSheet(urlH),
+          loadSheet(urlA)
         ]);
 
-        if (!resH.ok || !resA.ok) throw new Error("Gagal akses Google Sheets");
-
-        const textH = await resH.text();
-        const textA = await resA.text();
-
-        // Debug: Kita hantar data ke console untuk pastikan data sampai
-        console.log("Hebahan Raw:", textH);
-        console.log("Aktiviti Raw:", textA);
-
-        const dataH = parseCSV(textH);
-        const dataA = parseCSV(textA);
-
         if (dataH.length > 0) {
-          setAnnouncements(dataH.map(h => ({
-            id: h.id || Math.random().toString(),
-            title: h.tajuk || 'Tiada Tajuk',
-            date: h.tarikh || '',
+          setAnnouncements(dataH.map((h: any) => ({
+            id: Math.random().toString(),
+            title: h.tajuk || h.Tajuk || 'Hebahan',
+            date: h.tarikh || h.Tarikh || '',
             category: 'UMUM',
-            content: h.deskripsi || ''
+            content: h.deskripsi || h.Deskripsi || ''
           })));
         }
 
         if (dataA.length > 0) {
-          setActivities(dataA.map(a => ({
-            id: a.id || Math.random().toString(),
-            title: a.program || 'Aktiviti',
-            date: a.tarikh || '',
-            time: a.waktu || '',
-            location: 'KK Kulim',
-            description: a.deskripsi || ''
+          setActivities(dataA.map((a: any) => ({
+            id: Math.random().toString(),
+            title: a.program || a.Program || 'Aktiviti',
+            date: a.tarikh || a.Tarikh || '',
+            time: a.waktu || a.Waktu || '',
+            location: 'Kolej Komuniti Kulim',
+            description: a.deskripsi || a.Deskripsi || ''
           })));
         }
       } catch (e) {
-        console.error("Error tarik data:", e);
+        console.error("Gagal muat data", e);
       }
     };
+
     fetchData();
   }, []);
 
