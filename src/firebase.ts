@@ -3,12 +3,12 @@ import { getFirestore } from 'firebase/firestore';
 import { getMessaging, getToken, onMessage } from 'firebase/messaging';
 
 const firebaseConfig = {
-  apiKey: "GANTI_DENGAN_API_KEY_KAMU",
+  apiKey: "AIzaSyDlvRXTHNjpo84ScgkFF4RvHUAhvy9E87Q",
   authDomain: "epelajar-kkkulim.firebaseapp.com",
   projectId: "epelajar-kkkulim",
   storageBucket: "epelajar-kkkulim.firebasestorage.app",
-  messagingSenderId: "GANTI_DENGAN_SENDER_ID",
-  appId: "GANTI_DENGAN_APP_ID"
+  messagingSenderId: "3586393659",
+  appId: "1:3586393659:web:d911ae64c49ed4be147e1e"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -18,7 +18,7 @@ export const messaging = getMessaging(app);
 export const requestNotificationPermission = async () => {
   try {
     const token = await getToken(messaging, {
-      vapidKey: 'GANTI_DENGAN_VAPID_KEY_KAMU'
+      vapidKey: 'BKXgHu3lthRYLvJ39GEjiLGLfHx1b9snSiMtVbmhQrreEENV2G2XKXVjjrZkm-IsuWV_WqHWIK56t4aviRXqe-U'
     });
     if (token) {
       console.log('FCM Token:', token);
