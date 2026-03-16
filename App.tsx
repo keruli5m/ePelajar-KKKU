@@ -23,6 +23,7 @@ import BantuanView from './components/BantuanView';
 import ActivitiesView from './components/ActivitiesView';
 import DirectoryView from './components/DirectoryView';
 import NoticeBoardView from './components/NoticeBoardView';
+import AdminPanel from './AdminPanel';
 
 interface NavigationProps {
   isSidebarOpen: boolean;
@@ -116,15 +117,12 @@ const App: React.FC = () => {
   ];
 
   useEffect(() => {
-    // Request notification permission
     requestNotificationPermission();
 
-    // Listen for foreground notifications
     onMessageListener().then((payload: any) => {
       alert(`🔔 ${payload.notification.title}\n${payload.notification.body}`);
     });
 
-    // Listen Firestore - Hebahan
     const annQuery = query(collection(db, 'hebahan'), orderBy('date', 'desc'));
     const unsubAnn = onSnapshot(annQuery, (snapshot) => {
       const data = snapshot.docs.map(doc => ({
@@ -137,7 +135,6 @@ const App: React.FC = () => {
       setAnnouncements(data);
     });
 
-    // Listen Firestore - Aktiviti
     const actQuery = query(collection(db, 'aktiviti'), orderBy('date', 'desc'));
     const unsubAct = onSnapshot(actQuery, (snapshot) => {
       const data = snapshot.docs.map(doc => ({
@@ -162,56 +159,63 @@ const App: React.FC = () => {
   return (
     <Router>
       <div className="flex h-screen overflow-hidden">
-        <Navigation 
-          isSidebarOpen={isSidebarOpen} 
-          setIsSidebarOpen={setIsSidebarOpen} 
-        />
-        <main className="flex-1 flex flex-col min-w-0 bg-slate-50 overflow-hidden">
-          <header className="h-20 bg-white border-b border-slate-200 px-4 lg:px-8 flex items-center justify-between shrink-0 z-40 relative w-full">
-            <div className="flex items-center justify-start w-14">
-              <button 
-                onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-                className="p-3 text-slate-500 hover:bg-slate-100 rounded-xl transition-all active:scale-95"
-                aria-label="Menu"
-              >
-                <Menu size={28} />
-              </button>
-            </div>
-            <div className="flex-1 flex flex-col items-center justify-center text-center min-w-0 px-2">
-              <span className="text-sm md:text-base font-black text-indigo-600 tracking-tight leading-tight uppercase whitespace-nowrap">SISTEM E-PELAJAR</span>
-              <span className="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-0.5 whitespace-nowrap">Kolej Komuniti Kulim</span>
-            </div>
-            <div className="flex items-center gap-2 w-14 justify-end">
-              <button
-                onClick={() => setIsRefreshing(r => !r)}
-                className="p-2 text-slate-400 hover:bg-slate-100 rounded-xl transition-all"
-              >
-                <RotateCw size={18} className={isRefreshing ? 'animate-spin' : ''} />
-              </button>
-            </div>
-          </header>
+        <Routes>
+          <Route path="/admin" element={<AdminPanel />} />
+          <Route path="*" element={
+            <>
+              <Navigation 
+                isSidebarOpen={isSidebarOpen} 
+                setIsSidebarOpen={setIsSidebarOpen} 
+              />
+              <main className="flex-1 flex flex-col min-w-0 bg-slate-50 overflow-hidden">
+                <header className="h-20 bg-white border-b border-slate-200 px-4 lg:px-8 flex items-center justify-between shrink-0 z-40 relative w-full">
+                  <div className="flex items-center justify-start w-14">
+                    <button 
+                      onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+                      className="p-3 text-slate-500 hover:bg-slate-100 rounded-xl transition-all active:scale-95"
+                      aria-label="Menu"
+                    >
+                      <Menu size={28} />
+                    </button>
+                  </div>
+                  <div className="flex-1 flex flex-col items-center justify-center text-center min-w-0 px-2">
+                    <span className="text-sm md:text-base font-black text-indigo-600 tracking-tight leading-tight uppercase whitespace-nowrap">SISTEM E-PELAJAR</span>
+                    <span className="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-0.5 whitespace-nowrap">Kolej Komuniti Kulim</span>
+                  </div>
+                  <div className="flex items-center gap-2 w-14 justify-end">
+                    <button
+                      onClick={() => setIsRefreshing(r => !r)}
+                      className="p-2 text-slate-400 hover:bg-slate-100 rounded-xl transition-all"
+                    >
+                      <RotateCw size={18} className={isRefreshing ? 'animate-spin' : ''} />
+                    </button>
+                  </div>
+                </header>
 
-          <div className="flex-1 overflow-y-auto no-scrollbar">
-            <Routes>
-              <Route path="/" element={
-                <DashboardView 
-                  tasks={[]} notes={[]} onViewChange={() => {}} 
-                  activities={activities}
-                  announcements={announcements}
-                  importantDates={importantDates}
-                  onRefresh={() => {}}
-                  isRefreshing={isRefreshing}
-                />
-              } />
-              <Route path="/akademik" element={<div className="p-4 lg:p-8"><AcademicView /></div>} />
-              <Route path="/aktiviti" element={<ActivitiesView activities={activities} />} />
-              <Route path="/direktori" element={<DirectoryView />} />
-              <Route path="/borang" element={<div className="p-4 lg:p-8"><FormsView /></div>} />
-              <Route path="/bantuan" element={<div className="p-4 lg:p-8"><BantuanView /></div>} />
-              <Route path="/papan-kenyataan" element={<NoticeBoardView announcements={announcements} />} />
-            </Routes>
-          </div>
-        </main>
+                <div className="flex-1 overflow-y-auto no-scrollbar">
+                  <Routes>
+                    <Route path="/" element={
+                      <DashboardView 
+                        tasks={[]} notes={[]} onViewChange={() => {}} 
+                        activities={activities}
+                        announcements={announcements}
+                        importantDates={importantDates}
+                        onRefresh={() => {}}
+                        isRefreshing={isRefreshing}
+                      />
+                    } />
+                    <Route path="/akademik" element={<div className="p-4 lg:p-8"><AcademicView /></div>} />
+                    <Route path="/aktiviti" element={<ActivitiesView activities={activities} />} />
+                    <Route path="/direktori" element={<DirectoryView />} />
+                    <Route path="/borang" element={<div className="p-4 lg:p-8"><FormsView /></div>} />
+                    <Route path="/bantuan" element={<div className="p-4 lg:p-8"><BantuanView /></div>} />
+                    <Route path="/papan-kenyataan" element={<NoticeBoardView announcements={announcements} />} />
+                  </Routes>
+                </div>
+              </main>
+            </>
+          } />
+        </Routes>
       </div>
     </Router>
   );
