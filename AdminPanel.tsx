@@ -7,7 +7,7 @@ import {
 import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, User } from 'firebase/auth';
 import { Trash2, Pencil, Plus, LogOut, X, Check } from 'lucide-react';
 
-const ADMIN_EMAILS = ['GANTI_DENGAN_EMAIL_ADMIN'];
+const ADMIN_EMAILS = ['kystealthx@gmail.com'];
 
 const auth = getAuth();
 const provider = new GoogleAuthProvider();
