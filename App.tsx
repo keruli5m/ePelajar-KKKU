@@ -10,7 +10,6 @@ import {
   Menu,
   X,
   GraduationCap,
-  RotateCw
 } from 'lucide-react';
 
 import { collection, onSnapshot, query, orderBy } from 'firebase/firestore';
@@ -106,7 +105,7 @@ const App: React.FC = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [activities, setActivities] = useState<Activity[]>([]);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
-  const [isRefreshing, setIsRefreshing] = useState(false);
+  const [notifStatus, setNotifStatus] = useState<'default' | 'granted' | 'denied'>('default');
 
   const importantDates: ImportantDate[] = [
     { id: '1', label: 'Pendaftaran Pelajar Baharu', date: '4 Jan 2026' },
@@ -116,13 +115,23 @@ const App: React.FC = () => {
     { id: '5', label: 'Cuti Akhir Semester', date: 'Mula 17 Mei 2026' },
   ];
 
-  useEffect(() => {
-    requestNotificationPermission();
+  const handleAllowNotification = async () => {
+    await requestNotificationPermission();
+    setNotifStatus(Notification.permission as any);
+  };
 
+  useEffect(() => {
+    // Check existing permission status
+    if ('Notification' in window) {
+      setNotifStatus(Notification.permission as any);
+    }
+
+    // Listen for foreground notifications
     onMessageListener().then((payload: any) => {
       alert(`🔔 ${payload.notification.title}\n${payload.notification.body}`);
     });
 
+    // Listen Firestore - Hebahan
     const annQuery = query(collection(db, 'hebahan'), orderBy('date', 'desc'));
     const unsubAnn = onSnapshot(annQuery, (snapshot) => {
       const data = snapshot.docs.map(doc => ({
@@ -135,6 +144,7 @@ const App: React.FC = () => {
       setAnnouncements(data);
     });
 
+    // Listen Firestore - Aktiviti
     const actQuery = query(collection(db, 'aktiviti'), orderBy('date', 'desc'));
     const unsubAct = onSnapshot(actQuery, (snapshot) => {
       const data = snapshot.docs.map(doc => ({
@@ -184,10 +194,11 @@ const App: React.FC = () => {
                   </div>
                   <div className="flex items-center gap-2 w-14 justify-end">
                     <button
-                      onClick={() => setIsRefreshing(r => !r)}
-                      className="p-2 text-slate-400 hover:bg-slate-100 rounded-xl transition-all"
+                      onClick={handleAllowNotification}
+                      className="p-2 hover:bg-slate-100 rounded-xl transition-all text-lg"
+                      title={notifStatus === 'granted' ? 'Notification dibenarkan' : 'Allow Notification'}
                     >
-                      <RotateCw size={18} className={isRefreshing ? 'animate-spin' : ''} />
+                      {notifStatus === 'granted' ? '🔔' : '🔕'}
                     </button>
                   </div>
                 </header>
@@ -201,7 +212,7 @@ const App: React.FC = () => {
                         announcements={announcements}
                         importantDates={importantDates}
                         onRefresh={() => {}}
-                        isRefreshing={isRefreshing}
+                        isRefreshing={false}
                       />
                     } />
                     <Route path="/akademik" element={<div className="p-4 lg:p-8"><AcademicView /></div>} />
