@@ -34,22 +34,21 @@
 }
     </script>
     <link rel="stylesheet" href="/index.css">
-
-<!-- OneSignal -->
-<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-<script>
-  window.OneSignalDeferred = window.OneSignalDeferred || [];
-  OneSignalDeferred.push(async function(OneSignal) {
-    await OneSignal.init({
-      appId: "396dc6ea-cd30-4ca1-8ac9-829da3d533c7",
-      serviceWorkerPath: "/OneSignalSDKWorker.js",
-      serviceWorkerUpdaterPath: "/OneSignalSDKWorker.js",
-      notifyButton: {
-        enable: true,
-      },
-    });
-  });
-</script>
+    <!-- OneSignal -->
+    <script src="https://cdn.onesignal.com/sdks/web/v16.0.0/OneSignalSDK.page.js" defer></script>
+    <script>
+      window.OneSignalDeferred = window.OneSignalDeferred || [];
+      OneSignalDeferred.push(async function(OneSignal) {
+        await OneSignal.init({
+          appId: "396dc6ea-cd30-4ca1-8ac9-829da3d533c7",
+          serviceWorkerPath: "/OneSignalSDKWorker.js",
+          serviceWorkerUpdaterPath: "/OneSignalSDKWorker.js",
+          notifyButton: {
+            enable: true,
+          },
+        });
+      });
+    </script>
   </head>
   <body class="bg-slate-50 text-slate-900">
     <div id="root"></div>
