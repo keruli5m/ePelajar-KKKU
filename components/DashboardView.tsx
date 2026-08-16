@@ -48,8 +48,27 @@ const DashboardView: React.FC<Props> = ({
 
   const formatDisplayDate = (dateStr: string) => {
     if (!dateStr) return '';
-    // If it looks like a range or has text that isn't a standard date format, return as is
-    if (dateStr.includes(' - ') || dateStr.includes('–')) return dateStr;
+    // If it looks like a range, has Malay month or day names or brackets, return as is
+    if (
+      dateStr.includes(' - ') || 
+      dateStr.includes('–') || 
+      dateStr.includes('hingga') ||
+      dateStr.includes('(') ||
+      dateStr.includes('Ogos') ||
+      dateStr.includes('Jun') ||
+      dateStr.includes('Julai') ||
+      dateStr.includes('Sep') ||
+      dateStr.includes('Okt') ||
+      dateStr.includes('Nov') ||
+      dateStr.includes('Dis') ||
+      dateStr.includes('Jan') ||
+      dateStr.includes('Feb') ||
+      dateStr.includes('Mac') ||
+      dateStr.includes('Apr') ||
+      dateStr.includes('Mei')
+    ) {
+      return dateStr;
+    }
 
     const date = new Date(dateStr);
     // Check if date is valid
@@ -84,7 +103,7 @@ const DashboardView: React.FC<Props> = ({
                     <div 
                       className="flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-black uppercase tracking-widest transition-all border backdrop-blur-md bg-white/10 text-indigo-200 border-white/20"
                     >
-                      SESI II 2025/2026
+                      SESI I 2026/2027
                     </div>
                     <button 
                       onClick={onRefresh}

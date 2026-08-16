@@ -16,14 +16,16 @@ export const academicData = {
     title: "Takwim Akademik",
     description: "Rujukan tarikh penting perkuliahan, cuti semester, dan minggu peperiksaan.",
     pdfUrl: "#", // Letakkan pautan PDF takwim di sini
-    updatedAt: "Sesi II 2024/2025"
+    updatedAt: "Sesi I 2026/2027"
   },
   classSchedules: [
-    { className: "SKE 1A", pdfUrl: "#" },
-    { className: "SKE 1B", pdfUrl: "#" },
-    { className: "SKE 2A", pdfUrl: "#" },
-    { className: "SKE 3A", pdfUrl: "#" },
-    { className: "STM 1A", pdfUrl: "#" },
-    { className: "STM 2A", pdfUrl: "#" },
+    { className: "SPP 1A", pdfUrl: "#" },
+    { className: "SPP 1B", pdfUrl: "#" },
+    { className: "SPP 2A", pdfUrl: "#" },
+    { className: "SPP 3A", pdfUrl: "#" },
+    { className: "SPP 3B", pdfUrl: "#" },
+    { className: "SMP 1A", pdfUrl: "#" },
+    { className: "SMP 2A", pdfUrl: "#" },
+    { className: "SMP 3A", pdfUrl: "#" },
   ]
 };
