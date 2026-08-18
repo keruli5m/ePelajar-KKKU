@@ -8,10 +8,12 @@ import {
   HeartHandshake as BantuanIcon, 
   Calendar as ActivityIcon,
   Users as DirectoryIcon,
+  Activity as AnalyticsIcon,
   Menu,
   X,
   GraduationCap,
-  RotateCw
+  RotateCw,
+  Radio
 } from 'lucide-react';
 
 import { Announcement, ImportantDate, Activity } from './types';
@@ -22,13 +24,16 @@ import BantuanView from './components/BantuanView';
 import ActivitiesView from './components/ActivitiesView';
 import DirectoryView from './components/DirectoryView';
 import NoticeBoardView from './components/NoticeBoardView';
+import UsageAnalyticsView from './components/UsageAnalyticsView';
+import { analyticsTracker } from './services/analyticsTracker';
 
 interface NavigationProps {
   isSidebarOpen: boolean;
   setIsSidebarOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  activeUsersCount: number;
 }
 
-const Navigation: React.FC<NavigationProps> = ({ isSidebarOpen, setIsSidebarOpen }) => {
+const Navigation: React.FC<NavigationProps> = ({ isSidebarOpen, setIsSidebarOpen, activeUsersCount }) => {
   const location = useLocation();
 
   const navigation = [
@@ -38,6 +43,7 @@ const Navigation: React.FC<NavigationProps> = ({ isSidebarOpen, setIsSidebarOpen
     { name: 'Borang', icon: FormsIcon, path: '/borang' },
     { name: 'Bantuan', icon: BantuanIcon, path: '/bantuan' },
     { name: 'Direktori', icon: DirectoryIcon, path: '/direktori' },
+    { name: 'Penggunaan', icon: AnalyticsIcon, path: '/penggunaan', theme: 'indigo', isLive: true },
   ];
 
   return (
@@ -77,7 +83,7 @@ const Navigation: React.FC<NavigationProps> = ({ isSidebarOpen, setIsSidebarOpen
               key={item.name}
               to={item.path}
               onClick={() => { if (window.innerWidth < 1024) setIsSidebarOpen(false); }}
-              className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${
+              className={`w-full flex items-center justify-between px-4 py-3 rounded-xl transition-all ${
                 location.pathname === item.path 
                   ? item.theme === 'amber' 
                     ? 'bg-amber-50 text-amber-700 font-bold' 
@@ -85,20 +91,47 @@ const Navigation: React.FC<NavigationProps> = ({ isSidebarOpen, setIsSidebarOpen
                   : 'text-slate-500 hover:bg-slate-50 hover:text-slate-700 font-medium'
               }`}
             >
-              <item.icon size={20} className={location.pathname === item.path ? '' : 'text-slate-400'} />
-              {item.name}
+              <div className="flex items-center gap-3">
+                <item.icon size={20} className={location.pathname === item.path ? '' : 'text-slate-400'} />
+                <span>{item.name}</span>
+              </div>
+              {item.isLive && (
+                <span className="flex items-center gap-1 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
+                  Live
+                </span>
+              )}
             </Link>
           ))}
         </nav>
 
         <div className="p-4 border-t border-slate-100">
-          <div className="bg-slate-50 rounded-2xl p-4 text-center">
-            <p className="text-[10px] text-slate-400 uppercase tracking-widest font-black">Portal Sehenti Pelajar</p>
-          </div>
+          <Link
+            to="/penggunaan"
+            onClick={() => { if (window.innerWidth < 1024) setIsSidebarOpen(false); }}
+            className="block bg-slate-50 hover:bg-indigo-50/50 rounded-2xl p-4 text-center transition-colors border border-slate-100 group"
+          >
+            <div className="flex items-center justify-center gap-2 mb-1">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="text-xs font-bold text-slate-700 group-hover:text-indigo-600">
+                {activeUsersCount} Sesi Aktif
+              </span>
+            </div>
+            <p className="text-[10px] text-slate-400 uppercase tracking-widest font-black">Backend Real-Time</p>
+          </Link>
         </div>
       </aside>
     </>
   );
+};
+
+// Route change tracker component
+const RouteTracker: React.FC = () => {
+  const location = useLocation();
+  useEffect(() => {
+    analyticsTracker.trackPageView(location.pathname || '/');
+  }, [location.pathname]);
+  return null;
 };
 
 // Pinned Official Items for Sesi I 2026/2027
@@ -296,6 +329,21 @@ const App: React.FC = () => {
     }
   };
 
+  const [activeUsers, setActiveUsers] = useState<number>(1);
+
+  useEffect(() => {
+    // Subscribe to realtime telemetry for live user counter
+    const unsubscribe = analyticsTracker.subscribeToRealtimeStats((s) => {
+      if (s?.activeUsers !== undefined) {
+        setActiveUsers(s.activeUsers);
+      }
+    });
+
+    return () => {
+      unsubscribe();
+    };
+  }, []);
+
   useEffect(() => {
     // Set Important Dates (Static - Sesi I 2026/2027)
     const staticDates: ImportantDate[] = [
@@ -342,10 +390,12 @@ const App: React.FC = () => {
 
   return (
     <Router>
+      <RouteTracker />
       <div className="flex h-screen overflow-hidden">
         <Navigation 
           isSidebarOpen={isSidebarOpen} 
           setIsSidebarOpen={setIsSidebarOpen} 
+          activeUsersCount={activeUsers}
         />
         <main className="flex-1 flex flex-col min-w-0 bg-slate-50 overflow-hidden">
           
@@ -353,7 +403,7 @@ const App: React.FC = () => {
           <header className="h-20 bg-white border-b border-slate-200 px-4 lg:px-8 flex items-center justify-between shrink-0 z-40 relative w-full">
             
             {/* KIRI: Toggle Sidebar */}
-            <div className="flex items-center justify-start w-14">
+            <div className="flex items-center justify-start">
               <button 
                 onClick={() => setIsSidebarOpen(!isSidebarOpen)}
                 className="p-3 text-slate-500 hover:bg-slate-100 rounded-xl transition-all active:scale-95"
@@ -369,8 +419,21 @@ const App: React.FC = () => {
               <span className="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-0.5 whitespace-nowrap">Kolej Komuniti Kulim</span>
             </div>
 
-            {/* KANAN: Kosong */}
-            <div className="flex justify-end w-14">
+            {/* KANAN: Realtime Active Users Live Pill */}
+            <div className="flex items-center justify-end">
+              <Link
+                to="/penggunaan"
+                className="flex items-center gap-2 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200/80 text-emerald-800 rounded-full transition-all group shadow-sm"
+                title="Lihat Papan Pemuka Penggunaan Real-Time"
+              >
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                <span className="text-xs font-bold whitespace-nowrap hidden sm:inline">
+                  {activeUsers} Aktif
+                </span>
+              </Link>
             </div>
           </header>
 
@@ -395,6 +458,9 @@ const App: React.FC = () => {
               <Route path="/bantuan" element={<div className="p-4 lg:p-8"><BantuanView /></div>} />
               <Route path="/papan-kenyataan" element={
                 <NoticeBoardView announcements={announcements} />
+              } />
+              <Route path="/penggunaan" element={
+                <div className="p-4 lg:p-8"><UsageAnalyticsView /></div>
               } />
             </Routes>
           </div>

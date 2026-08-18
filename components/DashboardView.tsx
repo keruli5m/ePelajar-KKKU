@@ -15,6 +15,7 @@ import {
   ArrowRight,
   RotateCw
 } from 'lucide-react';
+import { analyticsTracker } from '../services/analyticsTracker';
 
 interface Props {
   tasks: any[];
@@ -146,7 +147,19 @@ const DashboardView: React.FC<Props> = ({
               </div>
               <div className="space-y-4">
                 {announcements.slice(0, 3).map(ann => (
-                  <div key={ann.id} onClick={() => setSelectedAnnouncement(ann)} className="group relative flex items-stretch bg-white rounded-2xl border border-slate-100 hover:border-indigo-100 transition-all overflow-hidden cursor-pointer">
+                  <div 
+                    key={ann.id} 
+                    onClick={() => {
+                      setSelectedAnnouncement(ann);
+                      analyticsTracker.trackEvent({
+                        type: 'announcement_view',
+                        label: `Hebahan: ${ann.title}`,
+                        details: ann.category,
+                        path: '/'
+                      });
+                    }} 
+                    className="group relative flex items-stretch bg-white rounded-2xl border border-slate-100 hover:border-indigo-100 transition-all overflow-hidden cursor-pointer"
+                  >
                     <div className="flex-1 p-6">
                       <div className="flex items-center gap-3 mb-2">
                         <span className="px-2 py-0.5 rounded-md text-[9px] font-black bg-slate-100 text-slate-600 uppercase">{ann.category}</span>
@@ -174,7 +187,19 @@ const DashboardView: React.FC<Props> = ({
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {activities.slice(0, 4).map(act => (
-                  <div key={act.id} onClick={() => setSelectedActivity(act)} className="group relative flex flex-col bg-white rounded-[2.5rem] border border-slate-200 shadow-sm hover:shadow-xl transition-all overflow-hidden cursor-pointer">
+                  <div 
+                    key={act.id} 
+                    onClick={() => {
+                      setSelectedActivity(act);
+                      analyticsTracker.trackEvent({
+                        type: 'activity_view',
+                        label: `Aktiviti: ${act.title}`,
+                        details: `${act.time} @ ${act.location}`,
+                        path: '/'
+                      });
+                    }} 
+                    className="group relative flex flex-col bg-white rounded-[2.5rem] border border-slate-200 shadow-sm hover:shadow-xl transition-all overflow-hidden cursor-pointer"
+                  >
                     <div className="flex-1 p-8">
                       <div className="p-4 bg-amber-50 text-amber-600 rounded-2xl w-fit mb-6 group-hover:bg-amber-500 group-hover:text-white transition-colors"><Sparkles size={24} /></div>
                       <h3 className="text-lg md:text-2xl font-black text-slate-900 mb-4 group-hover:text-amber-600 leading-tight">{act.title}</h3>

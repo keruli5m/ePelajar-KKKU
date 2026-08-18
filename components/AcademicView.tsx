@@ -13,6 +13,7 @@ import {
   User,
   MapPin
 } from 'lucide-react';
+import { analyticsTracker } from '../services/analyticsTracker';
 
 interface ClassSchedule {
   id: string;
@@ -452,7 +453,10 @@ const AcademicView: React.FC = () => {
                     <div className="w-full">
                       {hasSchedule ? (
                         <button 
-                          onClick={() => setSelectedClassId(item.id)}
+                          onClick={() => {
+                            setSelectedClassId(item.id);
+                            analyticsTracker.trackTimetableView(item.className);
+                          }}
                           className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-white border border-slate-200 rounded-xl text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition-all shadow-sm"
                         >
                           <Eye size={14} /> Lihat Jadual

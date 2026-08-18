@@ -98,3 +98,42 @@ export interface AcademicData {
   };
   extraLinks: AcademicLink[];
 }
+
+export interface RealtimeEvent {
+  id: string;
+  type: 'page_view' | 'timetable_view' | 'announcement_view' | 'activity_view' | 'form_click' | 'directory_search' | 'bantuan_click' | 'timetable_print' | 'general_action';
+  label: string;
+  details?: string;
+  path?: string;
+  deviceType: 'mobile' | 'tablet' | 'desktop';
+  browser?: string;
+  timestamp: string;
+  sessionId: string;
+}
+
+export interface MinuteTrafficPoint {
+  time: string;
+  views: number;
+  activeUsers: number;
+}
+
+export interface HourlyTrafficPoint {
+  hour: string;
+  views: number;
+}
+
+export interface UsageAnalyticsStats {
+  activeUsers: number;
+  totalPageViews: number;
+  todayPageViews: number;
+  totalEvents: number;
+  uptimeSeconds: number;
+  serverStartTime: string;
+  moduleViews: { module: string; count: number }[];
+  classTimetableViews: { className: string; count: number }[];
+  deviceBreakdown: { name: string; value: number }[];
+  hourlyTraffic: HourlyTrafficPoint[];
+  minuteTraffic: MinuteTrafficPoint[];
+  recentEvents: RealtimeEvent[];
+}
+
