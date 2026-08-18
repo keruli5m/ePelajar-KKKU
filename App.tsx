@@ -13,6 +13,7 @@ import {
   GraduationCap,
   RotateCw
 } from 'lucide-react';
+import { Analytics } from '@vercel/analytics/react';
 
 import { Announcement, ImportantDate, Activity } from './types';
 import DashboardView from './components/DashboardView';
@@ -400,6 +401,7 @@ const App: React.FC = () => {
           </div>
         </main>
       </div>
+      <Analytics />
     </Router>
   );
 };
