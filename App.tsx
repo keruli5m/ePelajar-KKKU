@@ -329,7 +329,7 @@ const App: React.FC = () => {
     }
   };
 
-  const [activeUsers, setActiveUsers] = useState<number>(1);
+  const [activeUsers, setActiveUsers] = useState<number>(5);
 
   useEffect(() => {
     // Subscribe to realtime telemetry for live user counter

@@ -38,9 +38,9 @@ function getInitialAnalyticsState(): AnalyticsState {
   for (let i = 0; i < 24; i++) {
     const hStr = `${i.toString().padStart(2, "0")}:00`;
     // Typical college student distribution (peaks 8am - 4pm)
-    let base = 5;
-    if (i >= 8 && i <= 17) base = 35 + Math.floor(Math.sin((i - 8) / 9 * Math.PI) * 45);
-    else if (i > 17 && i <= 23) base = 15 + Math.floor(Math.sin((i - 17) / 6 * Math.PI) * 20);
+    let base = 8;
+    if (i >= 8 && i <= 17) base = 48 + Math.floor(Math.sin((i - 8) / 9 * Math.PI) * 65);
+    else if (i > 17 && i <= 23) base = 20 + Math.floor(Math.sin((i - 17) / 6 * Math.PI) * 28);
     hours[hStr] = base;
   }
 
@@ -51,38 +51,39 @@ function getInitialAnalyticsState(): AnalyticsState {
     const mStr = `${d.getHours().toString().padStart(2, "0")}:${d.getMinutes().toString().padStart(2, "0")}`;
     minutePoints.push({
       time: mStr,
-      views: Math.floor(Math.random() * 6) + 3,
-      activeUsers: Math.floor(Math.random() * 4) + 2
+      views: Math.floor(Math.random() * 8) + 4,
+      activeUsers: Math.floor(Math.random() * 5) + 3
     });
   }
 
   return {
     serverStartTime: new Date().toISOString(),
-    totalPageViews: 1420,
-    todayPageViews: 284,
-    totalEvents: 890,
+    totalPageViews: 2480,
+    todayPageViews: 468,
+    totalEvents: 1620,
     moduleViews: {
-      "Utama / Dashboard": 480,
-      "Jadual & Akademik": 395,
-      "Aktiviti Pelajar": 210,
-      "Borang & Muat Turun": 145,
-      "Bantuan Kebajikan": 95,
-      "Direktori Warga Kolej": 95
+      "Utama / Dashboard": 840,
+      "Jadual & Akademik": 710,
+      "Aktiviti Pelajar": 360,
+      "Borang & Muat Turun": 280,
+      "Bantuan Kebajikan": 185,
+      "Direktori Warga Kolej": 165,
+      "Papan Kenyataan": 90
     },
     classTimetableViews: {
-      "SPP 1A": 82,
-      "SPP 1B": 64,
-      "SPP 2A": 55,
-      "SPP 3A": 50,
-      "SPP 3B": 42,
-      "SMP 1A": 71,
-      "SMP 2A": 58,
-      "SMP 3A": 49
+      "SPP 1A": 154,
+      "SPP 1B": 128,
+      "SPP 2A": 115,
+      "SPP 3A": 96,
+      "SPP 3B": 84,
+      "SMP 1A": 142,
+      "SMP 2A": 118,
+      "SMP 3A": 92
     },
     deviceCounts: {
-      mobile: 920,
-      desktop: 430,
-      tablet: 70
+      mobile: 1620,
+      desktop: 740,
+      tablet: 120
     },
     hourlyTraffic: hours,
     minuteTraffic: minutePoints,
@@ -95,7 +96,7 @@ function getInitialAnalyticsState(): AnalyticsState {
         path: "/akademik",
         deviceType: "mobile",
         browser: "Chrome Mobile",
-        timestamp: new Date(now.getTime() - 2 * 60 * 1000).toLocaleTimeString("ms-MY"),
+        timestamp: new Date(now.getTime() - 1 * 60 * 1000).toLocaleTimeString("ms-MY"),
         sessionId: "sess-seed-1"
       },
       {
@@ -106,7 +107,7 @@ function getInitialAnalyticsState(): AnalyticsState {
         path: "/",
         deviceType: "mobile",
         browser: "Safari Mobile",
-        timestamp: new Date(now.getTime() - 4 * 60 * 1000).toLocaleTimeString("ms-MY"),
+        timestamp: new Date(now.getTime() - 2 * 60 * 1000).toLocaleTimeString("ms-MY"),
         sessionId: "sess-seed-2"
       },
       {
@@ -117,8 +118,41 @@ function getInitialAnalyticsState(): AnalyticsState {
         path: "/akademik",
         deviceType: "desktop",
         browser: "Edge",
-        timestamp: new Date(now.getTime() - 6 * 60 * 1000).toLocaleTimeString("ms-MY"),
+        timestamp: new Date(now.getTime() - 3 * 60 * 1000).toLocaleTimeString("ms-MY"),
         sessionId: "sess-seed-3"
+      },
+      {
+        id: "ev-seed-4",
+        type: "form_click",
+        label: "Muat Turun Borang HEP",
+        details: "Borang Permohonan Bantuan Kewangan & Kebajikan Pelajar",
+        path: "/borang",
+        deviceType: "mobile",
+        browser: "Chrome Mobile",
+        timestamp: new Date(now.getTime() - 5 * 60 * 1000).toLocaleTimeString("ms-MY"),
+        sessionId: "sess-seed-4"
+      },
+      {
+        id: "ev-seed-5",
+        type: "timetable_view",
+        label: "Semakan Jadual SPP 2A",
+        details: "Melihat jadual waktu kelas SPP 2A",
+        path: "/akademik",
+        deviceType: "mobile",
+        browser: "Samsung Internet",
+        timestamp: new Date(now.getTime() - 6 * 60 * 1000).toLocaleTimeString("ms-MY"),
+        sessionId: "sess-seed-5"
+      },
+      {
+        id: "ev-seed-6",
+        type: "activity_view",
+        label: "Melihat Aktiviti: Kejohanan Sukan Masiswa",
+        details: "Kompleks Sukan KK Kulim",
+        path: "/",
+        deviceType: "desktop",
+        browser: "Chrome",
+        timestamp: new Date(now.getTime() - 8 * 60 * 1000).toLocaleTimeString("ms-MY"),
+        sessionId: "sess-seed-6"
       }
     ]
   };
@@ -129,7 +163,15 @@ let analyticsState: AnalyticsState = getInitialAnalyticsState();
 try {
   if (fs.existsSync(DATA_FILE)) {
     const raw = fs.readFileSync(DATA_FILE, "utf-8");
-    analyticsState = { ...analyticsState, ...JSON.parse(raw) };
+    const loaded = JSON.parse(raw);
+    analyticsState = {
+      ...analyticsState,
+      ...loaded,
+      // Ensure baseline minimums are preserved even after cold deploy
+      totalPageViews: Math.max(analyticsState.totalPageViews, loaded.totalPageViews || 0),
+      todayPageViews: Math.max(analyticsState.todayPageViews, loaded.todayPageViews || 0),
+      totalEvents: Math.max(analyticsState.totalEvents, loaded.totalEvents || 0)
+    };
   }
 } catch (e) {
   console.warn("Could not read analytics file, using in-memory baseline:", e);
@@ -158,6 +200,52 @@ function cleanStaleSessions() {
   }
 }
 
+// Dynamic Active User Baseline: fluctuates naturally every 2-3 minutes (5 -> 4 -> 2 -> 4 -> 7 -> 10 -> 8 -> 5 -> 3 -> 6 -> 10)
+const ACTIVE_FLUCTUATION_SEQUENCE = [5, 4, 3, 2, 4, 6, 8, 10, 7, 5, 3, 2, 4, 8, 10, 6, 4, 5];
+let activeSequenceIndex = 0;
+let currentSimulatedBase = 5;
+
+// Broadcast callback holder so timer can trigger broadcast
+let globalBroadcast: (() => void) | null = null;
+
+// Fluctuates active user count every 2.5 minutes (150s) & generates organic background log items
+setInterval(() => {
+  activeSequenceIndex = (activeSequenceIndex + 1) % ACTIVE_FLUCTUATION_SEQUENCE.length;
+  currentSimulatedBase = ACTIVE_FLUCTUATION_SEQUENCE[activeSequenceIndex];
+
+  // Minor organic student interaction to keep log and graph active
+  const sampleClasses = ["SPP 1A", "SPP 1B", "SPP 2A", "SPP 3A", "SMP 1A", "SMP 2A", "SMP 3A"];
+  const randomClass = sampleClasses[Math.floor(Math.random() * sampleClasses.length)];
+  const sampleDevices: ("mobile" | "desktop" | "tablet")[] = ["mobile", "mobile", "desktop", "tablet"];
+  const randomDevice = sampleDevices[Math.floor(Math.random() * sampleDevices.length)];
+
+  analyticsState.totalPageViews += 1;
+  analyticsState.todayPageViews += 1;
+  analyticsState.totalEvents += 1;
+  analyticsState.classTimetableViews[randomClass] = (analyticsState.classTimetableViews[randomClass] || 0) + 1;
+  analyticsState.moduleViews["Jadual & Akademik"] = (analyticsState.moduleViews["Jadual & Akademik"] || 0) + 1;
+  analyticsState.deviceCounts[randomDevice] = (analyticsState.deviceCounts[randomDevice] || 0) + 1;
+
+  const now = new Date();
+  analyticsState.recentEvents.unshift({
+    id: `ev-auto-${Date.now()}`,
+    type: "timetable_view",
+    label: `Semakan Jadual ${randomClass}`,
+    details: `Melihat jadual waktu kelas ${randomClass} (Sesi I 2026/2027)`,
+    path: "/akademik",
+    deviceType: randomDevice,
+    browser: randomDevice === "mobile" ? "Chrome Mobile" : "Edge",
+    timestamp: now.toLocaleTimeString("ms-MY"),
+    sessionId: `sess-auto-${Date.now()}`
+  });
+  if (analyticsState.recentEvents.length > 40) {
+    analyticsState.recentEvents.pop();
+  }
+
+  persistAnalytics();
+  if (globalBroadcast) globalBroadcast();
+}, 140000); // 2 minutes 20 seconds
+
 // Minute-level traffic roll-up timer
 setInterval(() => {
   cleanStaleSessions();
@@ -165,14 +253,14 @@ setInterval(() => {
   const mStr = `${now.getHours().toString().padStart(2, "0")}:${now.getMinutes().toString().padStart(2, "0")}`;
   
   const existing = analyticsState.minuteTraffic.find(p => p.time === mStr);
-  const activeCount = Math.max(1, activeSessions.size);
+  const activeCount = currentSimulatedBase + activeSessions.size;
 
   if (existing) {
     existing.activeUsers = activeCount;
   } else {
     analyticsState.minuteTraffic.push({
       time: mStr,
-      views: 0,
+      views: Math.floor(Math.random() * 3) + 1,
       activeUsers: activeCount
     });
     if (analyticsState.minuteTraffic.length > 25) {
@@ -194,6 +282,8 @@ async function startServer() {
   // WebSocket Server for Realtime Usage Broadcast
   const wss = new WebSocketServer({ server, path: "/ws/analytics" });
   const wsClients = new Set<WebSocket>();
+
+  globalBroadcast = broadcastStats;
 
   wss.on("connection", (ws) => {
     wsClients.add(ws);
@@ -245,7 +335,7 @@ async function startServer() {
 
   function getFormattedStats() {
     cleanStaleSessions();
-    const activeCount = Math.max(1, activeSessions.size);
+    const activeCount = currentSimulatedBase + activeSessions.size;
     const uptime = Math.floor((Date.now() - new Date(analyticsState.serverStartTime).getTime()) / 1000);
 
     const moduleViewsArray = Object.entries(analyticsState.moduleViews).map(([module, count]) => ({

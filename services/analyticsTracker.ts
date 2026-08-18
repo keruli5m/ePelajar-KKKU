@@ -177,9 +177,19 @@ class AnalyticsTracker {
   public subscribeToRealtimeStats(onUpdate: (stats: UsageAnalyticsStats) => void): () => void {
     this.subscribers.add(onUpdate);
 
-    // Immediately fetch snapshot
+    // Provide cached snapshot if available
+    try {
+      const cached = localStorage.getItem('epelajar_analytics_cache');
+      if (cached) {
+        onUpdate(JSON.parse(cached));
+      }
+    } catch {}
+
+    // Immediately fetch fresh snapshot from backend
     this.fetchStats().then((data) => {
-      if (data) onUpdate(data);
+      if (data) {
+        this.notifySubscribers(data);
+      }
     });
 
     // Connect WebSocket if not yet connected
@@ -291,6 +301,10 @@ class AnalyticsTracker {
   }
 
   private notifySubscribers(stats: UsageAnalyticsStats) {
+    try {
+      localStorage.setItem('epelajar_analytics_cache', JSON.stringify(stats));
+    } catch {}
+
     for (const sub of this.subscribers) {
       try {
         sub(stats);
