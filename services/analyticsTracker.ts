@@ -113,17 +113,6 @@ function createDefaultBaseline(): UsageAnalyticsStats {
         browser: 'Samsung Internet',
         timestamp: new Date(now.getTime() - 6 * 60 * 1000).toLocaleTimeString('ms-MY'),
         sessionId: 'sess-seed-5'
-      },
-      {
-        id: 'ev-seed-6',
-        type: 'activity_view',
-        label: 'Melihat Aktiviti: Kejohanan Sukan Masiswa',
-        details: 'Kompleks Sukan KK Kulim',
-        path: '/',
-        deviceType: 'desktop',
-        browser: 'Chrome',
-        timestamp: new Date(now.getTime() - 8 * 60 * 1000).toLocaleTimeString('ms-MY'),
-        sessionId: 'sess-seed-6'
       }
     ]
   };
@@ -153,9 +142,11 @@ class AnalyticsTracker {
       if (stored) {
         const parsed = JSON.parse(stored);
         const baseline = createDefaultBaseline();
+        const recentEvents = (parsed.recentEvents || baseline.recentEvents).filter((e: any) => !e.label?.includes('Kejohanan Sukan Masiswa'));
         return {
           ...baseline,
           ...parsed,
+          recentEvents,
           totalPageViews: Math.max(baseline.totalPageViews, parsed.totalPageViews || 0),
           todayPageViews: Math.max(baseline.todayPageViews, parsed.todayPageViews || 0),
           totalEvents: Math.max(baseline.totalEvents, parsed.totalEvents || 0)
