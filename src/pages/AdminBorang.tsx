@@ -262,6 +262,17 @@ export function PanelNotifikasiStaf({ api, namaStaf }: { api: Api; namaStaf: str
     }
   };
 
+  const [uji, setUji] = useState('');
+  const hantarUji = async () => {
+    setUji('Menghantar…');
+    try {
+      const d = await api<{ dihantar: number }>('staf-uji', { body: {} });
+      setUji(`Mesej ujian dihantar kepada ${d.dihantar} staf. Semak Telegram anda.`);
+    } catch (e) {
+      setUji((e as Error).message);
+    }
+  };
+
   const buang = async (s: StafTg) => {
     await api('staf-buang', { body: { chatId: s.chatId } }).catch(() => {});
     muat();
@@ -290,6 +301,12 @@ export function PanelNotifikasiStaf({ api, namaStaf }: { api: Api; namaStaf: str
         ))}
       </ul>
 
+      {senarai.length > 0 && (
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          <button onClick={hantarUji} className="btn-garis !py-1.5 text-xs"><BellRing size={14} /> Hantar Notifikasi Ujian</button>
+          {uji && <span className="text-xs font-semibold text-slate-600">{uji}</span>}
+        </div>
+      )}
       {ralat && <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-700">{ralat}</p>}
       {pautan ? (
         <div className="mt-4 rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm text-sky-900">

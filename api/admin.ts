@@ -9,7 +9,7 @@ import { dapatkanHebahan, padamHebahan, senaraiHebahan, simpanHebahan } from './
 import { idRawak } from './_lib/auth.js';
 import { urlAsas } from './_lib/umum.js';
 import { dapatkanBorang, padamBorang, senaraiBorang, simpanBorang } from './_lib/borang.js';
-import { ambilFailTelegram, buangStaf, janaKodDaftar, senaraiStaf } from './_lib/staf.js';
+import { ambilFailTelegram, buangStaf, janaKodDaftar, maklumkanStaf, senaraiStaf } from './_lib/staf.js';
 import type { StatusBorang } from '../src/data/borangDalaman.js';
 import { CHANNEL, hantarKeChannel, kemaskiniDiChannel, padamDiChannel, rahsiaWebhook, telegramSedia, tg } from './_lib/telegram.js';
 
@@ -273,6 +273,13 @@ async function urusBorang(aksi: string, req: VercelRequest, res: VercelResponse,
     const kod = await janaKodDaftar(nama);
     const bot = (await tg<{ username: string }>('getMe')).username;
     return res.status(200).json({ pautan: `https://t.me/${bot}?start=staf_${kod}`, tamat: 15 });
+  }
+
+  if (aksi === 'staf-uji') {
+    const n = (await senaraiStaf()).length;
+    if (!n) return res.status(400).json({ error: 'Belum ada staf berdaftar.' });
+    await maklumkanStaf(`🔔 <b>Ujian notifikasi</b>\nJika anda menerima mesej ini dengan bunyi, notifikasi permohonan berfungsi dengan baik.\n\n<i>Dihantar oleh ${staf.replace(/[<>&]/g, '')}</i>`);
+    return res.status(200).json({ ok: true, dihantar: n });
   }
 
   if (aksi === 'staf-buang') {
