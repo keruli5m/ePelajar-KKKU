@@ -7,10 +7,10 @@ import { senaraiHebahan } from './hebahan.js';
 
 // Rantaian model: jika satu sibuk (503/429) atau lambat, cuba model seterusnya.
 // GEMINI_MODEL (jika ditetapkan) dicuba dahulu. gemini-3.5-flash lama telah ditamatkan & kerap "high demand".
-const MODEL_LALAI = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash'];
+const MODEL_LALAI = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-flash']; // flash-lite ~1.5s; 3.8-flash kerap 503
 const MODEL_ENV = (process.env.GEMINI_MODEL || '').trim();
 const RANTAI = [...new Set([...(MODEL_ENV && MODEL_ENV !== 'gemini-3.5-flash' ? [MODEL_ENV] : []), ...MODEL_LALAI])];
-const HAD_MASA_MS = 15_000;
+const HAD_MASA_MS = 9_000;
 const THINKING = (String(process.env.GEMINI_THINKING || 'MINIMAL').toUpperCase() as ThinkingLevel) || ThinkingLevel.MINIMAL;
 const thinkingUntuk = (m: string) =>
   /^gemini-2/.test(m) ? { thinkingBudget: /pro/.test(m) ? 128 : 0 } : { thinkingLevel: THINKING };

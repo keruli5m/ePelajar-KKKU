@@ -24,7 +24,7 @@ Hebahan & aktiviti baharu ditambah melalui Google Sheets terbitan (tiada perlu d
 | Nama | Wajib | Keterangan |
 |---|---|---|
 | `GEMINI_API_KEY` | Ya (untuk Pembantu AI) | Kunci Google AI Studio. **Jangan** letak awalan `VITE_`. |
-| `GEMINI_MODEL` | Tidak | Model pilihan (dicuba dahulu). Lalai: rantaian `gemini-3.8-flash` → `gemini-3.5-flash-lite` → `gemini-3.6-flash` jika sibuk. |
+| `GEMINI_MODEL` | Tidak | Model pilihan (dicuba dahulu). Lalai: rantaian `gemini-3.5-flash-lite` → `gemini-3.6-flash` → `gemini-3.8-flash` jika sibuk. |
 | `KV_REST_API_URL` / `KV_REST_API_TOKEN` | Ya (surat) | Diisi automatik bila Upstash Redis disambung melalui Vercel Marketplace. |
 | `ADMIN_PASSWORD` | Ya (surat) | Kata laluan halaman staf `#/admin` (minimum 8 aksara). |
 | `SURAT_RUJ_AWALAN` | Tidak | Lalai `KKKU/PELJ/600-1/17 JLD 5`. |
