@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ChevronRight, ExternalLink, FileText, MessageCircle, Search, Send } from 'lucide-react';
+import { ChevronRight, ExternalLink, FileText, Search, Send } from 'lucide-react';
 import { TOPIK, borangById, stafById } from '@/data/portal';
 import Ikon from '@/components/Ikon';
 
@@ -104,7 +104,7 @@ export default function HabInformasi({ awal }: { awal?: string }) {
                 const b = borangById(id);
                 return (
                   <a key={id} href={b.url} {...(b.jenis === 'dalaman' ? {} : { target: '_blank', rel: 'noopener noreferrer' })} className="btn-pejal">
-                    {b.jenis === 'whatsapp' ? <MessageCircle size={16} /> : <FileText size={16} />} {b.tajuk}
+                    {b.jenis === 'telegram' ? <Send size={16} /> : <FileText size={16} />} {b.tajuk}
                   </a>
                 );
               })}

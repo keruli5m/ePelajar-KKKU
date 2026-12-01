@@ -143,7 +143,7 @@ export default function Utama() {
     { ikon: ClipboardList, tajuk: 'Borang & Dokumen', sub: 'Permohonan surat, zakat, kad matrik & lain-lain', lencana: `${BORANG.length} borang`, to: '/borang', cta: 'Buka Borang' },
     { ikon: Calculator, tajuk: 'Kalkulator HPNM', sub: 'Kira anggaran PNM & HPNM anda', lencana: 'Alat', to: '/kalkulator', cta: 'Kira Sekarang' },
     { ikon: Users, tajuk: 'Direktori Pegawai', sub: 'Hubungi pegawai HEP & JPP terus melalui Telegram', lencana: `${DIREKTORI.length} kenalan`, to: '/direktori', cta: 'Lihat Direktori' },
-    { ikon: HeartHandshake, tajuk: 'Bantuan & Aduan', sub: 'WhatsApp HEP, kaunseling & aduan rasmi', lencana: 'Kebajikan', to: '/bantuan', cta: 'Dapatkan Bantuan' },
+    { ikon: HeartHandshake, tajuk: 'Bantuan & Aduan', sub: 'Telegram HEP, kaunseling & aduan rasmi', lencana: 'Kebajikan', to: '/bantuan', cta: 'Dapatkan Bantuan' },
     { ikon: Bot, tajuk: 'Pembantu ePelajar AI', sub: 'Tanya apa sahaja tentang perkhidmatan pelajar', lencana: 'Bantuan 24/7', aksi: bukaPembantu, cta: 'Tanya Sekarang' },
   ];
 
@@ -235,7 +235,7 @@ export default function Utama() {
           {[
             { nilai: status.minggu ? `Minggu ${status.minggu}` : status.label, label: status.minggu ? 'Status Kuliah Semasa' : 'Status Takwim', sub: status.perincian, warna: 'text-brand-600' },
             { nilai: SENARAI_KELAS.length, label: 'Kelas Berjadual', sub: SESI_JADUAL, warna: 'text-ink-900' },
-            { nilai: BORANG.length, label: 'Borang Dalam Talian', sub: 'Google Form & WhatsApp', warna: 'text-emerald-600' },
+            { nilai: BORANG.length, label: 'Borang Dalam Talian', sub: 'Portal, Google Form & Telegram', warna: 'text-emerald-600' },
             { nilai: TOPIK.length, label: 'Panduan Pelajar', sub: 'Dalam Hab Informasi', warna: 'text-amber-600' },
           ].map((s) => (
             <div key={s.label} className="kad p-5 text-center">
@@ -356,11 +356,11 @@ export default function Utama() {
             <p className="mt-3 max-w-lg text-sm text-slate-300">Untuk urusan kebajikan, disiplin, surat rasmi dan sebarang pertanyaan pelajar. Pembantu AI tersedia 24/7 untuk soalan umum.</p>
           </div>
           <div className="grid gap-3">
-            <a href={PAUTAN.whatsappHep} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-2xl bg-emerald-500 px-5 py-4 font-bold shadow-lg shadow-emerald-900/30 transition hover:bg-emerald-600">
-              <MessageCircle size={20} /> WhatsApp HEP
+            <a href={PAUTAN.telegramHep} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-2xl bg-[#229ED9] px-5 py-4 font-bold shadow-lg shadow-sky-900/30 transition hover:brightness-110">
+              <Send size={20} /> Telegram HEP
             </a>
-            <Link to="/direktori" className="flex items-center gap-3 rounded-2xl bg-sky-500 px-5 py-4 font-bold shadow-lg shadow-sky-900/30 transition hover:bg-sky-600">
-              <Send size={20} /> Telegram Pegawai
+            <Link to="/direktori" className="flex items-center gap-3 rounded-2xl bg-white/10 px-5 py-4 font-bold ring-1 ring-white/20 transition hover:bg-white/20">
+              <Users size={20} /> Direktori Pegawai (Telegram)
             </Link>
             {telegram?.channel && (
               <a href={telegram.channel} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-2xl bg-[#229ED9] px-5 py-4 font-bold shadow-lg shadow-sky-900/30 transition hover:brightness-110">

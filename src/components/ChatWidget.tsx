@@ -88,7 +88,7 @@ export default function ChatWidget() {
         ...m,
         {
           role: 'model',
-          text: `Maaf, pembantu AI tidak dapat dihubungi sekarang. Untuk bantuan segera, hubungi HEP melalui WhatsApp: ${PAUTAN.whatsappHep.split('?')[0]}`,
+          text: `Maaf, pembantu AI tidak dapat dihubungi sekarang. Untuk bantuan segera, hubungi HEP melalui Telegram: ${PAUTAN.telegramHep}`,
         },
       ]);
     } finally {

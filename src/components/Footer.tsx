@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, ExternalLink, Mail, MapPin, MessageCircle, Send, X } from 'lucide-react';
+import { ChevronRight, ExternalLink, Mail, MapPin, Send, X } from 'lucide-react';
 import { KOLEJ, PAUTAN } from '@/data/portal';
 
 const DASAR = {
   privasi: {
     tajuk: 'Dasar Privasi',
-    isi: 'Portal ini tidak mengumpul maklumat peribadi secara terus. Borang permohonan dihantar melalui Google Forms, WhatsApp atau Telegram dan tertakluk kepada dasar privasi platform tersebut. Pilihan paparan (seperti kelas yang dipilih) disimpan dalam pelayar anda sahaja.',
+    isi: 'Portal ini tidak mengumpul maklumat peribadi secara terus. Borang permohonan dihantar melalui portal, Google Forms atau Telegram dan tertakluk kepada dasar privasi platform tersebut. Pilihan paparan (seperti kelas yang dipilih) disimpan dalam pelayar anda sahaja.',
   },
   penafian: {
     tajuk: 'Penafian',
@@ -77,9 +77,9 @@ export default function Footer() {
         <div>
           <h3 className="mb-4 text-sm font-bold text-white">Hubungi HEP</h3>
           <div className="space-y-3">
-            <a href={PAUTAN.whatsappHep} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3 transition hover:border-emerald-500/50">
-              <span className="grid h-9 w-9 place-items-center rounded-lg bg-emerald-500 text-white"><MessageCircle size={18} /></span>
-              <span className="text-sm"><span className="block font-bold text-white">WhatsApp HEP</span>Urusan pelajar & kebajikan</span>
+            <a href={PAUTAN.telegramHep} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3 transition hover:border-sky-500/50">
+              <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#229ED9] text-white"><Send size={18} /></span>
+              <span className="text-sm"><span className="block font-bold text-white">Telegram HEP</span>Urusan pelajar & kebajikan</span>
             </a>
             <Link to="/direktori" className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3 transition hover:border-sky-500/50">
               <span className="grid h-9 w-9 place-items-center rounded-lg bg-sky-500 text-white"><Send size={18} /></span>

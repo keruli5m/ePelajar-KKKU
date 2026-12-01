@@ -9,7 +9,7 @@ const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash';
 
 const PENGETAHUAN = [
   `Institusi: ${KOLEJ.nama} (${KOLEJ.negeri}). Unit: ${KOLEJ.unit}. Emel HEP: ${KOLEJ.emel}.`,
-  `WhatsApp HEP (En. Khairul): ${PAUTAN.whatsappHep.split('?')[0]}`,
+  `Hubungi HEP (En. Khairul) melalui Telegram sahaja: ${PAUTAN.telegramHep}`,
   `Sistem CCMS (keputusan peperiksaan): ${PAUTAN.ccms}`,
   `Borang Aduan Rasmi: ${PAUTAN.aduan}`,
   '',
@@ -38,7 +38,7 @@ Tugas: bantu pelajar mencari borang, panduan, tarikh takwim dan pegawai yang bet
 Peraturan:
 - Jawab dalam Bahasa Melayu yang mesra dan ringkas (gunakan Bahasa Inggeris jika pelajar bertanya dalam Bahasa Inggeris).
 - Gunakan HANYA maklumat dalam PENGETAHUAN di bawah untuk fakta khusus kolej (nama, pautan, tarikh). Jangan reka yuran, polisi, nombor telefon atau pautan lain.
-- Jika maklumat tiada, katakan dengan jujur dan cadangkan pelajar menghubungi HEP melalui WhatsApp atau pegawai berkaitan.
+- Jika maklumat tiada, katakan dengan jujur dan cadangkan pelajar menghubungi HEP melalui Telegram atau pegawai berkaitan. JANGAN berikan sebarang nombor telefon atau pautan WhatsApp.
 - Sertakan pautan penuh apabila relevan. Gunakan senarai bertitik untuk langkah.
 - Untuk isu kesihatan mental atau kecemasan, galakkan pelajar mendapatkan sesi kaunseling melalui HEP dan, jika dalam bahaya segera, hubungi talian kecemasan 999.
 

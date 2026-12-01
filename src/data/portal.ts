@@ -13,12 +13,9 @@ export const KOLEJ = {
 export const PAUTAN = {
   ccms: 'https://app.mypolycc.edu.my/ccms/',
   aduan: 'https://forms.gle/JvS8ZPcraV7DzScP6',
-  whatsappHep:
-    'https://wa.me/601112730758?text=Salam/Hi%20En.%20Khairul,%20saya%20[Nama%20Anda],%20[Kelas%20Anda].%0ATujuan:',
-  whatsappKaunseling:
-    'https://wa.me/601112730758?text=Salam/Hi%20En.%20Khairul,%20saya%20nak%20mohon%20sesi%20kaunseling%20bersama%20kaunselor.%0ANama:%0AKelas:%0ATujuan%20sesi%20kaunseling:',
-  whatsappRumahSewa:
-    'https://wa.me/60125833368?text=Salam%20En.%20Anas%2C%20saya%20nak%20mohon%20rumah%20sewa.',
+  // Hubungan melalui Telegram sahaja (tiada nombor telefon peribadi didedahkan)
+  telegramHep: 'https://t.me/khairulxnwar',
+  telegramRumahSewa: 'https://t.me/anasharunace',
 };
 
 // ---------------------------------------------------------------- Direktori
@@ -55,7 +52,7 @@ export interface Borang {
   keterangan: string;
   kategori: KategoriBorang;
   url: string;
-  jenis: 'gform' | 'whatsapp' | 'dalaman';
+  jenis: 'gform' | 'telegram' | 'dalaman';
 }
 
 export const BORANG: Borang[] = [
@@ -63,7 +60,7 @@ export const BORANG: Borang[] = [
   { id: 'bantuan-zakat', tajuk: 'Bantuan Zakat Pelajar', keterangan: 'Permohonan bantuan zakat khusus untuk pelajar yang layak.', kategori: 'Bantuan', url: 'https://forms.gle/YN6XGM4xp614EbUb7', jenis: 'gform' },
   { id: 'pelepasan-kuliah', tajuk: 'Borang Pelepasan Kuliah', keterangan: 'Bagi pelajar yang mewakili kolej dalam aktiviti luar atau tugasan rasmi.', kategori: 'Aktiviti', url: 'https://forms.gle/juqcVop6KvBfwz2Y8', jenis: 'gform' },
   { id: 'kad-matrik', tajuk: 'Permohonan Kad Matrik (Gantian)', keterangan: 'Gantian kad matrik yang hilang, rosak atau permohonan baharu.', kategori: 'Pentadbiran', url: 'https://forms.gle/18fnyaiUer3mtasp6', jenis: 'gform' },
-  { id: 'rumah-sewa', tajuk: 'Permohonan Rumah Sewa', keterangan: 'Mohon menduduki rumah sewa seliaan kolej melalui En. Anas.', kategori: 'Kemudahan', url: PAUTAN.whatsappRumahSewa, jenis: 'whatsapp' },
+  { id: 'rumah-sewa', tajuk: 'Permohonan Rumah Sewa', keterangan: 'Mohon menduduki rumah sewa seliaan kolej melalui En. Anas.', kategori: 'Kemudahan', url: PAUTAN.telegramRumahSewa, jenis: 'telegram' },
   { id: 'aduan', tajuk: 'Borang Aduan Rasmi', keterangan: 'Salurkan aduan fasiliti atau akademik untuk tindakan segera.', kategori: 'Aduan', url: PAUTAN.aduan, jenis: 'gform' },
 ];
 
@@ -186,10 +183,10 @@ export const TOPIK: Topik[] = [
     tajuk: 'Kaunseling & Kesejahteraan',
     ringkas: 'Sesi bimbingan bersama kaunselor',
     ikon: 'HeartHandshake',
-    pengenalan: 'Dapatkan bimbingan dan khidmat nasihat profesional untuk kesejahteraan diri. Sesi kaunseling boleh ditempah melalui WhatsApp HEP.',
-    langkah: ['Tekan butang "Janji Temu WhatsApp".', 'Isikan nama, kelas dan tujuan sesi dalam mesej yang telah disediakan.', 'Tunggu pengesahan tarikh dan masa sesi.'],
+    pengenalan: 'Dapatkan bimbingan dan khidmat nasihat profesional untuk kesejahteraan diri. Sesi kaunseling boleh ditempah dengan menghantar mesej Telegram kepada Pegawai Pembangunan Pelajar.',
+    langkah: ['Tekan butang "Janji Temu via Telegram".', 'Hantar mesej dengan nama, kelas dan tujuan sesi kaunseling.', 'Tunggu pengesahan tarikh dan masa sesi.'],
     staf: ['khairul'],
-    pautan: [{ label: 'Janji Temu WhatsApp', url: PAUTAN.whatsappKaunseling }],
+    pautan: [{ label: 'Janji Temu via Telegram', url: PAUTAN.telegramHep }],
   },
   {
     id: 'rumah-sewa',
@@ -197,7 +194,7 @@ export const TOPIK: Topik[] = [
     ringkas: 'Penginapan seliaan kolej',
     ikon: 'House',
     pengenalan: 'Kolej menyelia rumah sewa untuk pelajar. Permohonan untuk menduduki rumah sewa dibuat terus kepada Penyelaras Rumah Sewa.',
-    langkah: ['Hantar mesej WhatsApp kepada En. Anas melalui butang di bawah.', 'Nyatakan nama, kelas dan keperluan penginapan anda.', 'Ikut arahan penyelaras untuk proses seterusnya.'],
+    langkah: ['Hantar mesej Telegram kepada En. Anas melalui butang di bawah.', 'Nyatakan nama, kelas dan keperluan penginapan anda.', 'Ikut arahan penyelaras untuk proses seterusnya.'],
     borang: ['rumah-sewa'],
     staf: ['anas'],
   },

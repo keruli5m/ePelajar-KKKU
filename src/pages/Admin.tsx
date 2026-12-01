@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { CheckCircle2, Clock, Eye, FileBadge, Loader2, LockKeyhole, LogOut, Megaphone, MessageCircle, RefreshCw, Save, Search, Send, ShieldCheck, XCircle } from 'lucide-react';
+import { CheckCircle2, Clock, Eye, Copy, FileBadge, Loader2, LockKeyhole, LogOut, Megaphone, RefreshCw, Save, Search, Send, ShieldCheck, XCircle } from 'lucide-react';
 import { BULAN, PROGRAM, formatIC, tarikhMelayu, type Permohonan, type StatusSurat } from '@/data/surat';
 import Modal from '@/components/Modal';
 import { PanelHebahan, PanelTelegram } from '@/pages/AdminHebahan';
@@ -90,6 +90,7 @@ function Butiran({ p, sesi, onKemaskini, onTutup }: { p: Permohonan; sesi: Sesi;
   const [sebab, setSebab] = useState('');
   const [modTolak, setModTolak] = useState(false);
   const [sahLulus, setSahLulus] = useState(false);
+  const [disalin, setDisalin] = useState(false);
   const bolehUbah = p.status !== 'LULUS';
   const berubah = ['nama', 'ic', 'matrik', 'program', 'semester', 'telefon', 'tujuan'].some((k) => String(b[k as keyof typeof b]) !== String(p[k as keyof Permohonan])) || `${b.bulan} ${b.tahun}` !== p.tamat;
 
@@ -127,8 +128,7 @@ function Butiran({ p, sesi, onKemaskini, onTutup }: { p: Permohonan; sesi: Sesi;
   };
 
   const pautanStatus = `${location.origin}${location.pathname}#/surat/${p.id}`;
-  const telefonWa = p.telefon.replace(/^\+/, '').replace(/^0/, '60');
-  const mesejWa =
+  const mesejPelajar =
     p.status === 'LULUS'
       ? `Salam ${p.nama}, surat pengesahan pelajar anda telah DILULUSKAN. Muat turun di: ${pautanStatus}`
       : p.status === 'DITOLAK'
@@ -201,7 +201,21 @@ function Butiran({ p, sesi, onKemaskini, onTutup }: { p: Permohonan; sesi: Sesi;
             <button onClick={() => { setModTolak(true); setSahLulus(false); }} className="inline-flex items-center gap-2 rounded-full border-2 border-red-500 px-5 py-1.5 text-sm font-bold text-red-600 hover:bg-red-50"><XCircle size={16} /> Tolak</button>
           )}
           {p.status === 'LULUS' && <button onClick={lihatPdf} disabled={!!sibuk} className="btn-pejal !py-2">{sibuk === 'pdf' ? <Loader2 size={15} className="animate-spin" /> : <Eye size={15} />} Lihat Surat PDF</button>}
-          <a href={`https://wa.me/${telefonWa}?text=${encodeURIComponent(mesejWa)}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-600"><MessageCircle size={15} /> WhatsApp Pelajar</a>
+          <button
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(mesejPelajar);
+                setDisalin(true);
+                setTimeout(() => setDisalin(false), 2000);
+              } catch {
+                /* abaikan */
+              }
+            }}
+            className="inline-flex items-center gap-2 rounded-full border-2 border-slate-200 px-4 py-1.5 text-sm font-bold text-slate-600 hover:bg-slate-50"
+            title="Salin mesej status + pautan untuk dihantar kepada pelajar"
+          >
+            <Copy size={15} /> {disalin ? 'Disalin!' : 'Salin Mesej Pelajar'}
+          </button>
         </div>
       </div>
     </Modal>

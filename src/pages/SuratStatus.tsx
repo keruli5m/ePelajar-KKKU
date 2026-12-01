@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { CheckCircle2, Clock, Copy, Download, Eye, FileBadge, Loader2, MessageCircle, RefreshCw, XCircle } from 'lucide-react';
+import { CheckCircle2, Clock, Copy, Download, Eye, FileBadge, Loader2, RefreshCw, Send, XCircle } from 'lucide-react';
 import KepalaHalaman from '@/components/KepalaHalaman';
 import { tarikhMelayu, type PermohonanAwam } from '@/data/surat';
 import { PAUTAN } from '@/data/portal';
@@ -120,7 +120,7 @@ export default function SuratStatus() {
                 </>
               )}
               {data.status === 'DITOLAK' && <Link to="/surat-pengesahan" className="btn-pejal">Mohon semula</Link>}
-              <a href={PAUTAN.whatsappHep} target="_blank" rel="noopener noreferrer" className="btn-garis"><MessageCircle size={16} /> Hubungi HEP</a>
+              <a href={PAUTAN.telegramHep} target="_blank" rel="noopener noreferrer" className="btn-garis"><Send size={16} /> Hubungi HEP (Telegram)</a>
             </div>
           </div>
         )}

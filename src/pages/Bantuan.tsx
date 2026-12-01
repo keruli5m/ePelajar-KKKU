@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Bot, ClipboardCheck, ExternalLink, HeartHandshake, MessageCircle, Send, UserCheck } from 'lucide-react';
+import { Bot, ClipboardCheck, ExternalLink, HeartHandshake, Send, UserCheck } from 'lucide-react';
 import { PAUTAN } from '@/data/portal';
 import KepalaHalaman from '@/components/KepalaHalaman';
 
@@ -10,8 +10,8 @@ export default function Bantuan() {
 
       <section className="kontena grid gap-5 pt-10 md:grid-cols-2 lg:grid-cols-3">
         {[
-          { ikon: UserCheck, lencana: 'HEP', tajuk: 'Hal Ehwal Pelajar', sub: 'Hubungi pegawai pembangunan untuk bantuan kebajikan, disiplin & urusan pelajar.', url: PAUTAN.whatsappHep, cta: 'WhatsApp HEP', warna: 'bg-emerald-500 hover:bg-emerald-600' },
-          { ikon: HeartHandshake, lencana: 'Bimbingan', tajuk: 'Kaunseling', sub: 'Dapatkan bimbingan dan khidmat nasihat profesional untuk kesejahteraan anda.', url: PAUTAN.whatsappKaunseling, cta: 'Janji Temu WhatsApp', warna: 'bg-brand-600 hover:bg-brand-700' },
+          { ikon: UserCheck, lencana: 'HEP', tajuk: 'Hal Ehwal Pelajar', sub: 'Hubungi pegawai pembangunan untuk bantuan kebajikan, disiplin & urusan pelajar.', url: PAUTAN.telegramHep, cta: 'Telegram HEP', warna: 'bg-[#229ED9] hover:brightness-110' },
+          { ikon: HeartHandshake, lencana: 'Bimbingan', tajuk: 'Kaunseling', sub: 'Dapatkan bimbingan dan khidmat nasihat profesional untuk kesejahteraan anda.', url: PAUTAN.telegramHep, cta: 'Janji Temu via Telegram', warna: 'bg-brand-600 hover:bg-brand-700' },
         ].map((k) => (
           <article key={k.tajuk} className="kad flex flex-col p-7">
             <div className="flex items-start justify-between">
@@ -21,7 +21,7 @@ export default function Bantuan() {
             <h2 className="mt-5 text-xl font-extrabold text-ink-900">{k.tajuk}</h2>
             <p className="mt-2 flex-1 text-sm text-slate-500">{k.sub}</p>
             <a href={k.url} target="_blank" rel="noopener noreferrer" className={`mt-6 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold text-white transition ${k.warna}`}>
-              <MessageCircle size={17} /> {k.cta}
+              <Send size={17} /> {k.cta}
             </a>
           </article>
         ))}
