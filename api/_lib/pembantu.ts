@@ -1,4 +1,4 @@
-import { GoogleGenAI } from '@google/genai';
+import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import { BORANG, DIREKTORI, KOLEJ, PAUTAN, TARIKH_PENTING, TOPIK } from '../../src/data/portal.js';
 import { JADUAL_KELAS, SENARAI_KELAS, SESI_JADUAL, SESI_TAKWIM, TAKWIM } from '../../src/data/akademik.js';
 import { senaraiHebahan } from './hebahan.js';
@@ -6,6 +6,10 @@ import { senaraiHebahan } from './hebahan.js';
 // Otak "Pembantu ePelajar" — dikongsi oleh chatbot portal (/api/chat) dan bot Telegram (/api/telegram).
 
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash';
+const THINKING = (String(process.env.GEMINI_THINKING || 'MINIMAL').toUpperCase() as ThinkingLevel) || ThinkingLevel.MINIMAL;
+
+// Cache hebahan dalam memori fungsi (60 saat) — elak panggilan pangkalan data setiap soalan
+let cacheHebahan: { t: number; teks: string } | null = null;
 
 const PENGETAHUAN = [
   `Institusi: ${KOLEJ.nama} (${KOLEJ.negeri}). Unit: ${KOLEJ.unit}. Emel HEP: ${KOLEJ.emel}.`,
@@ -53,6 +57,13 @@ export interface Mesej {
 export const geminiSedia = () => Boolean(process.env.GEMINI_API_KEY);
 
 async function konteksHebahan() {
+  if (cacheHebahan && Date.now() - cacheHebahan.t < 60_000) return cacheHebahan.teks;
+  const teks = await bacaHebahan();
+  cacheHebahan = { t: Date.now(), teks };
+  return teks;
+}
+
+async function bacaHebahan() {
   try {
     const xs = await senaraiHebahan(15);
     if (!xs.length) return '';
@@ -72,7 +83,13 @@ export async function jawab(mesej: Mesej[], tambahan = ''): Promise<string> {
   const r = await ai.models.generateContent({
     model: MODEL,
     contents: bersih,
-    config: { systemInstruction: ARAHAN_ASAS + (await konteksHebahan()) + tambahan, temperature: 0.4, maxOutputTokens: 800 },
+    config: {
+      systemInstruction: ARAHAN_ASAS + (await konteksHebahan()) + tambahan,
+      temperature: 0.4,
+      maxOutputTokens: 1024,
+      // Soal jawab ringkas: "berfikir" minimum supaya jawapan laju (lalai Gemini 3.5 = MEDIUM, lambat)
+      thinkingConfig: /^gemini-2/.test(MODEL) ? { thinkingBudget: /pro/.test(MODEL) ? 128 : 0 } : { thinkingLevel: THINKING },
+    },
   });
   return r.text?.trim() || 'Maaf, saya tidak dapat menjawab sekarang.';
 }

@@ -69,7 +69,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     } else if (!(await bolehHantar(`tg:${chat}`, 30))) {
       await balas(chat, 'Anda telah bertanya terlalu banyak soalan dalam sejam. Cuba lagi sebentar lagi 🙏');
     } else {
-      await tg('sendChatAction', { chat_id: chat, action: 'typing' }).catch(() => {});
+      tg('sendChatAction', { chat_id: chat, action: 'typing' }).catch(() => {});
       const jawapan = await jawab(
         [{ role: 'user', text: teks.slice(0, 1000) }],
         `\n\nANDA SEDANG MENJAWAB DI TELEGRAM. Jawab ringkas (maksimum ~150 patah perkataan). Portal: ${portal}.${channel ? ` Channel hebahan: ${channel}.` : ''}`,
