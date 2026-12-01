@@ -8,7 +8,8 @@ import KepalaHalaman from '@/components/KepalaHalaman';
 import { useKelasSaya } from '@/components/KelasHariIni';
 
 // Lajur: pagi awal, pagi lewat (10.15 / 11.15), petang
-const LAJUR = [['8.00'], ['10.15', '11.15'], ['2.00']];
+// Lajur: pagi (8.00/9.00), tengah hari (10.15/11.15), petang (2.00)
+const LAJUR = [['8.00', '9.00'], ['10.15', '11.15'], ['2.00']];
 
 export default function Jadual() {
   const [params, setParams] = useSearchParams();
@@ -78,7 +79,7 @@ export default function Jadual() {
                 <thead>
                   <tr className="bg-ink-900 text-left text-xs uppercase tracking-wider text-white">
                     <th className="w-28 px-4 py-3">Hari</th>
-                    <th className="px-4 py-3"><div className="grid grid-cols-3 gap-2"><span>8.00 pagi</span><span>10.15 / 11.15 pagi</span><span>2.00 petang</span></div></th>
+                    <th className="px-4 py-3"><div className="grid grid-cols-3 gap-2"><span>Pagi (8.00 – 10.00)</span><span>Tengah hari (10.15 – 1.15)</span><span>Petang (2.00 – 5.00)</span></div></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -98,8 +99,9 @@ export default function Jadual() {
                                   <div key={s.time} className="rounded-xl border border-slate-200 bg-white p-3">
                                     <p className="text-[11px] font-bold text-brand-700">{s.time}</p>
                                     <p className="mt-1 text-[13px] font-bold leading-snug text-ink-900">{s.subject}</p>
-                                    <p className="mt-1.5 flex items-center gap-1 text-[11px] text-slate-500"><User size={11} /> {s.lecturer}</p>
-                                    <p className="flex items-center gap-1 text-[11px] text-slate-500"><MapPin size={11} /> {s.location}</p>
+                                    {s.lecturer && <p className="mt-1.5 flex items-center gap-1 text-[11px] text-slate-500"><User size={11} className="shrink-0" /> {s.lecturer}</p>}
+                                    {s.location && <p className="flex items-center gap-1 text-[11px] text-slate-500"><MapPin size={11} className="shrink-0" /> {s.location}</p>}
+                                    {s.nota && <p className="mt-1 text-[11px] italic text-amber-700">{s.nota}</p>}
                                   </div>
                                 ))}
                               </div>
@@ -125,7 +127,8 @@ export default function Jadual() {
                       <div key={i} className="rounded-xl border border-slate-200 bg-white p-3">
                         <p className="text-[11px] font-bold text-brand-700">{s.time}</p>
                         <p className="text-sm font-bold text-ink-900">{s.subject}</p>
-                        <p className="text-xs text-slate-500">{s.lecturer} · {s.location}</p>
+                        <p className="text-xs text-slate-500">{[s.lecturer, s.location].filter(Boolean).join(' · ')}</p>
+                        {s.nota && <p className="text-xs italic text-amber-700">{s.nota}</p>}
                       </div>
                     ))}
                   </div>

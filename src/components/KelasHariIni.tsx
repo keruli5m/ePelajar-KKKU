@@ -8,7 +8,8 @@ const KUNCI = 'epelajar_kelas_saya';
 export function useKelasSaya() {
   const [kelas, setKelas] = useState<string>(() => {
     try {
-      return localStorage.getItem(KUNCI) || SENARAI_KELAS[0].id;
+      const simpan = localStorage.getItem(KUNCI);
+      return simpan && JADUAL_KELAS[simpan] ? simpan : SENARAI_KELAS[0].id;
     } catch {
       return SENARAI_KELAS[0].id;
     }
@@ -88,6 +89,7 @@ export default function KelasHariIni({ ringkas = false }: { ringkas?: boolean })
                 </p>
               )}
               {ringkas && s.location && <p className="mt-0.5 text-xs text-slate-500">{s.location}</p>}
+              {s.nota && <p className="mt-0.5 text-xs italic text-amber-700">{s.nota}</p>}
             </div>
           </li>
         ))}

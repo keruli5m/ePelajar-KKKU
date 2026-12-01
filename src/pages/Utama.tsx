@@ -139,7 +139,7 @@ export default function Utama() {
   }, [params, setParams]);
 
   const ALAT = [
-    { ikon: CalendarDays, tajuk: 'Jadual & Takwim', sub: 'Jadual 8 kelas & takwim akademik', lencana: SESI_TAKWIM, to: '/jadual', cta: 'Lihat Jadual' },
+    { ikon: CalendarDays, tajuk: 'Jadual & Takwim', sub: `Jadual ${SENARAI_KELAS.length} kelas & takwim akademik`, lencana: SESI_TAKWIM, to: '/jadual', cta: 'Lihat Jadual' },
     { ikon: ClipboardList, tajuk: 'Borang & Dokumen', sub: 'Permohonan surat, zakat, kad matrik & lain-lain', lencana: `${BORANG.length} borang`, to: '/borang', cta: 'Buka Borang' },
     { ikon: Calculator, tajuk: 'Kalkulator HPNM', sub: 'Kira anggaran PNM & HPNM anda', lencana: 'Alat', to: '/kalkulator', cta: 'Kira Sekarang' },
     { ikon: Users, tajuk: 'Direktori Pegawai', sub: 'Hubungi pegawai HEP & JPP terus melalui Telegram', lencana: `${DIREKTORI.length} kenalan`, to: '/direktori', cta: 'Lihat Direktori' },
