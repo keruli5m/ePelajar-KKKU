@@ -8,6 +8,9 @@ import { sahkanHebahan, type ItemHebahan } from '../src/data/hebahan.js';
 import { dapatkanHebahan, padamHebahan, senaraiHebahan, simpanHebahan } from './_lib/hebahan.js';
 import { idRawak } from './_lib/auth.js';
 import { urlAsas } from './_lib/umum.js';
+import { dapatkanBorang, senaraiBorang, simpanBorang } from './_lib/borang.js';
+import { ambilFailTelegram, buangStaf, janaKodDaftar, senaraiStaf } from './_lib/staf.js';
+import type { StatusBorang } from '../src/data/borangDalaman.js';
 import { CHANNEL, hantarKeChannel, kemaskiniDiChannel, padamDiChannel, rahsiaWebhook, telegramSedia, tg } from './_lib/telegram.js';
 
 // Format rujukan: "<awalan> (<nombor>)" — contoh: KKKU/PELJ/600-1/17 JLD 5 (29)
@@ -42,6 +45,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // ---------------- Hebahan & aktiviti
     if (aksi.startsWith('hebahan')) return await urusHebahan(aksi, req, res, staf.nama);
     if (aksi.startsWith('telegram')) return await urusTelegram(aksi, req, res);
+    if (aksi.startsWith('borang') || aksi.startsWith('staf')) return await urusBorang(aksi, req, res, staf.nama);
 
     const id = String(req.query.id || bacaBadan(req).id || '');
     const p = await dapatkan(id);
@@ -206,6 +210,61 @@ async function urusTelegram(aksi: string, req: VercelRequest, res: VercelRespons
     const m = await tg<{ message_id: number }>('sendMessage', { chat_id: CHANNEL(), text: '✅ Ujian sambungan daripada portal ePelajar KKKULIM. Mesej ini akan dipadam.' });
     await new Promise((r) => setTimeout(r, 1500));
     await padamDiChannel(m.message_id);
+    return res.status(200).json({ ok: true });
+  }
+  return res.status(400).json({ error: 'Aksi tidak sah.' });
+}
+
+// ============================================================ Borang dalaman & staf Telegram
+async function urusBorang(aksi: string, req: VercelRequest, res: VercelResponse, staf: string) {
+  if (aksi === 'borang-senarai') return res.status(200).json({ senarai: await senaraiBorang() });
+
+  if (aksi === 'borang-fail') {
+    const p = await dapatkanBorang(String(req.query.id || ''));
+    if (!p?.fail) return res.status(404).json({ error: 'Tiada lampiran.' });
+    const r = await ambilFailTelegram(p.fail.telegramFileId);
+    if (!r.ok) return res.status(502).json({ error: 'Gagal memuat turun lampiran.' });
+    res.setHeader('Content-Type', p.fail.jenis);
+    res.setHeader('Content-Disposition', `inline; filename="${p.fail.nama.replace(/"/g, '')}"`);
+    return res.status(200).send(Buffer.from(await r.arrayBuffer()));
+  }
+
+  if (aksi === 'staf-senarai') {
+    const senarai = await senaraiStaf();
+    let bot = '';
+    try {
+      bot = telegramSedia() ? (await tg<{ username: string }>('getMe')).username : '';
+    } catch {
+      /* abaikan */
+    }
+    return res.status(200).json({ senarai, bot });
+  }
+
+  if (req.method !== 'POST') return res.status(405).end();
+  const b = bacaBadan(req);
+
+  if (aksi === 'borang-kemaskini') {
+    const p = await dapatkanBorang(String(b.id || ''));
+    if (!p) return res.status(404).json({ error: 'Permohonan tidak dijumpai.' });
+    const status = String(b.status || p.status) as StatusBorang;
+    if (!['MENUNGGU', 'DILULUSKAN', 'DITOLAK', 'SELESAI'].includes(status)) return res.status(400).json({ error: 'Status tidak sah.' });
+    const catatan = String(b.catatan ?? p.catatan ?? '').trim().slice(0, 500);
+    if (status === 'DITOLAK' && catatan.length < 3) return res.status(400).json({ error: 'Sila nyatakan sebab dalam catatan.' });
+    Object.assign(p, { status, catatan: catatan || undefined, dikemaskini: new Date().toISOString(), oleh: staf });
+    await simpanBorang(p);
+    return res.status(200).json(p);
+  }
+
+  if (aksi === 'staf-kod') {
+    if (!telegramSedia()) return res.status(400).json({ error: 'Telegram belum disambung.' });
+    const nama = String(b.nama || staf).trim().slice(0, 60) || staf;
+    const kod = await janaKodDaftar(nama);
+    const bot = (await tg<{ username: string }>('getMe')).username;
+    return res.status(200).json({ pautan: `https://t.me/${bot}?start=staf_${kod}`, tamat: 15 });
+  }
+
+  if (aksi === 'staf-buang') {
+    await buangStaf(Number(b.chatId));
     return res.status(200).json({ ok: true });
   }
   return res.status(400).json({ error: 'Aksi tidak sah.' });

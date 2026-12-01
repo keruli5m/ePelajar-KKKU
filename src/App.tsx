@@ -14,6 +14,8 @@ import SuratMohon from '@/pages/SuratMohon';
 import SuratStatus from '@/pages/SuratStatus';
 import SuratSahkan from '@/pages/SuratSahkan';
 import Admin from '@/pages/Admin';
+import BorangIsi from '@/pages/BorangIsi';
+import PermohonanStatus from '@/pages/PermohonanStatus';
 
 function SkrolAtas() {
   const { pathname, search } = useLocation();
@@ -42,6 +44,8 @@ export default function App() {
             <Route path="/surat/:id" element={<SuratStatus />} />
             <Route path="/sahkan/:id" element={<SuratSahkan />} />
             <Route path="/admin" element={<Admin />} />
+            <Route path="/borang/:id" element={<BorangIsi />} />
+            <Route path="/permohonan/:id" element={<PermohonanStatus />} />
             {/* Pautan lama */}
             <Route path="/akademik" element={<Navigate to="/jadual" replace />} />
             <Route path="/papan-kenyataan" element={<Navigate to="/aktiviti" replace />} />

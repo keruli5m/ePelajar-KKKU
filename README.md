@@ -53,3 +53,10 @@ bun run build
 Staf urus hebahan di `#/admin` → tab **Hebahan & Aktiviti** (disimpan di Redis). Hebahan dipaparkan di portal,
 dimasukkan ke konteks chatbot, dan boleh dihantar ke channel Telegram (suntingan/padam turut dikemas kini di channel).
 Tab **Telegram** menyemak token/channel dan mendaftar webhook bot (`/api/telegram`) untuk soal jawab pelajar.
+
+## Borang dalam portal
+
+`src/data/borangDalaman.ts` mentakrif borang (Bantuan Zakat, Kad Matrik, Pelepasan Kuliah) — medan disalin daripada Google Form asal.
+Pelajar isi di `#/borang/<id>`, semak status di `#/permohonan/<id>`. Staf urus di `#/admin` → tab **Borang**.
+Notifikasi Telegram dihantar kepada staf berdaftar (tab **Telegram** → *Daftar Telegram Saya untuk Notifikasi*).
+Lampiran pelajar (≤3 MB) disimpan sebagai dokumen Telegram dalam chat staf (file_id disimpan di Redis).

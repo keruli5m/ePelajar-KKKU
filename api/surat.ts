@@ -1,7 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { bolehHantar, dapatkan, simpan, storanSedia } from './_lib/storan.js';
 import { idRawak, ipPeminta } from './_lib/auth.js';
-import { bacaBadan, urlSemak } from './_lib/umum.js';
+import { bacaBadan, urlAsas, urlSemak } from './_lib/umum.js';
+import { maklumkanStaf } from './_lib/staf.js';
+import { escHtml } from './_lib/telegram.js';
 import { janaPdfSurat } from './_lib/pdf-surat.js';
 import { keAwam, sahkanButiran, type Permohonan } from '../src/data/surat.js';
 
@@ -21,6 +23,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       }
       const p: Permohonan = { ...semak.data, id: idRawak(), status: 'MENUNGGU', dihantar: new Date().toISOString() };
       await simpan(p, true);
+      await maklumkanStaf(
+        `🆕 <b>Permohonan baharu</b>\n<b>Surat Pengesahan Pelajar</b>\n\n👤 ${escHtml(p.nama)}\n• No. Matrik: ${escHtml(p.matrik)}\n• Program: ${escHtml(p.program)}\n• Tujuan: ${escHtml(p.tujuan)}`,
+        [[{ text: '🔐 Buka Panel Staf', url: `${urlAsas(req)}/#/admin` }]],
+      ).catch(() => {});
       return res.status(201).json({ id: p.id });
     }
 

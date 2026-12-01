@@ -4,6 +4,7 @@ import { geminiSedia, jawab } from './_lib/pembantu.js';
 import { senaraiHebahan } from './_lib/hebahan.js';
 import { bolehHantar } from './_lib/storan.js';
 import { urlAsas } from './_lib/umum.js';
+import { buangStaf, senaraiStaf, tambahStaf, tebusKod } from './_lib/staf.js';
 
 // Webhook bot Telegram: soal jawab pelajar menggunakan Pembantu ePelajar (Gemini).
 interface Kemaskini {
@@ -38,7 +39,20 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   ];
 
   try {
-    if (teks.startsWith('/start') || teks.startsWith('/bantuan') || teks.startsWith('/help')) {
+    const kodStaf = teks.match(/^\/start\s+staf_([a-f0-9]{24})$/);
+    if (kodStaf) {
+      const nama = await tebusKod(kodStaf[1]);
+      if (!nama) {
+        await balas(chat, '❌ Pautan pendaftaran tidak sah atau telah tamat tempoh. Jana pautan baharu dari Panel Staf → Telegram.');
+      } else {
+        await tambahStaf({ chatId: chat, nama, sejak: new Date().toISOString() });
+        await balas(chat, `✅ <b>${escHtml(nama)}</b>, anda kini akan menerima notifikasi setiap kali ada permohonan baharu di portal ePelajar.\n\nHantar /berhenti untuk berhenti menerima notifikasi.`);
+      }
+    } else if (teks.startsWith('/berhenti')) {
+      const ada = (await senaraiStaf()).some((s) => s.chatId === chat);
+      if (ada) await buangStaf(chat);
+      await balas(chat, ada ? '🔕 Notifikasi permohonan dihentikan untuk chat ini.' : 'Chat ini tidak berdaftar untuk notifikasi staf.');
+    } else if (teks.startsWith('/start') || teks.startsWith('/bantuan') || teks.startsWith('/help')) {
       await balas(
         chat,
         `Assalamualaikum ${escHtml(m.from?.first_name || '')}! 👋\n\nSaya <b>Pembantu ePelajar KKKULIM</b>. Tanya saya tentang borang, surat pengesahan, takwim, jadual kelas atau pegawai yang perlu dihubungi.\n\n<b>Arahan:</b>\n/hebahan — 5 hebahan terkini\n/bantuan — paparan ini${channel ? '\n\nSertai channel untuk notifikasi setiap kali ada hebahan baharu.' : ''}`,

@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { CheckCircle2, Clock, Eye, Copy, FileBadge, Loader2, LockKeyhole, LogOut, Megaphone, RefreshCw, Save, Search, Send, ShieldCheck, XCircle } from 'lucide-react';
+import { CheckCircle2, ClipboardList, Clock, Eye, Copy, FileBadge, Loader2, LockKeyhole, LogOut, Megaphone, RefreshCw, Save, Search, Send, ShieldCheck, XCircle } from 'lucide-react';
 import { BULAN, PROGRAM, formatIC, tarikhMelayu, type Permohonan, type StatusSurat } from '@/data/surat';
 import Modal from '@/components/Modal';
 import { PanelHebahan, PanelTelegram } from '@/pages/AdminHebahan';
+import { PanelBorang, PanelNotifikasiStaf } from '@/pages/AdminBorang';
 
 const KUNCI = 'epelajar_admin_sesi';
 
@@ -240,7 +241,7 @@ export default function Admin() {
     setData([]);
   }, []);
 
-  const [panel, setPanel] = useState<'surat' | 'hebahan' | 'telegram'>('surat');
+  const [panel, setPanel] = useState<'surat' | 'borang' | 'hebahan' | 'telegram'>('surat');
   const [tgAktif, setTgAktif] = useState(false);
   const apiS = useCallback(
     async <T,>(aksi: string, opts?: { id?: string; body?: unknown }) => {
@@ -309,6 +310,7 @@ export default function Admin() {
       <div className="no-scrollbar mb-6 flex gap-1 overflow-x-auto border-b border-slate-200">
         {([
           ['surat', FileBadge, 'Surat Pengesahan'],
+          ['borang', ClipboardList, 'Borang'],
           ['hebahan', Megaphone, 'Hebahan & Aktiviti'],
           ['telegram', Send, 'Telegram'],
         ] as const).map(([k, I, l]) => (
@@ -320,7 +322,13 @@ export default function Admin() {
       </div>
 
       {panel === 'hebahan' && <PanelHebahan api={apiS} telegramAktif={tgAktif} />}
-      {panel === 'telegram' && <PanelTelegram api={apiS} onStatus={setTgAktif} />}
+      {panel === 'borang' && <PanelBorang api={apiS} token={sesi.token} />}
+      {panel === 'telegram' && (
+        <>
+          <PanelTelegram api={apiS} onStatus={setTgAktif} />
+          <PanelNotifikasiStaf api={apiS} namaStaf={sesi.nama} />
+        </>
+      )}
 
       {panel === 'surat' && (<>
 

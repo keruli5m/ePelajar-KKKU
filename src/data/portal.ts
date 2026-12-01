@@ -57,9 +57,9 @@ export interface Borang {
 
 export const BORANG: Borang[] = [
   { id: 'surat-pengesahan', tajuk: 'Surat Pengesahan Pelajar', keterangan: 'Mohon dalam talian — selepas diluluskan HEP, muat turun surat rasmi (PDF) dengan kod QR semakan.', kategori: 'Akademik', url: '#/surat-pengesahan', jenis: 'dalaman' },
-  { id: 'bantuan-zakat', tajuk: 'Bantuan Zakat Pelajar', keterangan: 'Permohonan bantuan zakat khusus untuk pelajar yang layak.', kategori: 'Bantuan', url: 'https://forms.gle/YN6XGM4xp614EbUb7', jenis: 'gform' },
-  { id: 'pelepasan-kuliah', tajuk: 'Borang Pelepasan Kuliah', keterangan: 'Bagi pelajar yang mewakili kolej dalam aktiviti luar atau tugasan rasmi.', kategori: 'Aktiviti', url: 'https://forms.gle/juqcVop6KvBfwz2Y8', jenis: 'gform' },
-  { id: 'kad-matrik', tajuk: 'Permohonan Kad Matrik (Gantian)', keterangan: 'Gantian kad matrik yang hilang, rosak atau permohonan baharu.', kategori: 'Pentadbiran', url: 'https://forms.gle/18fnyaiUer3mtasp6', jenis: 'gform' },
+  { id: 'bantuan-zakat', tajuk: 'Bantuan Zakat Pelajar', keterangan: 'Permohonan bantuan zakat khusus untuk pelajar muslim yang layak. Isi terus dalam portal.', kategori: 'Bantuan', url: '#/borang/zakat', jenis: 'dalaman' },
+  { id: 'pelepasan-kuliah', tajuk: 'Borang Pelepasan Kuliah', keterangan: 'Rekod ketidakhadiran rasmi bagi pelajar yang mewakili kolej dalam aktiviti luar. Boleh lampirkan surat jemputan.', kategori: 'Aktiviti', url: '#/borang/pelepasan-kuliah', jenis: 'dalaman' },
+  { id: 'kad-matrik', tajuk: 'Permohonan Kad Matrik (Gantian)', keterangan: 'Cetakan semula kad matrik yang hilang, rosak atau dicuri (bayaran RM35/kad).', kategori: 'Pentadbiran', url: '#/borang/kad-matrik', jenis: 'dalaman' },
   { id: 'rumah-sewa', tajuk: 'Permohonan Rumah Sewa', keterangan: 'Mohon menduduki rumah sewa seliaan kolej melalui En. Anas.', kategori: 'Kemudahan', url: PAUTAN.telegramRumahSewa, jenis: 'telegram' },
   { id: 'aduan', tajuk: 'Borang Aduan Rasmi', keterangan: 'Salurkan aduan fasiliti atau akademik untuk tindakan segera.', kategori: 'Aduan', url: PAUTAN.aduan, jenis: 'gform' },
 ];
@@ -174,7 +174,7 @@ export const TOPIK: Topik[] = [
     ringkas: 'Bantuan zakat & kewangan pelajar',
     ikon: 'HandCoins',
     pengenalan: 'Pelajar yang memerlukan bantuan kewangan boleh memohon Bantuan Zakat Pelajar. Permohonan disemak oleh Penyelaras Bantuan Kewangan.',
-    langkah: ['Isi Borang Bantuan Zakat Pelajar secara dalam talian.', 'Pastikan maklumat peribadi dan kelas diisi dengan tepat.', 'Hubungi penyelaras melalui Telegram jika ada pertanyaan tentang status permohonan.'],
+    langkah: ['Isi Borang Bantuan Zakat Pelajar dalam portal ini.', 'Simpan pautan semakan status yang diberi selepas menghantar.', 'Hubungi penyelaras melalui Telegram jika ada pertanyaan.'],
     borang: ['bantuan-zakat'],
     staf: ['norsyariza'],
   },
@@ -262,7 +262,7 @@ export const TOPIK: Topik[] = [
     ringkas: 'Gantian kad hilang / rosak',
     ikon: 'IdCard',
     pengenalan: 'Kad matrik yang hilang atau rosak boleh digantikan melalui borang permohonan dalam talian.',
-    langkah: ['Isi Borang Permohonan Kad Matrik (Gantian).', 'Ikut arahan HEP untuk pengambilan kad.'],
+    langkah: ['Isi Borang Permohonan Kad Matrik (Gantian) dalam portal ini.', 'Semak status permohonan melalui pautan yang diberi.', 'Bayaran cetakan semula ialah RM35/kad — ikut arahan HEP untuk bayaran & pengambilan kad.'],
     borang: ['kad-matrik'],
     staf: ['khairul'],
   },
