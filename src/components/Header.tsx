@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ChevronDown, ExternalLink, Menu, X } from 'lucide-react';
+import { ChevronDown, ExternalLink, LockKeyhole, Menu, X } from 'lucide-react';
 import Logo from '@/components/Logo';
 import { PAUTAN } from '@/data/portal';
 
@@ -97,9 +97,18 @@ export default function Header() {
           </div>
         </nav>
 
-        <a href={PAUTAN.ccms} target="_blank" rel="noopener noreferrer" className="hidden rounded-full border border-white/15 px-4 py-2 text-xs font-bold text-white transition hover:border-oren-500 hover:bg-oren-500 hover:text-ink-900 xl:inline-flex">
-          Log Masuk CCMS
-        </a>
+        <NavLink
+          to="/admin"
+          title="Log Masuk Staf"
+          aria-label="Log Masuk Staf"
+          className={({ isActive }) =>
+            `hidden h-10 w-10 shrink-0 place-items-center rounded-full border transition xl:grid ${
+              isActive ? 'border-oren-500 bg-oren-500 text-ink-900' : 'border-white/15 text-slate-300 hover:border-oren-500 hover:bg-oren-500 hover:text-ink-900'
+            }`
+          }
+        >
+          <LockKeyhole size={17} />
+        </NavLink>
 
         <button onClick={() => setBuka(true)} className="rounded-lg p-2 text-slate-200 hover:bg-white/10 xl:hidden" aria-label="Buka menu">
           <Menu size={24} />
@@ -123,9 +132,9 @@ export default function Header() {
                   {m.label}
                 </NavLink>
               ))}
-              <a href={PAUTAN.ccms} target="_blank" rel="noopener noreferrer" className="mt-4 flex items-center justify-between rounded-lg border border-white/15 px-4 py-3 text-sm font-bold text-white">
-                Log Masuk CCMS <ExternalLink size={14} />
-              </a>
+              <NavLink to="/admin" className="mt-4 flex items-center justify-between rounded-lg border border-white/15 px-4 py-3 text-sm font-bold text-white">
+                Log Masuk Staf <LockKeyhole size={15} />
+              </NavLink>
             </nav>
           </div>
         </div>
