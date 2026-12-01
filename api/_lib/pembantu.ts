@@ -5,8 +5,15 @@ import { senaraiHebahan } from './hebahan.js';
 
 // Otak "Pembantu ePelajar" — dikongsi oleh chatbot portal (/api/chat) dan bot Telegram (/api/telegram).
 
-const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash';
+// Rantaian model: jika satu sibuk (503/429) atau lambat, cuba model seterusnya.
+// GEMINI_MODEL (jika ditetapkan) dicuba dahulu. gemini-3.5-flash lama telah ditamatkan & kerap "high demand".
+const MODEL_LALAI = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash'];
+const MODEL_ENV = (process.env.GEMINI_MODEL || '').trim();
+const RANTAI = [...new Set([...(MODEL_ENV && MODEL_ENV !== 'gemini-3.5-flash' ? [MODEL_ENV] : []), ...MODEL_LALAI])];
+const HAD_MASA_MS = 15_000;
 const THINKING = (String(process.env.GEMINI_THINKING || 'MINIMAL').toUpperCase() as ThinkingLevel) || ThinkingLevel.MINIMAL;
+const thinkingUntuk = (m: string) =>
+  /^gemini-2/.test(m) ? { thinkingBudget: /pro/.test(m) ? 128 : 0 } : { thinkingLevel: THINKING };
 
 // Cache hebahan dalam memori fungsi (60 saat) — elak panggilan pangkalan data setiap soalan
 let cacheHebahan: { t: number; teks: string } | null = null;
@@ -80,16 +87,38 @@ export async function jawab(mesej: Mesej[], tambahan = ''): Promise<string> {
     .map((m) => ({ role: m.role, parts: [{ text: m.text.slice(0, 1500) }] }));
   if (!bersih.length || bersih[bersih.length - 1].role !== 'user') throw new Error('Tiada soalan.');
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-  const r = await ai.models.generateContent({
-    model: MODEL,
-    contents: bersih,
-    config: {
-      systemInstruction: ARAHAN_ASAS + (await konteksHebahan()) + tambahan,
-      temperature: 0.4,
-      maxOutputTokens: 1024,
-      // Soal jawab ringkas: "berfikir" minimum supaya jawapan laju (lalai Gemini 3.5 = MEDIUM, lambat)
-      thinkingConfig: /^gemini-2/.test(MODEL) ? { thinkingBudget: /pro/.test(MODEL) ? 128 : 0 } : { thinkingLevel: THINKING },
-    },
-  });
-  return r.text?.trim() || 'Maaf, saya tidak dapat menjawab sekarang.';
+  const systemInstruction = ARAHAN_ASAS + (await konteksHebahan()) + tambahan;
+  let ralatAkhir: unknown;
+  for (const model of RANTAI) {
+    for (const denganThinking of [true, false]) {
+      const t0 = Date.now();
+      try {
+        const r = await ai.models.generateContent({
+          model,
+          contents: bersih,
+          config: {
+            systemInstruction,
+            temperature: 0.4,
+            maxOutputTokens: 1024,
+            // Soal jawab ringkas: "berfikir" minimum supaya jawapan laju
+            ...(denganThinking ? { thinkingConfig: thinkingUntuk(model) } : {}),
+            abortSignal: AbortSignal.timeout(HAD_MASA_MS),
+          },
+        });
+        console.log(`Gemini ${model} ${Date.now() - t0}ms`);
+        const teks = r.text?.trim();
+        if (teks) return teks;
+        break; // jawapan kosong → cuba model lain
+      } catch (e) {
+        ralatAkhir = e;
+        const status = (e as { status?: number }).status;
+        console.warn(`Gemini ${model} gagal (${status ?? (e as Error).name}) selepas ${Date.now() - t0}ms`);
+        // 400 mungkin kerana tetapan thinking tidak disokong → cuba sekali lagi tanpanya
+        if (status === 400 && denganThinking) continue;
+        break;
+      }
+    }
+  }
+  console.error('Semua model Gemini gagal:', ralatAkhir);
+  return 'Maaf, Pembantu AI sedang sibuk sekarang. Cuba lagi sebentar, atau hubungi HEP melalui Telegram.';
 }
