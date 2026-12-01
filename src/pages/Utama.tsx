@@ -12,6 +12,7 @@ import TajukSeksyen from '@/components/TajukSeksyen';
 import HabInformasi from '@/components/HabInformasi';
 import KelasHariIni from '@/components/KelasHariIni';
 import Modal from '@/components/Modal';
+import gambarHero from '@/assets/hero-kkkulim.webp';
 
 const bukaPembantu = () => window.dispatchEvent(new Event('buka-pembantu'));
 
@@ -151,8 +152,10 @@ export default function Utama() {
   return (
     <>
       {/* HERO */}
-      <section className="hero-latar relative overflow-hidden text-white">
-        <div className="kontena grid grid-cols-1 gap-10 py-12 sm:py-16 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:py-20">
+      <section className="relative overflow-hidden bg-ink-900 text-white">
+        <img src={gambarHero} alt="" aria-hidden="true" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[center_40%]" />
+        <div className="hero-tindih absolute inset-0" aria-hidden="true" />
+        <div className="kontena relative grid grid-cols-1 gap-10 py-12 sm:py-16 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:py-20">
           <div>
             <span className="lencana border-white/15 bg-white/5 text-slate-300">
               <Landmark size={12} /> Unit Pembangunan Pelajar · Kolej Komuniti Kulim
@@ -211,7 +214,7 @@ export default function Utama() {
         </div>
 
         {/* Ticker hebahan */}
-        <div className="flex items-center border-t border-white/10 bg-brand-800/90">
+        <div className="relative flex items-center border-t border-white/10 bg-brand-800/90 backdrop-blur">
           <span className="z-10 flex shrink-0 items-center gap-2 bg-brand-900 px-4 py-2.5 text-[11px] font-extrabold uppercase tracking-wider">
             <Bell size={13} /> Hebahan Rasmi
           </span>

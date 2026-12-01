@@ -80,6 +80,20 @@
   background-size: auto, auto, 40px 40px, 40px 40px;
 }
 
+/* Tindihan untuk gambar kampus di hero utama */
+.hero-tindih {
+  background:
+    radial-gradient(ellipse 45% 60% at 8% 15%, rgba(248, 148, 34, 0.18), transparent 60%),
+    linear-gradient(90deg, rgba(12, 14, 47, 0.96) 0%, rgba(12, 14, 47, 0.86) 38%, rgba(21, 24, 74, 0.62) 70%, rgba(21, 24, 74, 0.5) 100%),
+    linear-gradient(180deg, rgba(12, 14, 47, 0.25) 0%, rgba(12, 14, 47, 0.1) 50%, rgba(12, 14, 47, 0.85) 100%);
+}
+@media (max-width: 1023px) {
+  .hero-tindih {
+    background:
+      linear-gradient(180deg, rgba(12, 14, 47, 0.8) 0%, rgba(12, 14, 47, 0.9) 45%, rgba(12, 14, 47, 0.97) 100%);
+  }
+}
+
 @media print {
   .tiada-cetak { display: none !important; }
   body { background: white; }
