@@ -1,65 +1,9 @@
 import { useEffect, useState } from 'react';
-import {
-  AKTIVITI_TETAP,
-  HEBAHAN_TETAP,
-  SHEET_BASE,
-  SHEET_GID,
-  type Aktiviti,
-  type Hebahan,
-} from '@/data/portal';
+import type { Aktiviti, Hebahan } from '@/data/portal';
 import { SESI_TAKWIM, TAKWIM } from '@/data/akademik';
 import type { InfoTelegram, ItemHebahan } from '@/data/hebahan';
 
-// ---------------------------------------------------------------- CSV
-export const parseCSV = (csv: string): Record<string, string>[] => {
-  const lines = csv.split(/\r?\n/).filter((l) => l.trim() !== '');
-  if (!lines.length) return [];
-  const headers = lines[0].split(',').map((h) => h.trim().toLowerCase().replace(/^"|"$/g, ''));
-  return lines.slice(1).map((line) => {
-    const values = line
-      .split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/)
-      .map((v) => v.trim().replace(/^"|"$/g, '').replace(/""/g, '"'));
-    const row: Record<string, string> = {};
-    headers.forEach((h, i) => (row[h] = values[i] || ''));
-    return row;
-  });
-};
-
-const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
-
-function gabung<T extends { tajuk: string; tarikh: string }>(tetap: T[], baru: T[]): T[] {
-  const seen = new Set<string>();
-  const out: T[] = [];
-  for (const item of [...tetap, ...baru]) {
-    if (!item.tajuk || item.tajuk === 'Tiada Tajuk') continue;
-    const k = `${norm(item.tajuk)}_${norm(item.tarikh)}`;
-    if (seen.has(k)) continue;
-    seen.add(k);
-    out.push(item);
-  }
-  return out;
-}
-
-// Ambil CSV: cuba fungsi serverless /api/sheet dahulu (Vercel), kemudian proksi CORS awam.
-async function ambilCSV(tab: keyof typeof SHEET_GID): Promise<string | null> {
-  try {
-    const r = await fetch(`/api/sheet?tab=${tab}`, { cache: 'no-store' });
-    const type = r.headers.get('content-type') || '';
-    if (r.ok && type.includes('text/csv')) return await r.text();
-  } catch {
-    /* teruskan ke sandaran */
-  }
-  try {
-    const target = `${SHEET_BASE}?gid=${SHEET_GID[tab]}&single=true&output=csv&t=${Date.now()}`;
-    const r = await fetch(`https://corsproxy.io/?${encodeURIComponent(target)}`, { cache: 'no-store' });
-    if (r.ok) return await r.text();
-  } catch {
-    /* guna data tetap */
-  }
-  return null;
-}
-
-const CACHE_KEY = 'epelajar_kandungan_v2';
+const CACHE_KEY = 'epelajar_kandungan_v3';
 
 interface Kandungan {
   hebahan: Hebahan[];
@@ -111,52 +55,18 @@ const bacaCache = (): Kandungan | null => {
 let janji: Promise<Kandungan> | null = null;
 
 async function muatKandungan(): Promise<Kandungan> {
-  const portal = await ambilDariPortal();
-  if (portal && portal.hebahan.length) {
-    try {
-      localStorage.setItem(CACHE_KEY, JSON.stringify(portal));
-    } catch {
-      /* abaikan */
-    }
-    return portal;
-  }
-  // Sandaran: Google Sheets lama + hebahan tetap
-  const [annCsv, actCsv] = await Promise.all([ambilCSV('hebahan'), ambilCSV('aktiviti')]);
-  const hebahanBaru: Hebahan[] = annCsv
-    ? parseCSV(annCsv).map((row, i) => ({
-        id: `ann-${i}`,
-        tajuk: row.tajuk || row['tajuk hebahan'] || 'Tiada Tajuk',
-        tarikh: row.tarikh || row['tarikh hebahan'] || '',
-        kategori: (row.kategori || 'UMUM').toUpperCase(),
-        kandungan: row.deskripsi || row['deskripsi hebahan'] || '',
-      }))
-    : [];
-  const aktivitiBaru: Aktiviti[] = actCsv
-    ? parseCSV(actCsv).map((row, i) => ({
-        id: `act-${i}`,
-        tajuk: row.program || row.tajuk || 'Tiada Tajuk',
-        tarikh: row.tarikh || '',
-        masa: row.waktu || 'Akan dimaklumkan',
-        lokasi: row.lokasi || 'Akan dimaklumkan',
-        keterangan: row.deskripsi || '',
-      }))
-    : [];
-  const hasil: Kandungan = {
-    hebahan: gabung(HEBAHAN_TETAP, hebahanBaru),
-    aktiviti: gabung(AKTIVITI_TETAP, aktivitiBaru),
-    telegram: portal?.telegram,
-  };
+  const portal = (await ambilDariPortal()) ?? { hebahan: [], aktiviti: [] };
   try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify(hasil));
+    localStorage.setItem(CACHE_KEY, JSON.stringify(portal));
   } catch {
     /* abaikan */
   }
-  return hasil;
+  return portal;
 }
 
 export function useKandungan() {
   const [data, setData] = useState<Kandungan>(
-    () => bacaCache() ?? { hebahan: HEBAHAN_TETAP, aktiviti: AKTIVITI_TETAP },
+    () => bacaCache() ?? { hebahan: [], aktiviti: [] },
   );
   const [memuat, setMemuat] = useState(false);
 

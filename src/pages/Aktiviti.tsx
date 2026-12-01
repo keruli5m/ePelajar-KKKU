@@ -58,6 +58,7 @@ export default function AktivitiPage() {
               <span className="lencana w-fit border-slate-200 bg-slate-50 text-slate-500">{h.kategori}</span>
             </button>
           ))}
+          {hebahan.length === 0 && <p className="p-10 text-center text-sm text-slate-500">Tiada hebahan buat masa ini.</p>}
         </div>
       </section>
 

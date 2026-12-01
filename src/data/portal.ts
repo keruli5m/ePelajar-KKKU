@@ -84,60 +84,6 @@ export interface Aktiviti {
   keterangan: string;
 }
 
-export const HEBAHAN_TETAP: Hebahan[] = [
-  {
-    id: 'pinned-ann-1',
-    tajuk: 'Program TW1ST untuk Pelajar Semester 1',
-    tarikh: '20 Ogos 2026 (Khamis)',
-    kategori: 'PROGRAM',
-    kandungan:
-      'Program TW1ST (Together We Strive Towards Success) bagi pendedahan awal dan orientasi akademik pelajar baharu.\n\n• Tarikh: 20 Ogos 2026 (Khamis)\n• Waktu: 8.00 pagi hingga 1.00 tengah hari\n• Lokasi: Akan dimaklumkan\n• Sasaran: Pelajar Semester 1 sahaja',
-  },
-  {
-    id: 'pinned-ann-2',
-    tajuk: 'Ceramah Maulidur Rasul',
-    tarikh: '20 Ogos 2026 (Khamis)',
-    kategori: 'KEROHANIAN',
-    kandungan:
-      'Ceramah Maulidur Rasul sempena memperingati keputeraan Nabi Muhammad SAW bagi menyemai nilai sahsiah dan rohani pelajar.\n\n• Tarikh: 20 Ogos 2026 (Khamis)\n• Waktu: Jam 2.00 petang\n• Lokasi: Akan dimaklumkan\n• Sasaran: Semua pelajar beragama Islam sahaja',
-  },
-  {
-    id: 'pinned-ann-3',
-    tajuk: 'Kem Minggu Transformasi Siswa Sesi I 2026/2027 x Akademi Kenegaraan Negara',
-    tarikh: '24 - 26 Ogos 2026',
-    kategori: 'KEM SISWA',
-    kandungan:
-      'Kem Minggu Transformasi Siswa Sesi I 2026/2027 anjuran bersama Akademi Kenegaraan Malaysia bagi memupuk jati diri, daya kepimpinan, dan semangat patriotisme siswa.\n\n• Tarikh: 24 hingga 26 Ogos 2026\n• Waktu: Akan dimaklumkan\n• Lokasi: Akan dimaklumkan\n• Sasaran: Pelajar Semester 1 sahaja',
-  },
-];
-
-export const AKTIVITI_TETAP: Aktiviti[] = [
-  {
-    id: 'pinned-act-1',
-    tajuk: 'Program TW1ST untuk Pelajar Semester 1',
-    tarikh: '20 Ogos 2026 (Khamis)',
-    masa: '8.00 pagi - 1.00 tengah hari',
-    lokasi: 'Akan dimaklumkan',
-    keterangan: 'Program TW1ST (Together We Strive Towards Success) memberi bimbingan dan pendedahan awal pengajian kepada pelajar baharu Semester 1. Sasaran: Pelajar Semester 1 sahaja.',
-  },
-  {
-    id: 'pinned-act-2',
-    tajuk: 'Ceramah Maulidur Rasul',
-    tarikh: '20 Ogos 2026 (Khamis)',
-    masa: '2.00 petang',
-    lokasi: 'Akan dimaklumkan',
-    keterangan: 'Ceramah Maulidur Rasul sempena sambutan Maulidur Rasul peringkat kolej bagi memantapkan sahsiah dan kefahaman ibadah. Sasaran: Semua pelajar beragama Islam sahaja.',
-  },
-  {
-    id: 'pinned-act-3',
-    tajuk: 'Kem Minggu Transformasi Siswa Sesi I 2026/2027 x Akademi Kenegaraan Negara',
-    tarikh: '24 - 26 Ogos 2026',
-    masa: 'Akan dimaklumkan',
-    lokasi: 'Akan dimaklumkan',
-    keterangan: 'Kem Minggu Transformasi Siswa Sesi I 2026/2027 dengan kerjasama Akademi Kenegaraan Malaysia bagi memupuk jati diri, disiplin dan kepimpinan mahasiswa baharu. Sasaran: Pelajar Semester 1 sahaja.',
-  },
-];
-
 export const TARIKH_PENTING = [
   { label: 'Pendaftaran Pelajar Baharu / Minggu Transformasi Siswa', tarikh: '22–28 November 2026' },
   { label: 'Mula Kuliah Sesi II', tarikh: '29 November 2026' },
@@ -148,11 +94,6 @@ export const TARIKH_PENTING = [
   { label: 'Papar Keputusan Rasmi', tarikh: '2–8 Mei 2027' },
   { label: 'Cuti Akhir Semester', tarikh: '18 April–12 Jun 2027' },
 ];
-
-// Google Sheets terbitan (sumber hebahan & aktiviti yang dikemas kini staf)
-export const SHEET_BASE =
-  'https://docs.google.com/spreadsheets/d/e/2PACX-1vSPWN-2m2uVb53ty4YaUJFCgBq5vzi1zBmXvREspuWlan3FudxTjxP1DvqcNSytiGN30baD-v2t8qzn/pub';
-export const SHEET_GID = { hebahan: '0', aktiviti: '513107008' } as const;
 
 // ---------------------------------------------------------------- Hab Informasi
 export interface Topik {

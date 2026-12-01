@@ -214,7 +214,7 @@ export default function Utama() {
         </div>
 
         {/* Ticker hebahan */}
-        <div className="relative flex items-center border-t border-white/10 bg-brand-800/90 backdrop-blur">
+        {tickerTeks.length > 0 && <div className="relative flex items-center border-t border-white/10 bg-brand-800/90 backdrop-blur">
           <span className="z-10 flex shrink-0 items-center gap-2 bg-brand-900 px-4 py-2.5 text-[11px] font-extrabold uppercase tracking-wider">
             <Bell size={13} /> Hebahan Rasmi
           </span>
@@ -225,7 +225,7 @@ export default function Utama() {
               ))}
             </div>
           </div>
-        </div>
+        </div>}
       </section>
 
       {/* PAPAN PEMUKA */}
@@ -300,6 +300,18 @@ export default function Utama() {
               </button>
             ))}
           </div>
+          {hebahan.length === 0 && (
+            <div className="kad border-dashed p-10 text-center">
+              <Megaphone size={28} className="mx-auto text-slate-300" />
+              <p className="mt-3 font-bold text-ink-900">Tiada pengumuman buat masa ini</p>
+              <p className="mt-1 text-sm text-slate-500">Hebahan dan aktiviti akan datang akan dipaparkan di sini.{telegram?.channel ? ' Sertai channel Telegram untuk notifikasi segera.' : ''}</p>
+              {telegram?.channel && (
+                <a href={telegram.channel} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#229ED9] px-4 py-2 text-sm font-bold text-white hover:brightness-110">
+                  <Send size={15} /> Sertai Channel Hebahan
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </section>
 
