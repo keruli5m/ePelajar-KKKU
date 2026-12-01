@@ -58,7 +58,7 @@ export default function Header() {
         skrol ? 'shadow-xl shadow-black/20' : ''
       }`}
     >
-      <div className="kontena flex h-16 items-center justify-between gap-4">
+      <div className="kontena flex h-[72px] items-center justify-between gap-4">
         <Link to="/" className="shrink-0" aria-label="ePelajar KK Kulim — Utama">
           <Logo />
         </Link>
