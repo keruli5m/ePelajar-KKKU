@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { SHEET_BASE, SHEET_GID } from '../src/data/portal';
+import { SHEET_BASE, SHEET_GID } from '../src/data/portal.js';
 
 // Proksi Google Sheets terbitan (CSV) — mengelak kebergantungan pada proksi CORS awam.
 export default async function handler(req: VercelRequest, res: VercelResponse) {

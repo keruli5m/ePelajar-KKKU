@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { GoogleGenAI } from '@google/genai';
-import { BORANG, DIREKTORI, KOLEJ, PAUTAN, TARIKH_PENTING, TOPIK } from '../src/data/portal';
-import { SENARAI_KELAS, SESI, TAKWIM } from '../src/data/akademik';
+import { BORANG, DIREKTORI, KOLEJ, PAUTAN, TARIKH_PENTING, TOPIK } from '../src/data/portal.js';
+import { SENARAI_KELAS, SESI, TAKWIM } from '../src/data/akademik.js';
 
 // Fungsi serverless Vercel: kunci API Gemini kekal di server (env GEMINI_API_KEY),
 // tidak pernah dihantar ke pelayar.
