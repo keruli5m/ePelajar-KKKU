@@ -23,14 +23,14 @@ export const SESI = 'Sesi I 2026/2027';
 export const HARI = ['AHAD', 'ISNIN', 'SELASA', 'RABU', 'KHAMIS'] as const;
 
 export const SENARAI_KELAS = [
-  { id: 'SPP1A', nama: 'SPP 1A', kumpulan: 'SPP', pdf: '/jadual/SPP1A.pdf' },
-  { id: 'SPP1B', nama: 'SPP 1B', kumpulan: 'SPP', pdf: '/jadual/SPP1B.pdf' },
-  { id: 'SPP2A', nama: 'SPP 2A', kumpulan: 'SPP', pdf: '/jadual/SPP2A.pdf' },
-  { id: 'SPP3A', nama: 'SPP 3A', kumpulan: 'SPP', pdf: '/jadual/SPP3A.pdf' },
-  { id: 'SPP3B', nama: 'SPP 3B', kumpulan: 'SPP', pdf: '/jadual/SPP3B.pdf' },
-  { id: 'SMP1A', nama: 'SMP 1A', kumpulan: 'SMP', pdf: '/jadual/SMP1A.pdf' },
-  { id: 'SMP2A', nama: 'SMP 2A', kumpulan: 'SMP', pdf: '/jadual/SMP2A.pdf' },
-  { id: 'SMP3A', nama: 'SMP 3A', kumpulan: 'SMP', pdf: '/jadual/SMP3A.pdf' },
+  { id: 'SPP1A', nama: 'SPP 1A', kumpulan: 'SPP', pdf: 'jadual/SPP1A.pdf' },
+  { id: 'SPP1B', nama: 'SPP 1B', kumpulan: 'SPP', pdf: 'jadual/SPP1B.pdf' },
+  { id: 'SPP2A', nama: 'SPP 2A', kumpulan: 'SPP', pdf: 'jadual/SPP2A.pdf' },
+  { id: 'SPP3A', nama: 'SPP 3A', kumpulan: 'SPP', pdf: 'jadual/SPP3A.pdf' },
+  { id: 'SPP3B', nama: 'SPP 3B', kumpulan: 'SPP', pdf: 'jadual/SPP3B.pdf' },
+  { id: 'SMP1A', nama: 'SMP 1A', kumpulan: 'SMP', pdf: 'jadual/SMP1A.pdf' },
+  { id: 'SMP2A', nama: 'SMP 2A', kumpulan: 'SMP', pdf: 'jadual/SMP2A.pdf' },
+  { id: 'SMP3A', nama: 'SMP 3A', kumpulan: 'SMP', pdf: 'jadual/SMP3A.pdf' },
 ];
 
 export const JADUAL_KELAS: Record<string, JadualKelas> = {
