@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { BellRing, Copy, ExternalLink, Loader2, Paperclip, RefreshCw, Search, Trash2 } from 'lucide-react';
 import Modal from '@/components/Modal';
+import ButangPadam from '@/components/ButangPadam';
 import { BORANG_DALAMAN, borangDalaman, LABEL_STATUS, paparNilai, type PermohonanBorang, type StatusBorang } from '@/data/borangDalaman';
 
 type Api = <T>(aksi: string, opts?: { id?: string; body?: unknown }) => Promise<T>;
@@ -13,8 +14,8 @@ const LENCANA: Record<StatusBorang, string> = {
 };
 
 // ------------------------------------------------------------ Butiran permohonan
-function Butiran({ p, api, token, onKemaskini, onTutup }: {
-  p: PermohonanBorang; api: Api; token: string; onKemaskini: (p: PermohonanBorang) => void; onTutup: () => void;
+function Butiran({ p, api, token, onKemaskini, onTutup, onPadam }: {
+  p: PermohonanBorang; api: Api; token: string; onKemaskini: (p: PermohonanBorang) => void; onTutup: () => void; onPadam: () => void;
 }) {
   const def = borangDalaman(p.borang);
   const [catatan, setCatatan] = useState(p.catatan || '');
@@ -108,6 +109,13 @@ function Butiran({ p, api, token, onKemaskini, onTutup }: {
         >
           <Copy size={14} /> {disalin ? 'Disalin!' : 'Salin Mesej Pelajar'}
         </button>
+        <ButangPadam
+          amaran={`Permohonan ${p.jawapan.nama} (${def?.tajuk}) akan dipadam dari portal.${p.fail ? ' Salinan lampiran dalam chat Telegram staf tidak terjejas.' : ''}`}
+          onPadam={async () => {
+            await api('borang-padam', { body: { id: p.id } });
+            onPadam();
+          }}
+        />
       </div>
       <p className="mt-2 text-xs text-slate-500">Catatan disimpan bersama status yang dipilih.</p>
     </Modal>
@@ -204,6 +212,10 @@ export function PanelBorang({ api, token }: { api: Api; token: string }) {
           api={api}
           token={token}
           onTutup={() => setPilih(null)}
+          onPadam={() => {
+            setData((xs) => xs.filter((x) => x.id !== pilih.id));
+            setPilih(null);
+          }}
           onKemaskini={(b) => {
             setPilih(b);
             setData((xs) => xs.map((x) => (x.id === b.id ? b : x)));

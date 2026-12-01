@@ -55,3 +55,14 @@ export function borangKeAwam(p: PermohonanBorang): PermohonanBorangAwam {
       .map((m) => ({ label: m.label, nilai: p.jawapan[m.id] })),
   };
 }
+
+export async function padamBorang(id: string) {
+  if (!redis) {
+    mem.delete(K.item(id));
+    const i = memZ.findIndex((x) => x.id === id);
+    if (i >= 0) memZ.splice(i, 1);
+    return;
+  }
+  await redis.del(K.item(id));
+  await redis.zrem(K.senarai, id);
+}

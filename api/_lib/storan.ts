@@ -77,3 +77,14 @@ export async function bolehHantar(ip: string, maks = 5): Promise<boolean> {
   if (n === 1) await redis.expire(K.had(ip), 3600);
   return n <= maks;
 }
+
+export async function padam(id: string) {
+  if (!redis) {
+    mem.delete(K.item(id));
+    const i = memZ.findIndex((x) => x.id === id);
+    if (i >= 0) memZ.splice(i, 1);
+    return;
+  }
+  await redis.del(K.item(id));
+  await redis.zrem(K.senarai, id);
+}

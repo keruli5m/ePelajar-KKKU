@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { adminDikonfigurasi, ipPeminta, janaToken, sahkanToken, semakKataLaluan } from './_lib/auth.js';
-import { bolehHantar, dapatkan, nomborSeterusnya, senarai, simpan, storanSedia } from './_lib/storan.js';
+import { bolehHantar, dapatkan, nomborSeterusnya, padam, senarai, simpan, storanSedia } from './_lib/storan.js';
 import { bacaBadan, urlSemak } from './_lib/umum.js';
 import { janaPdfSurat } from './_lib/pdf-surat.js';
 import { sahkanButiran } from '../src/data/surat.js';
@@ -8,7 +8,7 @@ import { sahkanHebahan, type ItemHebahan } from '../src/data/hebahan.js';
 import { dapatkanHebahan, padamHebahan, senaraiHebahan, simpanHebahan } from './_lib/hebahan.js';
 import { idRawak } from './_lib/auth.js';
 import { urlAsas } from './_lib/umum.js';
-import { dapatkanBorang, senaraiBorang, simpanBorang } from './_lib/borang.js';
+import { dapatkanBorang, padamBorang, senaraiBorang, simpanBorang } from './_lib/borang.js';
 import { ambilFailTelegram, buangStaf, janaKodDaftar, senaraiStaf } from './_lib/staf.js';
 import type { StatusBorang } from '../src/data/borangDalaman.js';
 import { CHANNEL, hantarKeChannel, kemaskiniDiChannel, padamDiChannel, rahsiaWebhook, telegramSedia, tg } from './_lib/telegram.js';
@@ -61,6 +61,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     if (req.method !== 'POST') return res.status(405).end();
     const b = bacaBadan(req);
+
+    if (aksi === 'padam') {
+      await padam(p.id);
+      return res.status(200).json({ ok: true });
+    }
 
     if (aksi === 'kemaskini') {
       if (p.status === 'LULUS') return res.status(409).json({ error: 'Surat yang telah diluluskan tidak boleh diubah.' });
@@ -253,6 +258,13 @@ async function urusBorang(aksi: string, req: VercelRequest, res: VercelResponse,
     Object.assign(p, { status, catatan: catatan || undefined, dikemaskini: new Date().toISOString(), oleh: staf });
     await simpanBorang(p);
     return res.status(200).json(p);
+  }
+
+  if (aksi === 'borang-padam') {
+    const p = await dapatkanBorang(String(b.id || ''));
+    if (!p) return res.status(404).json({ error: 'Permohonan tidak dijumpai.' });
+    await padamBorang(p.id);
+    return res.status(200).json({ ok: true });
   }
 
   if (aksi === 'staf-kod') {

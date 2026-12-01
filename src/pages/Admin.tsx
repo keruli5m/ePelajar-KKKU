@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, ClipboardList, Clock, Eye, Copy, FileBadge, Loader2, LockKeyhole, LogOut, Megaphone, RefreshCw, Save, Search, Send, ShieldCheck, XCircle } from 'lucide-react';
 import { BULAN, PROGRAM, formatIC, tarikhMelayu, type Permohonan, type StatusSurat } from '@/data/surat';
 import Modal from '@/components/Modal';
+import ButangPadam from '@/components/ButangPadam';
 import { PanelHebahan, PanelTelegram } from '@/pages/AdminHebahan';
 import { PanelBorang, PanelNotifikasiStaf } from '@/pages/AdminBorang';
 
@@ -84,7 +85,7 @@ const LENCANA: Record<StatusSurat, string> = {
   DITOLAK: 'border-red-200 bg-red-50 text-red-700',
 };
 
-function Butiran({ p, sesi, onKemaskini, onTutup }: { p: Permohonan; sesi: Sesi; onKemaskini: (p: Permohonan) => void; onTutup: () => void }) {
+function Butiran({ p, sesi, onKemaskini, onTutup, onPadam }: { p: Permohonan; sesi: Sesi; onKemaskini: (p: Permohonan) => void; onTutup: () => void; onPadam: () => void }) {
   const [b, setB] = useState(() => ({ ...p, bulan: p.tamat.split(' ')[0], tahun: p.tamat.split(' ')[1] }));
   const [ralat, setRalat] = useState('');
   const [sibuk, setSibuk] = useState('');
@@ -217,6 +218,13 @@ function Butiran({ p, sesi, onKemaskini, onTutup }: { p: Permohonan; sesi: Sesi;
           >
             <Copy size={15} /> {disalin ? 'Disalin!' : 'Salin Mesej Pelajar'}
           </button>
+          <ButangPadam
+            amaran={p.status === 'LULUS' ? `Surat ${p.ruj} telah dikeluarkan — selepas dipadam, kod QR pada surat tersebut akan dipaparkan sebagai "tidak dapat disahkan".` : `Permohonan ${p.nama} akan dipadam.`}
+            onPadam={async () => {
+              await api(sesi, 'padam', { id: p.id, body: {} });
+              onPadam();
+            }}
+          />
         </div>
       </div>
     </Modal>
@@ -378,6 +386,10 @@ export default function Admin() {
           p={pilih}
           sesi={sesi}
           onTutup={() => setPilih(null)}
+          onPadam={() => {
+            setData((xs) => xs.filter((x) => x.id !== pilih.id));
+            setPilih(null);
+          }}
           onKemaskini={(baru) => {
             setPilih(baru);
             setData((xs) => xs.map((x) => (x.id === baru.id ? baru : x)));
