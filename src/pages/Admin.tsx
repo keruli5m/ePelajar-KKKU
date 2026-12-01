@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { CheckCircle2, ClipboardList, Clock, Eye, Copy, FileBadge, Loader2, LockKeyhole, LogOut, Megaphone, RefreshCw, Save, Search, Send, ShieldCheck, XCircle } from 'lucide-react';
+import { BarChart3, CheckCircle2, ClipboardList, Clock, Eye, Copy, FileBadge, Loader2, LockKeyhole, LogOut, Megaphone, RefreshCw, Save, Search, Send, ShieldCheck, XCircle } from 'lucide-react';
 import { BULAN, PROGRAM, formatIC, tarikhMelayu, type Permohonan, type StatusSurat } from '@/data/surat';
 import Modal from '@/components/Modal';
 import ButangPadam from '@/components/ButangPadam';
 import { PanelHebahan, PanelTelegram } from '@/pages/AdminHebahan';
 import { PanelBorang, PanelNotifikasiStaf } from '@/pages/AdminBorang';
+import PanelStatistik from '@/pages/AdminStatistik';
 
 const KUNCI = 'epelajar_admin_sesi';
 
@@ -21,8 +22,8 @@ const bacaSesi = (): Sesi | null => {
   }
 };
 
-async function api<T>(sesi: Sesi | null, aksi: string, opts: { id?: string; body?: unknown } = {}): Promise<T> {
-  const q = new URLSearchParams({ aksi, ...(opts.id ? { id: opts.id } : {}) });
+async function api<T>(sesi: Sesi | null, aksi: string, opts: { id?: string; body?: unknown; q?: Record<string, string> } = {}): Promise<T> {
+  const q = new URLSearchParams({ aksi, ...(opts.id ? { id: opts.id } : {}), ...(opts.q ?? {}) });
   const r = await fetch(`/api/admin?${q}`, {
     method: opts.body !== undefined ? 'POST' : 'GET',
     headers: { 'Content-Type': 'application/json', ...(sesi ? { Authorization: `Bearer ${sesi.token}` } : {}) },
@@ -249,10 +250,10 @@ export default function Admin() {
     setData([]);
   }, []);
 
-  const [panel, setPanel] = useState<'surat' | 'borang' | 'hebahan' | 'telegram'>('surat');
+  const [panel, setPanel] = useState<'surat' | 'borang' | 'hebahan' | 'telegram' | 'statistik'>('surat');
   const [tgAktif, setTgAktif] = useState(false);
   const apiS = useCallback(
-    async <T,>(aksi: string, opts?: { id?: string; body?: unknown }) => {
+    async <T,>(aksi: string, opts?: { id?: string; body?: unknown; q?: Record<string, string> }) => {
       try {
         return await api<T>(sesi, aksi, opts);
       } catch (e) {
@@ -321,6 +322,7 @@ export default function Admin() {
           ['borang', ClipboardList, 'Borang'],
           ['hebahan', Megaphone, 'Hebahan & Aktiviti'],
           ['telegram', Send, 'Telegram'],
+          ['statistik', BarChart3, 'Statistik'],
         ] as const).map(([k, I, l]) => (
           <button key={k} onClick={() => setPanel(k)} className={`-mb-px flex items-center gap-2 whitespace-nowrap border-b-2 px-4 py-3 text-sm font-bold transition ${panel === k ? 'border-brand-600 text-brand-700' : 'border-transparent text-slate-500 hover:text-ink-900'}`}>
             <I size={16} /> {l}
@@ -329,6 +331,7 @@ export default function Admin() {
         ))}
       </div>
 
+      {panel === 'statistik' && <PanelStatistik api={apiS} />}
       {panel === 'hebahan' && <PanelHebahan api={apiS} telegramAktif={tgAktif} />}
       {panel === 'borang' && <PanelBorang api={apiS} token={sesi.token} />}
       {panel === 'telegram' && (

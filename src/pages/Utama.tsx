@@ -12,6 +12,7 @@ import TajukSeksyen from '@/components/TajukSeksyen';
 import HabInformasi from '@/components/HabInformasi';
 import KelasHariIni from '@/components/KelasHariIni';
 import Modal from '@/components/Modal';
+import StatPelawat from '@/components/StatPelawat';
 import gambarHero from '@/assets/hero-kkkulim.webp';
 
 const bukaPembantu = () => window.dispatchEvent(new Event('buka-pembantu'));
@@ -245,6 +246,7 @@ export default function Utama() {
             </div>
           ))}
         </div>
+        <StatPelawat />
 
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {ALAT.map((a) => {

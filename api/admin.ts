@@ -10,7 +10,8 @@ import { idRawak } from './_lib/auth.js';
 import { urlAsas } from './_lib/umum.js';
 import { dapatkanBorang, padamBorang, senaraiBorang, simpanBorang } from './_lib/borang.js';
 import { ambilFailTelegram, buangStaf, janaKodDaftar, maklumkanStaf, senaraiStaf } from './_lib/staf.js';
-import type { StatusBorang } from '../src/data/borangDalaman.js';
+import { BORANG_DALAMAN, type StatusBorang } from '../src/data/borangDalaman.js';
+import { statistikPenuh } from './_lib/statistik.js';
 import { CHANNEL, hantarKeChannel, kemaskiniDiChannel, padamDiChannel, rahsiaWebhook, telegramSedia, tg } from './_lib/telegram.js';
 
 // Format rujukan: "<awalan> (<nombor>)" — contoh: KKKU/PELJ/600-1/17 JLD 5 (29)
@@ -40,6 +41,32 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     if (aksi === 'senarai' && req.method === 'GET') {
       return res.status(200).json({ senarai: await senarai(), awalanRuj: AWALAN_RUJ });
+    }
+
+    if (aksi === 'statistik' && req.method === 'GET') {
+      const skop = req.query.skop === 'jumlah' ? 'jumlah' : 'bulan';
+      const [pengunjung, surat, borang, hebahan, staf] = await Promise.all([
+        statistikPenuh(Number(req.query.hari) || 30, skop),
+        senarai(1000),
+        senaraiBorang(1000),
+        senaraiHebahan(200),
+        senaraiStaf(),
+      ]);
+      const kiraStatus = <T extends { status: string }>(xs: T[]) =>
+        xs.reduce<Record<string, number>>((a, x) => ((a[x.status] = (a[x.status] ?? 0) + 1), a), {});
+      const ikutBorang = BORANG_DALAMAN.map((d) => {
+        const xs = borang.filter((x) => x.borang === d.id);
+        return { id: d.id, tajuk: d.tajuk, jumlah: xs.length, status: kiraStatus(xs) };
+      });
+      return res.status(200).json({
+        pengunjung,
+        permohonan: {
+          surat: { jumlah: surat.length, status: kiraStatus(surat) },
+          borang: { jumlah: borang.length, status: kiraStatus(borang), ikutBorang },
+        },
+        hebahan: hebahan.length,
+        staf: staf.length,
+      });
     }
 
     // ---------------- Hebahan & aktiviti

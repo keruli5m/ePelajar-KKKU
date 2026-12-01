@@ -2,11 +2,12 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight, ExternalLink, Mail, MapPin, Send, X } from 'lucide-react';
 import { KOLEJ, PAUTAN } from '@/data/portal';
+import StatPelawat from '@/components/StatPelawat';
 
 const DASAR = {
   privasi: {
     tajuk: 'Dasar Privasi',
-    isi: 'Portal ini tidak mengumpul maklumat peribadi secara terus. Borang permohonan dihantar melalui portal, Google Forms atau Telegram dan tertakluk kepada dasar privasi platform tersebut. Pilihan paparan (seperti kelas yang dipilih) disimpan dalam pelayar anda sahaja.',
+    isi: 'Portal ini tidak mengumpul maklumat peribadi secara terus. Borang permohonan dihantar melalui portal, Google Forms atau Telegram dan tertakluk kepada dasar privasi platform tersebut. Pilihan paparan (seperti kelas yang dipilih) disimpan dalam pelayar anda sahaja. Statistik pengunjung dikira secara tanpa nama menggunakan ID rawak dalam pelayar — tiada alamat IP atau maklumat peribadi direkodkan.',
   },
   penafian: {
     tajuk: 'Penafian',
@@ -86,6 +87,7 @@ export default function Footer() {
               <span className="text-sm"><span className="block font-bold text-white">Telegram Pegawai</span>Ikut bidang tugas</span>
             </Link>
           </div>
+          <StatPelawat gaya="kaki" />
         </div>
       </div>
 

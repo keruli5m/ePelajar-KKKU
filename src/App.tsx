@@ -16,12 +16,16 @@ import SuratSahkan from '@/pages/SuratSahkan';
 import Admin from '@/pages/Admin';
 import BorangIsi from '@/pages/BorangIsi';
 import PermohonanStatus from '@/pages/PermohonanStatus';
+import { rekodPaparan } from '@/lib/statistik';
 
 function SkrolAtas() {
   const { pathname, search } = useLocation();
   useEffect(() => {
     if (!search.includes('ke=')) window.scrollTo({ top: 0 });
   }, [pathname, search]);
+  useEffect(() => {
+    rekodPaparan(pathname);
+  }, [pathname]);
   return null;
 }
 
