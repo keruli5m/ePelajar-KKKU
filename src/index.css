@@ -2,20 +2,24 @@
 
 @theme {
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-  --color-brand-50: #f0fdfa;
-  --color-brand-100: #ccfbf1;
-  --color-brand-200: #99f6e4;
-  --color-brand-300: #5eead4;
-  --color-brand-400: #2dd4bf;
-  --color-brand-500: #14b8a6;
-  --color-brand-600: #0d9488;
-  --color-brand-700: #0f766e;
-  --color-brand-800: #115e59;
-  --color-brand-900: #134e4a;
-  --color-ink-900: #06201f;
-  --color-ink-800: #0b2e2c;
-  --color-ink-700: #12403d;
-  --color-sun-400: #fbbf24;
+  --color-brand-50: #eef0ff;
+  --color-brand-100: #e0e3ff;
+  --color-brand-200: #c6caff;
+  --color-brand-300: #a3a6fb;
+  --color-brand-400: #8486f0;
+  --color-brand-500: #5f62dc;
+  --color-brand-600: #3f42b4;
+  --color-brand-700: #2e3192;
+  --color-brand-800: #262874;
+  --color-brand-900: #1c1e55;
+  --color-ink-900: #0c0e2f;
+  --color-ink-800: #15184a;
+  --color-ink-700: #1f2366;
+  --color-sun-400: #f89422;
+  --color-oren-100: #feeedb;
+  --color-oren-400: #faa94d;
+  --color-oren-500: #f89422;
+  --color-oren-600: #dc7a0c;
 }
 
 @layer base {
@@ -67,10 +71,10 @@
 }
 
 .hero-latar {
-  background-color: #06201f;
+  background-color: #0c0e2f;
   background-image:
-    radial-gradient(ellipse 60% 70% at 15% 20%, rgba(20, 184, 166, 0.32), transparent 60%),
-    radial-gradient(ellipse 50% 60% at 90% 80%, rgba(251, 191, 36, 0.16), transparent 60%),
+    radial-gradient(ellipse 60% 70% at 15% 20%, rgba(66, 69, 194, 0.5), transparent 60%),
+    radial-gradient(ellipse 50% 60% at 90% 80%, rgba(248, 148, 34, 0.2), transparent 60%),
     linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
   background-size: auto, auto, 40px 40px, 40px 40px;

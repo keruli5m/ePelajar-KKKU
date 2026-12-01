@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ChevronDown, ExternalLink, GraduationCap, Menu, X } from 'lucide-react';
+import { ChevronDown, ExternalLink, Menu, X } from 'lucide-react';
+import Logo from '@/components/Logo';
 import { PAUTAN } from '@/data/portal';
 
 const MENU = [
@@ -48,7 +49,7 @@ export default function Header() {
 
   const kelasNav = ({ isActive }: { isActive: boolean }) =>
     `whitespace-nowrap rounded-md px-3 py-2 text-[13px] font-semibold transition ${
-      isActive ? 'bg-brand-600 text-white shadow-md shadow-brand-900/40' : 'text-slate-300 hover:bg-white/5 hover:text-white'
+      isActive ? 'bg-oren-500 text-ink-900 shadow-md shadow-black/30' : 'text-slate-300 hover:bg-white/5 hover:text-white'
     }`;
 
   return (
@@ -58,16 +59,8 @@ export default function Header() {
       }`}
     >
       <div className="kontena flex h-16 items-center justify-between gap-4">
-        <Link to="/" className="flex shrink-0 items-center gap-2.5">
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg shadow-brand-900/50">
-            <GraduationCap size={22} />
-          </span>
-          <span className="leading-tight">
-            <span className="block text-base font-extrabold text-white">
-              <span className="text-brand-400">e</span>Pelajar <span className="text-sun-400">KK Kulim</span>
-            </span>
-            <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">Hal Ehwal Pelajar</span>
-          </span>
+        <Link to="/" className="shrink-0" aria-label="ePelajar KK Kulim — Utama">
+          <Logo />
         </Link>
 
         <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Menu utama">
@@ -81,7 +74,7 @@ export default function Header() {
               onClick={() => setDropdown((v) => !v)}
               aria-expanded={dropdown}
               className={`flex items-center gap-1 rounded-md px-3 py-2 text-[13px] font-semibold transition ${
-                lokasi.pathname === '/bantuan' ? 'bg-brand-600 text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                lokasi.pathname === '/bantuan' ? 'bg-oren-500 text-ink-900' : 'text-slate-300 hover:bg-white/5 hover:text-white'
               }`}
             >
               Perkhidmatan <ChevronDown size={14} className={`transition ${dropdown ? 'rotate-180' : ''}`} />
@@ -104,7 +97,7 @@ export default function Header() {
           </div>
         </nav>
 
-        <a href={PAUTAN.ccms} target="_blank" rel="noopener noreferrer" className="hidden rounded-full border border-white/15 px-4 py-2 text-xs font-bold text-white transition hover:border-brand-500 hover:bg-brand-600 xl:inline-flex">
+        <a href={PAUTAN.ccms} target="_blank" rel="noopener noreferrer" className="hidden rounded-full border border-white/15 px-4 py-2 text-xs font-bold text-white transition hover:border-oren-500 hover:bg-oren-500 hover:text-ink-900 xl:inline-flex">
           Log Masuk CCMS
         </a>
 
@@ -126,7 +119,7 @@ export default function Header() {
             </div>
             <nav className="flex-1 space-y-1 overflow-y-auto p-4">
               {[...MENU, { label: 'Bantuan & Aduan', to: '/bantuan' }].map((m) => (
-                <NavLink key={m.to} to={m.to} end={m.to === '/'} className={({ isActive }) => `block rounded-lg px-4 py-3 text-sm font-semibold ${isActive ? 'bg-brand-600 text-white' : 'text-slate-300 hover:bg-white/5'}`}>
+                <NavLink key={m.to} to={m.to} end={m.to === '/'} className={({ isActive }) => `block rounded-lg px-4 py-3 text-sm font-semibold ${isActive ? 'bg-oren-500 text-ink-900' : 'text-slate-300 hover:bg-white/5'}`}>
                   {m.label}
                 </NavLink>
               ))}

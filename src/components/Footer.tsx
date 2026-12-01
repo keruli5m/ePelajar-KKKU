@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, ExternalLink, GraduationCap, Mail, MapPin, MessageCircle, Send, X } from 'lucide-react';
+import { ChevronRight, ExternalLink, Mail, MapPin, MessageCircle, Send, X } from 'lucide-react';
 import { KOLEJ, PAUTAN } from '@/data/portal';
 
 const DASAR = {
@@ -22,25 +22,17 @@ export default function Footer() {
     <footer className="tiada-cetak mt-20 bg-ink-900 text-slate-400">
       <div className="kontena grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <div className="mb-4 flex items-center gap-2.5">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-600 text-white">
-              <GraduationCap size={22} />
-            </span>
-            <div className="leading-tight">
-              <p className="font-extrabold text-white">ePelajar KK Kulim</p>
-              <p className="text-xs">{KOLEJ.nama}</p>
-            </div>
-          </div>
+          <img src="./logo-kkkulim.png" alt="Logo Kolej Komuniti Kulim" className="mb-4 h-16 w-auto rounded-xl bg-white p-2" />
           <p className="text-sm leading-relaxed">
             Portal sehenti pelajar untuk borang, jadual, hebahan dan khidmat kebajikan {KOLEJ.unit}.
           </p>
           <ul className="mt-5 space-y-3 text-sm">
             <li className="flex gap-3">
-              <MapPin size={16} className="mt-0.5 shrink-0 text-brand-400" />
+              <MapPin size={16} className="mt-0.5 shrink-0 text-oren-500" />
               {KOLEJ.unit}, {KOLEJ.nama}, {KOLEJ.negeri}
             </li>
             <li className="flex gap-3">
-              <Mail size={16} className="mt-0.5 shrink-0 text-brand-400" />
+              <Mail size={16} className="mt-0.5 shrink-0 text-oren-500" />
               <a href={`mailto:${KOLEJ.emel}`} className="break-all hover:text-white">{KOLEJ.emel}</a>
             </li>
           </ul>
@@ -59,7 +51,7 @@ export default function Footer() {
             ].map(([l, to]) => (
               <li key={to}>
                 <Link to={to} className="flex items-center gap-1.5 hover:text-white">
-                  <ChevronRight size={14} className="text-brand-500" /> {l}
+                  <ChevronRight size={14} className="text-oren-500" /> {l}
                 </Link>
               </li>
             ))}
@@ -75,7 +67,7 @@ export default function Footer() {
             ].map(([l, url]) => (
               <li key={url}>
                 <a href={url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-white">
-                  <ExternalLink size={13} className="text-brand-500" /> {l}
+                  <ExternalLink size={13} className="text-oren-500" /> {l}
                 </a>
               </li>
             ))}
