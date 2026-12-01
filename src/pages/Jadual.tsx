@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { CalendarDays, Download, ExternalLink, GraduationCap, MapPin, Printer, User } from 'lucide-react';
-import { HARI, JADUAL_KELAS, SENARAI_KELAS, SESI, TAKWIM } from '@/data/akademik';
+import { HARI, JADUAL_KELAS, SENARAI_KELAS, SESI_JADUAL, SESI_TAKWIM, TAKWIM, TAKWIM_PDF } from '@/data/akademik';
 import { PAUTAN } from '@/data/portal';
 import { hariJadual, statusTakwim } from '@/lib/data';
 import KepalaHalaman from '@/components/KepalaHalaman';
@@ -32,7 +32,7 @@ export default function Jadual() {
 
   return (
     <>
-      <KepalaHalaman ikon={CalendarDays} tajuk="Jadual & Takwim" sub={`Jadual waktu kelas dan takwim akademik ${SESI}.`}>
+      <KepalaHalaman ikon={CalendarDays} tajuk="Jadual & Takwim" sub={`Takwim akademik ${SESI_TAKWIM} dan jadual waktu kelas.`}>
         <div className="mt-7 flex flex-wrap gap-2">
           {(['kelas', 'takwim'] as const).map((t) => (
             <button key={t} onClick={() => setTab(t)} className={`rounded-full px-5 py-2 text-sm font-bold transition ${tab === t ? 'bg-brand-600 text-white' : 'bg-white/10 text-slate-200 hover:bg-white/20'}`}>
@@ -55,10 +55,15 @@ export default function Jadual() {
             ))}
           </div>
 
+          {SESI_JADUAL !== SESI_TAKWIM && (
+            <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+              <b>Perhatian:</b> Jadual waktu di bawah ialah untuk <b>{SESI_JADUAL}</b>. Jadual {SESI_TAKWIM} belum dikemas kini — sila semak dengan pensyarah atau ketua program.
+            </p>
+          )}
           <div className="kad overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-5">
               <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-brand-600">{SESI}</p>
+                <p className="text-xs font-bold uppercase tracking-widest text-brand-600">{SESI_JADUAL}</p>
                 <h2 className="text-xl font-extrabold text-ink-900">Jadual Waktu Kelas {info.nama}</h2>
               </div>
               <div className="tiada-cetak flex gap-2">
@@ -134,11 +139,14 @@ export default function Jadual() {
         <section className="kontena pt-8">
           <div className="kad mb-6 flex flex-wrap items-center justify-between gap-4 border-l-4 border-l-brand-600 p-5">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-slate-500">Status hari ini</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-slate-500">Takwim PdP {SESI_TAKWIM} · Status hari ini</p>
               <p className="text-lg font-extrabold text-ink-900">{status.label}</p>
               <p className="text-sm text-slate-500">{status.perincian}</p>
             </div>
-            <button onClick={() => window.print()} className="tiada-cetak btn-garis"><Printer size={15} /> Cetak Takwim</button>
+            <div className="tiada-cetak flex flex-wrap gap-2">
+              <a href={TAKWIM_PDF} target="_blank" rel="noopener noreferrer" className="btn-pejal"><Download size={15} /> Takwim Rasmi (PDF)</a>
+              <button onClick={() => window.print()} className="btn-garis"><Printer size={15} /> Cetak</button>
+            </div>
           </div>
 
           <div className="kad overflow-hidden">

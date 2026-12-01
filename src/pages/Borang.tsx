@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CalendarDays, ChevronRight, ClipboardList, Download, ExternalLink, FileText, MessageCircle, Search } from 'lucide-react';
 import { BORANG, type KategoriBorang } from '@/data/portal';
-import { SENARAI_KELAS, SESI } from '@/data/akademik';
+import { SENARAI_KELAS, SESI_JADUAL } from '@/data/akademik';
 import KepalaHalaman from '@/components/KepalaHalaman';
 import TajukSeksyen from '@/components/TajukSeksyen';
 
@@ -63,7 +63,7 @@ export default function BorangPage() {
       </section>
 
       <section className="kontena pt-16">
-        <TajukSeksyen ikon={CalendarDays} tajuk="Dokumen Jadual Waktu" sub={`Muat turun jadual waktu kelas rasmi (PDF) bagi ${SESI}.`} />
+        <TajukSeksyen ikon={CalendarDays} tajuk="Dokumen Jadual Waktu" sub={`Muat turun jadual waktu kelas rasmi (PDF) bagi ${SESI_JADUAL}.`} />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {SENARAI_KELAS.map((k) => (
             <a key={k.id} href={k.pdf} target="_blank" rel="noopener noreferrer" className="kad flex items-center justify-between gap-2 p-4 text-sm font-bold text-ink-900 transition hover:border-brand-300 hover:text-brand-700">

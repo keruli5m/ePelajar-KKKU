@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { GoogleGenAI } from '@google/genai';
 import { BORANG, DIREKTORI, KOLEJ, PAUTAN, TARIKH_PENTING, TOPIK } from '../src/data/portal.js';
-import { SENARAI_KELAS, SESI, TAKWIM } from '../src/data/akademik.js';
+import { SENARAI_KELAS, SESI_JADUAL, SESI_TAKWIM, TAKWIM } from '../src/data/akademik.js';
 
 // Fungsi serverless Vercel: kunci API Gemini kekal di server (env GEMINI_API_KEY),
 // tidak pernah dihantar ke pelayar.
@@ -23,13 +23,13 @@ const PENGETAHUAN = [
   'PANDUAN TOPIK:',
   ...TOPIK.map((t) => `- ${t.tajuk}: ${t.pengenalan} Langkah: ${t.langkah.join(' ')}`),
   '',
-  `TARIKH PENTING ${SESI}:`,
+  `TARIKH PENTING ${SESI_TAKWIM} (sesi semasa):`,
   ...TARIKH_PENTING.map((d) => `- ${d.label}: ${d.tarikh}`),
   '',
-  'TAKWIM MINGGUAN:',
+  `TAKWIM MINGGUAN ${SESI_TAKWIM}:`,
   ...TAKWIM.map((r) => `- ${r.week ? `Minggu ${r.week}` : '—'} ${r.date}: ${r.activities.join('; ')}${r.notes ? ` (${r.notes})` : ''}`),
   '',
-  `KELAS: ${SENARAI_KELAS.map((k) => k.nama).join(', ')}. Jadual penuh di halaman "Jadual & Takwim" portal.`,
+  `KELAS: ${SENARAI_KELAS.map((k) => k.nama).join(', ')}. Jadual waktu kelas dalam portal masih untuk ${SESI_JADUAL}; jadual ${SESI_TAKWIM} belum dikemas kini — nasihatkan pelajar semak dengan pensyarah/ketua program.`,
   'HALAMAN PORTAL: Utama, Borang & Dokumen, Jadual & Takwim, Aktiviti, Direktori, Kalkulator HPNM, Bantuan & Aduan.',
 ].join('\n');
 

@@ -142,12 +142,14 @@ export const AKTIVITI_TETAP: Aktiviti[] = [
 ];
 
 export const TARIKH_PENTING = [
-  { label: 'Pendaftaran Pelajar Baharu / Aktiviti Suai Kenal', tarikh: '21–27 Jun 2026' },
-  { label: 'Mula Kuliah Sesi I', tarikh: '28 Jun 2026' },
-  { label: 'Cuti Pertengahan Semester', tarikh: '30 Ogos–5 September 2026' },
-  { label: 'Minggu Ulang Kaji', tarikh: '11–17 Oktober 2026' },
-  { label: 'Peperiksaan Akhir Semester', tarikh: '18 Oktober–7 November 2026' },
-  { label: 'Cuti Akhir Semester', tarikh: '8–21 November 2026' },
+  { label: 'Pendaftaran Pelajar Baharu / Minggu Transformasi Siswa', tarikh: '22–28 November 2026' },
+  { label: 'Mula Kuliah Sesi II', tarikh: '29 November 2026' },
+  { label: 'Cuti Pertengahan Semester', tarikh: '7–13 Februari 2027' },
+  { label: 'Cuti Perayaan (Hari Raya Aidilfitri)', tarikh: '7–13 Mac 2027' },
+  { label: 'Minggu Ulang Kaji', tarikh: '21–27 Mac 2027' },
+  { label: 'Peperiksaan Akhir Semester', tarikh: '28 Mac–17 April 2027' },
+  { label: 'Papar Keputusan Rasmi', tarikh: '2–8 Mei 2027' },
+  { label: 'Cuti Akhir Semester', tarikh: '18 April–12 Jun 2027' },
 ];
 
 // Google Sheets terbitan (sumber hebahan & aktiviti yang dikemas kini staf)

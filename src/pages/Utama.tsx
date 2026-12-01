@@ -6,7 +6,7 @@ import {
   RefreshCw, Search, Send, ShieldCheck, Users,
 } from 'lucide-react';
 import { BORANG, DIREKTORI, PAUTAN, TARIKH_PENTING, TOPIK, type Hebahan } from '@/data/portal';
-import { SENARAI_KELAS, SESI } from '@/data/akademik';
+import { SENARAI_KELAS, SESI_JADUAL, SESI_TAKWIM } from '@/data/akademik';
 import { statusTakwim, useKandungan } from '@/lib/data';
 import TajukSeksyen from '@/components/TajukSeksyen';
 import HabInformasi from '@/components/HabInformasi';
@@ -139,7 +139,7 @@ export default function Utama() {
   }, [params, setParams]);
 
   const ALAT = [
-    { ikon: CalendarDays, tajuk: 'Jadual & Takwim', sub: 'Jadual 8 kelas & takwim akademik', lencana: SESI, to: '/jadual', cta: 'Lihat Jadual' },
+    { ikon: CalendarDays, tajuk: 'Jadual & Takwim', sub: 'Jadual 8 kelas & takwim akademik', lencana: SESI_TAKWIM, to: '/jadual', cta: 'Lihat Jadual' },
     { ikon: ClipboardList, tajuk: 'Borang & Dokumen', sub: 'Permohonan surat, zakat, kad matrik & lain-lain', lencana: `${BORANG.length} borang`, to: '/borang', cta: 'Buka Borang' },
     { ikon: Calculator, tajuk: 'Kalkulator HPNM', sub: 'Kira anggaran PNM & HPNM anda', lencana: 'Alat', to: '/kalkulator', cta: 'Kira Sekarang' },
     { ikon: Users, tajuk: 'Direktori Pegawai', sub: 'Hubungi pegawai HEP & JPP terus melalui Telegram', lencana: `${DIREKTORI.length} kenalan`, to: '/direktori', cta: 'Lihat Direktori' },
@@ -234,7 +234,7 @@ export default function Utama() {
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {[
             { nilai: status.minggu ? `Minggu ${status.minggu}` : status.label, label: status.minggu ? 'Status Kuliah Semasa' : 'Status Takwim', sub: status.perincian, warna: 'text-brand-600' },
-            { nilai: SENARAI_KELAS.length, label: 'Kelas Berjadual', sub: SESI, warna: 'text-ink-900' },
+            { nilai: SENARAI_KELAS.length, label: 'Kelas Berjadual', sub: SESI_JADUAL, warna: 'text-ink-900' },
             { nilai: BORANG.length, label: 'Borang Dalam Talian', sub: 'Google Form & WhatsApp', warna: 'text-emerald-600' },
             { nilai: TOPIK.length, label: 'Panduan Pelajar', sub: 'Dalam Hab Informasi', warna: 'text-amber-600' },
           ].map((s) => (
@@ -313,7 +313,7 @@ export default function Utama() {
       <section className="kontena grid gap-6 pt-16 lg:grid-cols-[1.2fr_1fr]">
         <KelasHariIni />
         <div className="kad p-5 sm:p-6">
-          <p className="text-xs font-bold uppercase tracking-widest text-brand-600">Takwim {SESI}</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-brand-600">Takwim {SESI_TAKWIM}</p>
           <h3 className="text-lg font-extrabold text-ink-900">Tarikh Penting</h3>
           <ol className="relative mt-5 space-y-5 border-l-2 border-slate-100 pl-6">
             {TARIKH_PENTING.map((t) => (

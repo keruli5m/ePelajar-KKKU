@@ -18,7 +18,10 @@ export interface TakwimRow {
   isBreak?: boolean;
 }
 
-export const SESI = 'Sesi I 2026/2027';
+// Jadual waktu kelas di bawah masih untuk Sesi I — kemas kini bila jadual Sesi II diterima.
+export const SESI_JADUAL: string = 'Sesi I 2026/2027';
+export const SESI_TAKWIM: string = 'Sesi II 2026/2027';
+export const TAKWIM_PDF = 'takwim/TAKWIM_PDP_SESI_II_26_27.pdf';
 
 export const HARI = ['AHAD', 'ISNIN', 'SELASA', 'RABU', 'KHAMIS'] as const;
 
@@ -239,27 +242,36 @@ export const JADUAL_KELAS: Record<string, JadualKelas> = {
   }
 };
 
+// Takwim PdP Kolej Komuniti Kulim Sesi II 2026/2027 (KKKU/PPP01(01)27032022, disahkan 17/11/2026)
 export const TAKWIM: TakwimRow[] = [
-  { week: '', date: '21/06/2026 – 27/06/2026', activities: ['PENDAFTARAN PELAJAR BAHARU / AKTIVITI SUAI KENAL', 'Taklimat SPAK Pelajar Baharu', 'Pelaksanaan Pendaftaran Kursus', 'Pengesahan Rancangan Mengajar oleh TPA/TP/KP/KU'], notes: '' },
-  { week: '1', date: '28/06/2026 – 04/07/2026', activities: ['Minggu Kuliah 1 (Mula Kuliah Sesi I)', 'Pendaftaran Kursus & Perjumpaan PA'], notes: '' },
-  { week: '2', date: '05/07/2026 – 11/07/2026', activities: ['Minggu Kuliah 2', 'Tarikh Akhir Pendaftaran Kursus'], notes: '' },
-  { week: '3', date: '12/07/2026 – 18/07/2026', activities: ['Minggu Kuliah 3', 'Taklimat Interpretasi Kurikulum'], notes: '' },
-  { week: '4', date: '19/07/2026 – 25/07/2026', activities: ['Minggu Kuliah 4'], notes: '' },
-  { week: '5', date: '26/07/2026 – 01/08/2026', activities: ['Minggu Kuliah 5'], notes: '' },
-  { week: '6', date: '02/08/2026 – 08/08/2026', activities: ['Minggu Kuliah 6', 'Pemantauan Latihan Industri'], notes: '' },
-  { week: '7', date: '09/08/2026 – 15/08/2026', activities: ['Minggu Kuliah 7'], notes: '' },
-  { week: '8', date: '16/08/2026 – 22/08/2026', activities: ['Minggu Kuliah 8', 'Program TW1ST untuk Pelajar Semester 1 (20 Ogos 2026)', 'Ceramah Maulidur Rasul (20 Ogos 2026)'], notes: '' },
-  { week: '9', date: '23/08/2026 – 29/08/2026', activities: ['Minggu Kuliah 9', 'Kem Minggu Transformasi Siswa Sesi I 2026/2027 x Akademi Kenegaraan (24–26 Ogos 2026)'], notes: '31 Ogos 2026 – Hari Kebangsaan' },
-  { week: '', date: '30/08/2026 – 05/09/2026', activities: ['CUTI PERTENGAHAN SEMESTER'], notes: '', isBreak: true },
-  { week: '10', date: '06/09/2026 – 12/09/2026', activities: ['Minggu Kuliah 10', 'Penilaian Keberkesanan SPAK oleh Pelajar'], notes: '16 September 2026 – Hari Malaysia' },
-  { week: '11', date: '13/09/2026 – 19/09/2026', activities: ['Minggu Kuliah 11'], notes: '' },
-  { week: '12', date: '20/09/2026 – 26/09/2026', activities: ['Minggu Kuliah 12'], notes: '' },
-  { week: '13', date: '27/09/2026 – 03/10/2026', activities: ['Minggu Kuliah 13', 'Penghantaran Markah Penilaian Berterusan'], notes: '' },
-  { week: '14', date: '04/10/2026 – 10/10/2026', activities: ['Minggu Kuliah 14', 'Minggu Akhir Pemarkahan PB (Lock CCMS)'], notes: '' },
-  { week: '', date: '11/10/2026 – 17/10/2026', activities: ['MINGGU ULANG KAJI'], notes: '' },
-  { week: '', date: '18/10/2026 – 24/10/2026', activities: ['PEPERIKSAAN AKHIR SEMESTER (Minggu 1)'], notes: '' },
-  { week: '', date: '25/10/2026 – 31/10/2026', activities: ['PEPERIKSAAN AKHIR SEMESTER (Minggu 2)'], notes: '' },
-  { week: '', date: '01/11/2026 – 07/11/2026', activities: ['PEPERIKSAAN AKHIR SEMESTER (Minggu 3)'], notes: '' },
-  { week: '', date: '08/11/2026 – 14/11/2026', activities: ['CUTI AKHIR SEMESTER', 'Mesyuarat Jawatankuasa Peperiksaan Kolej'], notes: '', isBreak: true },
-  { week: '', date: '15/11/2026 – 21/11/2026', activities: ['CUTI AKHIR SEMESTER', 'Papar Keputusan Rasmi Peperiksaan'], notes: '', isBreak: true },
+  { week: '', date: '22/11/2026 – 28/11/2026', activities: ['PENDAFTARAN PELAJAR BAHARU / MINGGU TRANSFORMASI SISWA', 'Pengesahan Rancangan Mengajar oleh TPA/TP/KP/KU'], notes: '' },
+  { week: '1', date: '29/11/2026 – 05/12/2026', activities: ['Minggu Kuliah 1', 'Pendaftaran Kursus', 'Perjumpaan Pelajar Bersama Ketua Program', 'Taklimat SPAK Penasihat Akademik'], notes: '' },
+  { week: '2', date: '06/12/2026 – 12/12/2026', activities: ['Minggu Kuliah 2', 'Tarikh Akhir Pendaftaran Kursus'], notes: '' },
+  { week: '3', date: '13/12/2026 – 19/12/2026', activities: ['Minggu Kuliah 3'], notes: '' },
+  { week: '4', date: '20/12/2026 – 26/12/2026', activities: ['Minggu Kuliah 4'], notes: '25 Disember 2026 – Hari Krismas (Jumaat); 27 Disember 2026 – Cuti Ganti Hari Krismas (Ahad)' },
+  { week: '5', date: '27/12/2026 – 02/01/2027', activities: ['Minggu Kuliah 5', 'Taklimat Latihan Industri Fasa 1 Sesi I 2027/2028'], notes: '' },
+  { week: '6', date: '03/01/2027 – 09/01/2027', activities: ['Minggu Kuliah 6', 'Lawatan Ilmiah ke Alor Setar bagi Pengajian Malaysia'], notes: '6 Januari 2027 – Israk & Mikraj (Rabu)' },
+  { week: '7', date: '10/01/2027 – 16/01/2027', activities: ['Minggu Kuliah 7', 'Taklimat Interpretasi Kurikulum SPP'], notes: '' },
+  { week: '8', date: '17/01/2027 – 23/01/2027', activities: ['Minggu Kuliah 8', 'Semakan Pertama iFRP Sesi II 2026/2027', 'Semakan Fail Penyelaras Kursus (FPK)', 'Aktiviti Amali Fotografi Luar', 'Penghantaran Laporan Kehadiran Kuliah/Amali & Jadual Analisis CLO Penilaian Berterusan (Lampiran A) Pertengahan Semester'], notes: '22 Januari 2027 – Thaipusam (Jumaat)' },
+  { week: '9', date: '24/01/2027 – 30/01/2027', activities: ['Minggu Kuliah 9', 'Pemantauan Latihan Industri (24 Jan hingga 13 Mac)', 'Laporan Pemantauan Pertama SPAk (Minggu 1 – Minggu 8) di CCMS'], notes: '24 Januari 2027 – Cuti Ganti Thaipusam (Ahad)' },
+  { week: '10', date: '31/01/2027 – 06/02/2027', activities: ['Minggu Kuliah 10'], notes: '6 Februari 2027 – Tahun Baru Cina (Sabtu)' },
+  { week: '', date: '07/02/2027 – 13/02/2027', activities: ['CUTI PERTENGAHAN SEMESTER'], notes: '7 Februari 2027 – Tahun Baru Cina (Ahad); 8 Februari 2027 – Awal Ramadan (Isnin)', isBreak: true },
+  { week: '11', date: '14/02/2027 – 20/02/2027', activities: ['Minggu Kuliah 11', 'Kursus Smart Video Creation with Artificial Intelligence', 'Program Career Path oleh PERKESO', 'Penilaian Keberkesanan SPAk oleh Pelajar'], notes: '' },
+  { week: '12', date: '21/02/2027 – 27/02/2027', activities: ['Minggu Kuliah 12', 'Taklimat Latihan Industri Fasa 2 Sesi I 2027/2028'], notes: '' },
+  { week: '13', date: '28/02/2027 – 06/03/2027', activities: ['Minggu Kuliah 13', 'Laporan Analisis Penilaian Keberkesanan SPAk'], notes: '' },
+  { week: '', date: '07/03/2027 – 13/03/2027', activities: ['CUTI PERAYAAN'], notes: '10–11 Mac 2027 – Hari Raya Aidilfitri (Rabu dan Khamis)', isBreak: true },
+  { week: '14', date: '14/03/2027 – 20/03/2027', activities: ['Minggu Kuliah 14', 'Aktiviti CSR Kursus Etika Perniagaan'], notes: '' },
+  { week: '', date: '21/03/2027 – 27/03/2027', activities: ['MINGGU ULANG KAJI', 'Minggu Akhir Pemarkahan PB (Lock CCMS)', 'Laporan Pemantauan Kedua SPAk (Minggu 9 – Minggu 14)'], notes: '' },
+  { week: '', date: '28/03/2027 – 03/04/2027', activities: ['PEPERIKSAAN AKHIR SEMESTER'], notes: '' },
+  { week: '', date: '04/04/2027 – 10/04/2027', activities: ['PEPERIKSAAN AKHIR SEMESTER', 'Aktiviti Showcase Pelajar SMP 3'], notes: '' },
+  { week: '', date: '11/04/2027 – 17/04/2027', activities: ['PEPERIKSAAN AKHIR SEMESTER'], notes: '' },
+  { week: '', date: '18/04/2027 – 24/04/2027', activities: ['CUTI AKHIR SEMESTER'], notes: '', isBreak: true },
+  { week: '', date: '25/04/2027 – 01/05/2027', activities: ['CUTI AKHIR SEMESTER', 'Minggu Akhir Pemarkahan PA (Lock CCMS)', 'Semakan Lembaran Markah'], notes: '1 Mei 2027 – Hari Pekerja (Sabtu)', isBreak: true },
+  { week: '', date: '02/05/2027 – 08/05/2027', activities: ['CUTI AKHIR SEMESTER', 'Mesyuarat Jawatankuasa Peperiksaan Kolej Komuniti', 'Papar Keputusan Rasmi'], notes: '', isBreak: true },
+  { week: '', date: '09/05/2027 – 15/05/2027', activities: ['CUTI AKHIR SEMESTER', 'Semakan Kedua iFRP Sesi II 2026/2027'], notes: '', isBreak: true },
+  { week: '', date: '16/05/2027 – 22/05/2027', activities: ['CUTI AKHIR SEMESTER', 'Mesyuarat Unit Sijil Pengoperasian Perniagaan'], notes: '17–18 Mei 2027 – Hari Raya Aidiladha (Isnin dan Selasa); 20 Mei 2027 – Hari Wesak (Khamis)', isBreak: true },
+  { week: '', date: '23/05/2027 – 29/05/2027', activities: ['CUTI AKHIR SEMESTER'], notes: '', isBreak: true },
+  { week: '', date: '30/05/2027 – 05/06/2027', activities: ['CUTI AKHIR SEMESTER'], notes: '', isBreak: true },
+  { week: '', date: '06/06/2027 – 12/06/2027', activities: ['CUTI AKHIR SEMESTER'], notes: '6 Jun 2027 – Awal Muharam (Ahad); 7 Jun 2027 – Hari Keputeraan Yang Di-Pertuan Agong (Isnin)', isBreak: true },
+  { week: '', date: '13/06/2027 – 19/06/2027', activities: ['PENDAFTARAN PELAJAR BAHARU'], notes: '' },
 ];

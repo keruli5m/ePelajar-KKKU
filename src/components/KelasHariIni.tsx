@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Clock, MapPin, User } from 'lucide-react';
-import { HARI, JADUAL_KELAS, SENARAI_KELAS } from '@/data/akademik';
+import { HARI, JADUAL_KELAS, SENARAI_KELAS, SESI_JADUAL, SESI_TAKWIM } from '@/data/akademik';
 import { hariJadual } from '@/lib/data';
 
 const KUNCI = 'epelajar_kelas_saya';
@@ -39,6 +39,11 @@ export default function KelasHariIni({ ringkas = false }: { ringkas?: boolean })
             {hari === hariIni ? 'Kelas Hari Ini' : `Kelas Hari ${hari.charAt(0) + hari.slice(1).toLowerCase()}`}
           </h3>
           {!hariIni && <p className="text-xs text-slate-500">Hari ini cuti hujung minggu — memaparkan jadual pilihan.</p>}
+          {SESI_JADUAL !== SESI_TAKWIM && (
+            <p className="mt-1 inline-block rounded-md bg-amber-50 px-2 py-1 text-[11px] font-semibold text-amber-800">
+              Jadual {SESI_JADUAL} — jadual {SESI_TAKWIM} belum dikemas kini.
+            </p>
+          )}
         </div>
         <select
           value={kelas}

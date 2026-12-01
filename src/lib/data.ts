@@ -7,7 +7,7 @@ import {
   type Aktiviti,
   type Hebahan,
 } from '@/data/portal';
-import { TAKWIM } from '@/data/akademik';
+import { SESI_TAKWIM, TAKWIM } from '@/data/akademik';
 
 // ---------------------------------------------------------------- CSV
 export const parseCSV = (csv: string): Record<string, string>[] => {
@@ -160,7 +160,7 @@ export function statusTakwim(hari = new Date()): StatusTakwim {
   }
   const mulaSesi = keTarikh(TAKWIM[0].date.split('–')[0]);
   if (kini < mulaSesi) return { label: 'Sesi belum bermula', perincian: `Bermula ${TAKWIM[0].date.split('–')[0].trim()}`, indeks: -1 };
-  return { label: 'Sesi I tamat', perincian: 'Rujuk hebahan untuk sesi seterusnya', indeks: TAKWIM.length };
+  return { label: `${SESI_TAKWIM} tamat`, perincian: 'Rujuk hebahan untuk sesi seterusnya', indeks: TAKWIM.length };
 }
 
 // Hari ini dalam format jadual (AHAD..KHAMIS) — null jika Jumaat/Sabtu (cuti hujung minggu Kedah)
