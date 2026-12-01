@@ -6,7 +6,7 @@ import { SENARAI_KELAS, SESI, TAKWIM } from '../src/data/akademik';
 // Fungsi serverless Vercel: kunci API Gemini kekal di server (env GEMINI_API_KEY),
 // tidak pernah dihantar ke pelayar.
 
-const MODEL = process.env.GEMINI_MODEL || 'gemini-3-flash-preview';
+const MODEL = process.env.GEMINI_MODEL || 'gemini-3.5-flash';
 
 const PENGETAHUAN = [
   `Institusi: ${KOLEJ.nama} (${KOLEJ.negeri}). Unit: ${KOLEJ.unit}. Emel HEP: ${KOLEJ.emel}.`,

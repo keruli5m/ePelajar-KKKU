@@ -24,7 +24,7 @@ Hebahan & aktiviti baharu ditambah melalui Google Sheets terbitan (tiada perlu d
 | Nama | Wajib | Keterangan |
 |---|---|---|
 | `GEMINI_API_KEY` | Ya (untuk Pembantu AI) | Kunci Google AI Studio. **Jangan** letak awalan `VITE_`. |
-| `GEMINI_MODEL` | Tidak | Lalai `gemini-3-flash-preview`. |
+| `GEMINI_MODEL` | Tidak | Lalai `gemini-3.5-flash`. |
 
 ## Pembangunan
 
