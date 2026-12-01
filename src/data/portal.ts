@@ -55,11 +55,11 @@ export interface Borang {
   keterangan: string;
   kategori: KategoriBorang;
   url: string;
-  jenis: 'gform' | 'whatsapp';
+  jenis: 'gform' | 'whatsapp' | 'dalaman';
 }
 
 export const BORANG: Borang[] = [
-  { id: 'surat-pengesahan', tajuk: 'Surat Pengesahan Pelajar', keterangan: 'Permohonan surat rasmi pengesahan status pelajar untuk urusan luar.', kategori: 'Akademik', url: 'https://forms.gle/4DyRmdfCPX6iB74s6', jenis: 'gform' },
+  { id: 'surat-pengesahan', tajuk: 'Surat Pengesahan Pelajar', keterangan: 'Mohon dalam talian — selepas diluluskan HEP, muat turun surat rasmi (PDF) dengan kod QR semakan.', kategori: 'Akademik', url: '#/surat-pengesahan', jenis: 'dalaman' },
   { id: 'bantuan-zakat', tajuk: 'Bantuan Zakat Pelajar', keterangan: 'Permohonan bantuan zakat khusus untuk pelajar yang layak.', kategori: 'Bantuan', url: 'https://forms.gle/YN6XGM4xp614EbUb7', jenis: 'gform' },
   { id: 'pelepasan-kuliah', tajuk: 'Borang Pelepasan Kuliah', keterangan: 'Bagi pelajar yang mewakili kolej dalam aktiviti luar atau tugasan rasmi.', kategori: 'Aktiviti', url: 'https://forms.gle/juqcVop6KvBfwz2Y8', jenis: 'gform' },
   { id: 'kad-matrik', tajuk: 'Permohonan Kad Matrik (Gantian)', keterangan: 'Gantian kad matrik yang hilang, rosak atau permohonan baharu.', kategori: 'Pentadbiran', url: 'https://forms.gle/18fnyaiUer3mtasp6', jenis: 'gform' },
@@ -252,8 +252,8 @@ export const TOPIK: Topik[] = [
     tajuk: 'Surat Pengesahan Pelajar',
     ringkas: 'Surat rasmi status pelajar',
     ikon: 'FileBadge',
-    pengenalan: 'Surat pengesahan pelajar diperlukan untuk urusan luar seperti permohonan bantuan, bank atau majikan.',
-    langkah: ['Isi Borang Surat Pengesahan Pelajar.', 'Nyatakan tujuan surat dengan jelas.', 'Hubungi HEP jika surat diperlukan segera.'],
+    pengenalan: 'Surat pengesahan pelajar diperlukan untuk urusan luar seperti permohonan bantuan, bank atau majikan. Permohonan dibuat dalam talian dan surat rasmi (PDF) boleh dimuat turun sebaik sahaja diluluskan.',
+    langkah: ['Isi borang permohonan surat pengesahan dalam portal ini.', 'Simpan pautan semakan status yang diberi selepas menghantar.', 'Staf HEP menyemak dan meluluskan permohonan.', 'Muat turun surat PDF dari pautan yang sama — surat mempunyai kod QR untuk semakan kesahihan.'],
     borang: ['surat-pengesahan'],
     staf: ['khairul'],
   },

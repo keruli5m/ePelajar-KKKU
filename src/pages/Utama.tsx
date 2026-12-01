@@ -36,7 +36,7 @@ function useIndeksCarian(pergiTopik: (id: string) => void) {
         ['Bantuan, Kaunseling & Aduan', '/bantuan'],
       ].map(([label, to]) => ({ label, jenis: 'Halaman', tindakan: () => nav(to) })),
       ...TOPIK.map((t) => ({ label: `${t.tajuk} — ${t.ringkas}`, jenis: 'Panduan', tindakan: () => pergiTopik(t.id) })),
-      ...BORANG.map((b) => ({ label: b.tajuk, jenis: 'Borang', tindakan: () => window.open(b.url, '_blank', 'noopener') })),
+      ...BORANG.map((b) => ({ label: b.tajuk, jenis: 'Borang', tindakan: () => (b.jenis === 'dalaman' ? nav(b.url.slice(1)) : window.open(b.url, '_blank', 'noopener')) })),
       ...DIREKTORI.map((s) => ({ label: `${s.nama} (${s.jawatan})`, jenis: 'Pegawai', tindakan: () => window.open(`https://t.me/${s.telegram}`, '_blank', 'noopener') })),
       ...SENARAI_KELAS.map((k) => ({ label: `Jadual kelas ${k.nama}`, jenis: 'Jadual', tindakan: () => nav(`/jadual?kelas=${k.id}`) })),
     ],

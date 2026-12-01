@@ -95,6 +95,7 @@ export default function Footer() {
           <div className="flex gap-4">
             <button onClick={() => setDasar('privasi')} className="hover:text-white">Dasar Privasi</button>
             <button onClick={() => setDasar('penafian')} className="hover:text-white">Penafian</button>
+            <Link to="/admin" className="hover:text-white">Log Masuk Staf</Link>
           </div>
         </div>
       </div>

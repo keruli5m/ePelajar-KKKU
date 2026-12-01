@@ -15,7 +15,7 @@ const PENGETAHUAN = [
   `Borang Aduan Rasmi: ${PAUTAN.aduan}`,
   '',
   'BORANG:',
-  ...BORANG.map((b) => `- ${b.tajuk} (${b.kategori}): ${b.keterangan} Pautan: ${b.url.split('?')[0]}`),
+  ...BORANG.map((b) => `- ${b.tajuk} (${b.kategori}): ${b.keterangan} Pautan: ${b.jenis === 'dalaman' ? `halaman portal ${b.url} (menu Borang & Dokumen)` : b.url.split('?')[0]}`),
   '',
   'DIREKTORI (hubungi melalui Telegram https://t.me/<username>):',
   ...DIREKTORI.map((s) => `- ${s.nama} — ${s.jawatan} (${s.unit}) — https://t.me/${s.telegram}`),

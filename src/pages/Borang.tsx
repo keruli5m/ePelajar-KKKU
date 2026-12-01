@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CalendarDays, ClipboardList, Download, ExternalLink, FileText, MessageCircle, Search } from 'lucide-react';
+import { CalendarDays, ChevronRight, ClipboardList, Download, ExternalLink, FileText, MessageCircle, Search } from 'lucide-react';
 import { BORANG, type KategoriBorang } from '@/data/portal';
 import { SENARAI_KELAS, SESI } from '@/data/akademik';
 import KepalaHalaman from '@/components/KepalaHalaman';
@@ -51,8 +51,8 @@ export default function BorangPage() {
               </div>
               <h3 className="mt-4 text-base font-extrabold text-ink-900">{b.tajuk}</h3>
               <p className="mt-1 flex-1 text-sm text-slate-500">{b.keterangan}</p>
-              <a href={b.url} target="_blank" rel="noopener noreferrer" className={`mt-5 w-full ${b.jenis === 'whatsapp' ? 'inline-flex items-center justify-center gap-2 rounded-full bg-emerald-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-600' : 'btn-pejal'}`}>
-                {b.jenis === 'whatsapp' ? <>Mohon via WhatsApp <MessageCircle size={15} /></> : <>Buka Borang <ExternalLink size={15} /></>}
+              <a href={b.url} {...(b.jenis === 'dalaman' ? {} : { target: '_blank', rel: 'noopener noreferrer' })} className={`mt-5 w-full ${b.jenis === 'whatsapp' ? 'inline-flex items-center justify-center gap-2 rounded-full bg-emerald-500 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-600' : 'btn-pejal'}`}>
+                {b.jenis === 'whatsapp' ? <>Mohon via WhatsApp <MessageCircle size={15} /></> : b.jenis === 'dalaman' ? <>Mohon Sekarang <ChevronRight size={15} /></> : <>Buka Borang <ExternalLink size={15} /></>}
               </a>
             </article>
           ))}

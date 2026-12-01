@@ -25,6 +25,18 @@ Hebahan & aktiviti baharu ditambah melalui Google Sheets terbitan (tiada perlu d
 |---|---|---|
 | `GEMINI_API_KEY` | Ya (untuk Pembantu AI) | Kunci Google AI Studio. **Jangan** letak awalan `VITE_`. |
 | `GEMINI_MODEL` | Tidak | Lalai `gemini-3.5-flash`. |
+| `KV_REST_API_URL` / `KV_REST_API_TOKEN` | Ya (surat) | Diisi automatik bila Upstash Redis disambung melalui Vercel Marketplace. |
+| `ADMIN_PASSWORD` | Ya (surat) | Kata laluan halaman staf `#/admin` (minimum 8 aksara). |
+| `SURAT_RUJ_AWALAN` | Tidak | Lalai `KKKU/PELJ/600-1/17 JLD 5`. |
+| `SURAT_RUJ_MULA` | Tidak | Nombor rujukan pertama, lalai `29`. |
+| `SURAT_PENANDATANGAN_NAMA` / `_JAWATAN` | Tidak | Lalai `KHAIRULANWAR BIN HARUN` / `Pegawai Pembangunan Pelajar`. |
+| `SITE_URL` | Tidak | Domain untuk kod QR, cth. `https://epelajarkkkulim.vercel.app`. |
+
+## Surat Pengesahan Pelajar
+
+Pelajar mohon di `#/surat-pengesahan` → staf HEP luluskan di `#/admin` → pelajar muat turun PDF di `#/surat/<id>`.
+Pihak luar imbas kod QR → `#/sahkan/<id>`. PDF dijana di server (`api/_lib/pdf-surat.ts`); imej tandatangan tidak dihidangkan sebagai fail awam.
+Rekod dipadam automatik selepas 1 tahun.
 
 ## Pembangunan
 
