@@ -59,7 +59,7 @@ export default function Header() {
       }`}
     >
       <div className="kontena flex h-[72px] items-center justify-between gap-4">
-        <Link to="/" className="shrink-0" aria-label="ePelajar KK Kulim — Utama">
+        <Link to="/" className="shrink-0" aria-label="ePelajar KKKULIM — Utama">
           <Logo />
         </Link>
 

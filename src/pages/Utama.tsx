@@ -161,7 +161,7 @@ export default function Utama() {
               <Landmark size={12} /> Unit Pembangunan Pelajar · Kolej Komuniti Kulim
             </span>
             <h1 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-              Selamat Datang ke <span className="text-brand-400">e</span>Pelajar <span className="text-sun-400">KK Kulim</span>
+              Selamat Datang ke <span className="text-brand-400">e</span>Pelajar <span className="text-sun-400">KKKULIM</span>
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
               Portal rujukan sehenti yang menghimpunkan borang, jadual kelas, takwim, hebahan dan khidmat kebajikan pelajar Kolej Komuniti Kulim.
