@@ -10,7 +10,7 @@ const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TO
 
 export const storanSedia = Boolean(URL && TOKEN) || process.env.NODE_ENV !== 'production';
 
-const redis = URL && TOKEN ? new Redis({ url: URL, token: TOKEN }) : null;
+export const redis = URL && TOKEN ? new Redis({ url: URL, token: TOKEN }) : null;
 
 // Simpan 1 tahun, kemudian dipadam automatik (data peribadi)
 const TTL_SAAT = 365 * 24 * 3600;
@@ -23,7 +23,7 @@ const K = {
 };
 
 // ---- sandaran memori (dev sahaja)
-const mem = new Map<string, unknown>();
+export const mem = new Map<string, unknown>();
 const memZ: { id: string; skor: number }[] = [];
 
 export async function simpan(p: Permohonan, baharu = false) {

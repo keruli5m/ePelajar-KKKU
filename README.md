@@ -30,6 +30,8 @@ Hebahan & aktiviti baharu ditambah melalui Google Sheets terbitan (tiada perlu d
 | `SURAT_RUJ_AWALAN` | Tidak | Lalai `KKKU/PELJ/600-1/17 JLD 5`. |
 | `SURAT_RUJ_MULA` | Tidak | Nombor rujukan pertama, lalai `29`. |
 | `SURAT_PENANDATANGAN_NAMA` / `_JAWATAN` | Tidak | Lalai `KHAIRULANWAR BIN HARUN` / `Pegawai Pembangunan Pelajar`. |
+| `TELEGRAM_BOT_TOKEN` | Tidak | Token bot daripada @BotFather (Secret). |
+| `TELEGRAM_CHANNEL` | Tidak | Channel hebahan, cth. `@hepkkkulim`. Bot mesti admin dengan kebenaran Post Messages. |
 | `SITE_URL` | Tidak | Domain untuk kod QR, cth. `https://epelajarkkkulim.vercel.app`. |
 
 ## Surat Pengesahan Pelajar
@@ -45,3 +47,9 @@ bun install
 bun run dev        # UI sahaja (Pembantu AI & proksi Sheets perlukan `vercel dev`)
 bun run build
 ```
+
+## Hebahan & Telegram
+
+Staf urus hebahan di `#/admin` → tab **Hebahan & Aktiviti** (disimpan di Redis). Hebahan dipaparkan di portal,
+dimasukkan ke konteks chatbot, dan boleh dihantar ke channel Telegram (suntingan/padam turut dikemas kini di channel).
+Tab **Telegram** menyemak token/channel dan mendaftar webhook bot (`/api/telegram`) untuk soal jawab pelajar.

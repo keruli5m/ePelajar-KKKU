@@ -4,6 +4,11 @@ import { bolehHantar, dapatkan, nomborSeterusnya, senarai, simpan, storanSedia }
 import { bacaBadan, urlSemak } from './_lib/umum.js';
 import { janaPdfSurat } from './_lib/pdf-surat.js';
 import { sahkanButiran } from '../src/data/surat.js';
+import { sahkanHebahan, type ItemHebahan } from '../src/data/hebahan.js';
+import { dapatkanHebahan, padamHebahan, senaraiHebahan, simpanHebahan } from './_lib/hebahan.js';
+import { idRawak } from './_lib/auth.js';
+import { urlAsas } from './_lib/umum.js';
+import { CHANNEL, hantarKeChannel, kemaskiniDiChannel, padamDiChannel, rahsiaWebhook, telegramSedia, tg } from './_lib/telegram.js';
 
 // Format rujukan: "<awalan> (<nombor>)" — contoh: KKKU/PELJ/600-1/17 JLD 5 (29)
 const AWALAN_RUJ = process.env.SURAT_RUJ_AWALAN || 'KKKU/PELJ/600-1/17 JLD 5';
@@ -33,6 +38,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (aksi === 'senarai' && req.method === 'GET') {
       return res.status(200).json({ senarai: await senarai(), awalanRuj: AWALAN_RUJ });
     }
+
+    // ---------------- Hebahan & aktiviti
+    if (aksi.startsWith('hebahan')) return await urusHebahan(aksi, req, res, staf.nama);
+    if (aksi.startsWith('telegram')) return await urusTelegram(aksi, req, res);
 
     const id = String(req.query.id || bacaBadan(req).id || '');
     const p = await dapatkan(id);
@@ -88,4 +97,116 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     console.error('Ralat /api/admin:', e);
     return res.status(500).json({ error: 'Ralat pelayan.' });
   }
+}
+
+// ============================================================ Hebahan
+async function urusHebahan(aksi: string, req: VercelRequest, res: VercelResponse, staf: string) {
+  if (aksi === 'hebahan-senarai') return res.status(200).json({ senarai: await senaraiHebahan(100) });
+  if (req.method !== 'POST') return res.status(405).end();
+  const b = bacaBadan(req);
+  const urlPortal = `${urlAsas(req)}/#/aktiviti`;
+
+  if (aksi === 'hebahan-simpan') {
+    const semak = sahkanHebahan((b.data || {}) as object);
+    if (!semak.ok) return res.status(400).json({ error: semak.ralat });
+    const sekarang = new Date().toISOString();
+    let h: ItemHebahan;
+    const sedia = b.id ? await dapatkanHebahan(String(b.id)) : null;
+    if (b.id && !sedia) return res.status(404).json({ error: 'Hebahan tidak dijumpai.' });
+    if (sedia) {
+      h = { ...sedia, ...semak.data, dikemaskini: sekarang, oleh: staf };
+      await simpanHebahan(h);
+    } else {
+      h = { ...semak.data, id: idRawak(), dicipta: sekarang, oleh: staf };
+      await simpanHebahan(h, true);
+    }
+    // Telegram: kemas kini mesej sedia ada, atau hantar baharu jika diminta
+    let amaran = '';
+    if (telegramSedia() && CHANNEL()) {
+      try {
+        if (h.telegram?.mesejId) await kemaskiniDiChannel(h, urlPortal);
+        else if (b.telegram === true) {
+          const mesejId = await hantarKeChannel(h, urlPortal);
+          h.telegram = { mesejId, dihantar: new Date().toISOString() };
+          await simpanHebahan(h);
+        }
+      } catch (e) {
+        amaran = `Disimpan, tetapi notifikasi Telegram gagal: ${(e as Error).message}`;
+        h.telegram = { ...(h.telegram || {}), ralat: (e as Error).message };
+        await simpanHebahan(h);
+      }
+    } else if (b.telegram === true) amaran = 'Disimpan. Telegram belum disambung, jadi tiada notifikasi dihantar.';
+    return res.status(200).json({ hebahan: h, amaran });
+  }
+
+  const h = await dapatkanHebahan(String(b.id || ''));
+  if (!h) return res.status(404).json({ error: 'Hebahan tidak dijumpai.' });
+
+  if (aksi === 'hebahan-padam') {
+    if (telegramSedia() && CHANNEL() && b.padamTelegram !== false) await padamDiChannel(h.telegram?.mesejId);
+    await padamHebahan(h.id);
+    return res.status(200).json({ ok: true });
+  }
+  return res.status(400).json({ error: 'Aksi tidak sah.' });
+}
+
+// ============================================================ Telegram
+async function urusTelegram(aksi: string, req: VercelRequest, res: VercelResponse) {
+  if (!telegramSedia()) return res.status(200).json({ sedia: false, mesej: 'TELEGRAM_BOT_TOKEN belum ditetapkan di Vercel.' });
+  const webhookUrl = `${urlAsas(req)}/api/telegram`;
+
+  if (aksi === 'telegram-status') {
+    const status: Record<string, unknown> = { sedia: true, channel: CHANNEL() || null, webhookDijangka: webhookUrl };
+    try {
+      status.bot = await tg<{ id: number; username: string; first_name: string }>('getMe');
+    } catch (e) {
+      return res.status(200).json({ ...status, ralat: `Token tidak sah: ${(e as Error).message}` });
+    }
+    try {
+      const w = await tg<{ url: string; last_error_message?: string; pending_update_count?: number }>('getWebhookInfo');
+      status.webhook = w;
+    } catch {
+      /* abaikan */
+    }
+    if (CHANNEL()) {
+      try {
+        const c = await tg<{ title: string }>('getChat', { chat_id: CHANNEL() });
+        const ahli = await tg<number>('getChatMemberCount', { chat_id: CHANNEL() }).catch(() => null);
+        const botId = (status.bot as { id: number }).id;
+        const saya = await tg<{ status: string; can_post_messages?: boolean }>('getChatMember', { chat_id: CHANNEL(), user_id: botId });
+        status.channelInfo = { tajuk: c.title, ahli, statusBot: saya.status, bolehPost: saya.status === 'creator' || saya.can_post_messages === true };
+      } catch (e) {
+        status.channelRalat = (e as Error).message;
+      }
+    }
+    return res.status(200).json(status);
+  }
+
+  if (aksi === 'telegram-sambung' && req.method === 'POST') {
+    await tg('setWebhook', {
+      url: webhookUrl,
+      secret_token: rahsiaWebhook(),
+      allowed_updates: ['message'],
+      drop_pending_updates: true,
+    });
+    await tg('setMyCommands', {
+      commands: [
+        { command: 'hebahan', description: 'Hebahan terkini HEP' },
+        { command: 'bantuan', description: 'Cara menggunakan bot' },
+      ],
+    });
+    await tg('setMyDescription', {
+      description: 'Pembantu maya rasmi portal ePelajar Kolej Komuniti Kulim. Tanya tentang borang, surat pengesahan, takwim, jadual kelas & hebahan HEP.',
+    }).catch(() => {});
+    return res.status(200).json({ ok: true, webhook: webhookUrl });
+  }
+
+  if (aksi === 'telegram-uji' && req.method === 'POST') {
+    if (!CHANNEL()) return res.status(400).json({ error: 'TELEGRAM_CHANNEL belum ditetapkan.' });
+    const m = await tg<{ message_id: number }>('sendMessage', { chat_id: CHANNEL(), text: '✅ Ujian sambungan daripada portal ePelajar KKKULIM. Mesej ini akan dipadam.' });
+    await new Promise((r) => setTimeout(r, 1500));
+    await padamDiChannel(m.message_id);
+    return res.status(200).json({ ok: true });
+  }
+  return res.status(400).json({ error: 'Aksi tidak sah.' });
 }

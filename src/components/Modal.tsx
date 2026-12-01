@@ -2,8 +2,8 @@ import { useEffect, type ReactNode } from 'react';
 import { X } from 'lucide-react';
 
 export default function Modal({
-  tajuk, lencana, onTutup, children, lebar = 'max-w-xl',
-}: { tajuk: string; lencana?: ReactNode; onTutup: () => void; children: ReactNode; lebar?: string }) {
+  tajuk, lencana, onTutup, children, lebar = 'max-w-xl', tanpaKaki = false,
+}: { tajuk: string; lencana?: ReactNode; onTutup: () => void; children: ReactNode; lebar?: string; tanpaKaki?: boolean }) {
   useEffect(() => {
     const f = (e: KeyboardEvent) => e.key === 'Escape' && onTutup();
     document.addEventListener('keydown', f);
@@ -34,9 +34,11 @@ export default function Modal({
           </button>
         </div>
         <div className="overflow-y-auto p-6">{children}</div>
-        <div className="border-t border-slate-100 p-4 text-right">
-          <button onClick={onTutup} className="btn-garis">Tutup</button>
-        </div>
+        {!tanpaKaki && (
+          <div className="border-t border-slate-100 p-4 text-right">
+            <button onClick={onTutup} className="btn-garis">Tutup</button>
+          </div>
+        )}
       </div>
     </div>
   );

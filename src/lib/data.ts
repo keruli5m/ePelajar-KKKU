@@ -8,6 +8,7 @@ import {
   type Hebahan,
 } from '@/data/portal';
 import { SESI_TAKWIM, TAKWIM } from '@/data/akademik';
+import type { InfoTelegram, ItemHebahan } from '@/data/hebahan';
 
 // ---------------------------------------------------------------- CSV
 export const parseCSV = (csv: string): Record<string, string>[] => {
@@ -58,11 +59,44 @@ async function ambilCSV(tab: keyof typeof SHEET_GID): Promise<string | null> {
   return null;
 }
 
-const CACHE_KEY = 'epelajar_kandungan_v1';
+const CACHE_KEY = 'epelajar_kandungan_v2';
 
 interface Kandungan {
   hebahan: Hebahan[];
   aktiviti: Aktiviti[];
+  telegram?: InfoTelegram;
+}
+
+// Sumber utama: hebahan yang diurus staf di halaman admin (/api/hebahan)
+async function ambilDariPortal(): Promise<Kandungan | null> {
+  try {
+    const r = await fetch('/api/hebahan', { cache: 'no-store' });
+    if (!r.ok) return null;
+    const d = (await r.json()) as { senarai: ItemHebahan[]; telegram?: InfoTelegram };
+    if (!d.senarai?.length) return { hebahan: [], aktiviti: [], telegram: d.telegram };
+    return {
+      telegram: d.telegram,
+      hebahan: d.senarai.map((h) => ({
+        id: h.id,
+        tajuk: h.tajuk,
+        tarikh: h.tarikh,
+        kategori: h.kategori,
+        kandungan: [h.masa ? `• Masa: ${h.masa}` : '', h.lokasi ? `• Lokasi: ${h.lokasi}` : '', h.kandungan].filter(Boolean).join('\n'),
+      })),
+      aktiviti: d.senarai
+        .filter((h) => h.aktiviti)
+        .map((h) => ({
+          id: h.id,
+          tajuk: h.tajuk,
+          tarikh: h.tarikh,
+          masa: h.masa || 'Akan dimaklumkan',
+          lokasi: h.lokasi || 'Akan dimaklumkan',
+          keterangan: h.kandungan,
+        })),
+    };
+  } catch {
+    return null;
+  }
 }
 
 const bacaCache = (): Kandungan | null => {
@@ -77,6 +111,16 @@ const bacaCache = (): Kandungan | null => {
 let janji: Promise<Kandungan> | null = null;
 
 async function muatKandungan(): Promise<Kandungan> {
+  const portal = await ambilDariPortal();
+  if (portal && portal.hebahan.length) {
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify(portal));
+    } catch {
+      /* abaikan */
+    }
+    return portal;
+  }
+  // Sandaran: Google Sheets lama + hebahan tetap
   const [annCsv, actCsv] = await Promise.all([ambilCSV('hebahan'), ambilCSV('aktiviti')]);
   const hebahanBaru: Hebahan[] = annCsv
     ? parseCSV(annCsv).map((row, i) => ({
@@ -97,9 +141,10 @@ async function muatKandungan(): Promise<Kandungan> {
         keterangan: row.deskripsi || '',
       }))
     : [];
-  const hasil = {
+  const hasil: Kandungan = {
     hebahan: gabung(HEBAHAN_TETAP, hebahanBaru),
     aktiviti: gabung(AKTIVITI_TETAP, aktivitiBaru),
+    telegram: portal?.telegram,
   };
   try {
     localStorage.setItem(CACHE_KEY, JSON.stringify(hasil));

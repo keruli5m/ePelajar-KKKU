@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CalendarDays, Clock, MapPin, Megaphone, RefreshCw } from 'lucide-react';
+import { CalendarDays, Clock, MapPin, Megaphone, RefreshCw, Send } from 'lucide-react';
 import { useKandungan } from '@/lib/data';
 import type { Aktiviti, Hebahan } from '@/data/portal';
 import KepalaHalaman from '@/components/KepalaHalaman';
@@ -7,16 +7,23 @@ import TajukSeksyen from '@/components/TajukSeksyen';
 import Modal from '@/components/Modal';
 
 export default function AktivitiPage() {
-  const { hebahan, aktiviti, memuat, muatSemula } = useKandungan();
+  const { hebahan, aktiviti, memuat, muatSemula, telegram } = useKandungan();
   const [pilihH, setPilihH] = useState<Hebahan | null>(null);
   const [pilihA, setPilihA] = useState<Aktiviti | null>(null);
 
   return (
     <>
       <KepalaHalaman ikon={CalendarDays} tajuk="Aktiviti & Hebahan" sub="Program, aktiviti dan hebahan rasmi pelajar Kolej Komuniti Kulim.">
-        <button onClick={muatSemula} className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-bold hover:bg-white/20">
-          <RefreshCw size={15} className={memuat ? 'animate-spin' : ''} /> Muat semula data
-        </button>
+        <div className="mt-6 flex flex-wrap gap-2">
+          {telegram?.channel && (
+            <a href={telegram.channel} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#229ED9] px-4 py-2 text-sm font-bold text-white hover:brightness-110">
+              <Send size={15} /> Dapatkan notifikasi di Telegram
+            </a>
+          )}
+          <button onClick={muatSemula} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-bold hover:bg-white/20">
+            <RefreshCw size={15} className={memuat ? 'animate-spin' : ''} /> Muat semula
+          </button>
+        </div>
       </KepalaHalaman>
 
       <section className="kontena pt-10">
@@ -38,6 +45,7 @@ export default function AktivitiPage() {
             </button>
           ))}
         </div>
+        {aktiviti.length === 0 && <div className="kad p-10 text-center text-sm text-slate-500">Tiada aktiviti dijadualkan buat masa ini.</div>}
       </section>
 
       <section className="kontena pt-16">

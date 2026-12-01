@@ -116,7 +116,7 @@ const warnaKategori = (k: string) => {
 };
 
 export default function Utama() {
-  const { hebahan, memuat, muatSemula } = useKandungan();
+  const { hebahan, memuat, muatSemula, telegram } = useKandungan();
   const [params, setParams] = useSearchParams();
   const [topikAwal, setTopikAwal] = useState<string | undefined>(params.get('topik') ?? undefined);
   const [kunciHab, setKunciHab] = useState(0);
@@ -362,9 +362,19 @@ export default function Utama() {
             <Link to="/direktori" className="flex items-center gap-3 rounded-2xl bg-sky-500 px-5 py-4 font-bold shadow-lg shadow-sky-900/30 transition hover:bg-sky-600">
               <Send size={20} /> Telegram Pegawai
             </Link>
+            {telegram?.channel && (
+              <a href={telegram.channel} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 rounded-2xl bg-[#229ED9] px-5 py-4 font-bold shadow-lg shadow-sky-900/30 transition hover:brightness-110">
+                <Megaphone size={20} /> Sertai Channel Hebahan Telegram
+              </a>
+            )}
             <button onClick={bukaPembantu} className="flex items-center gap-3 rounded-2xl bg-white/10 px-5 py-4 font-bold ring-1 ring-white/20 transition hover:bg-white/20">
               <Bot size={20} /> Tanya Pembantu ePelajar
             </button>
+            {telegram?.bot && (
+              <a href={telegram.bot} target="_blank" rel="noopener noreferrer" className="text-center text-xs font-semibold text-slate-300 underline-offset-2 hover:underline">
+                atau chat dengan bot kami di Telegram →
+              </a>
+            )}
           </div>
         </div>
       </section>

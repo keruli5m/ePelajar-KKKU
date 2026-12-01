@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { CheckCircle2, Clock, Eye, Loader2, LockKeyhole, LogOut, MessageCircle, RefreshCw, Save, Search, ShieldCheck, XCircle } from 'lucide-react';
+import { CheckCircle2, Clock, Eye, FileBadge, Loader2, LockKeyhole, LogOut, Megaphone, MessageCircle, RefreshCw, Save, Search, Send, ShieldCheck, XCircle } from 'lucide-react';
 import { BULAN, PROGRAM, formatIC, tarikhMelayu, type Permohonan, type StatusSurat } from '@/data/surat';
 import Modal from '@/components/Modal';
+import { PanelHebahan, PanelTelegram } from '@/pages/AdminHebahan';
 
 const KUNCI = 'epelajar_admin_sesi';
 
@@ -225,6 +226,26 @@ export default function Admin() {
     setData([]);
   }, []);
 
+  const [panel, setPanel] = useState<'surat' | 'hebahan' | 'telegram'>('surat');
+  const [tgAktif, setTgAktif] = useState(false);
+  const apiS = useCallback(
+    async <T,>(aksi: string, opts?: { id?: string; body?: unknown }) => {
+      try {
+        return await api<T>(sesi, aksi, opts);
+      } catch (e) {
+        if ((e as { kod?: number }).kod === 401) keluar();
+        throw e;
+      }
+    },
+    [sesi, keluar],
+  );
+  useEffect(() => {
+    if (!sesi) return;
+    apiS<{ sedia: boolean; channelInfo?: { bolehPost: boolean } }>('telegram-status')
+      .then((d) => setTgAktif(Boolean(d.sedia && d.channelInfo?.bolehPost)))
+      .catch(() => {});
+  }, [sesi, apiS]);
+
   const muat = useCallback(async () => {
     if (!sesi) return;
     setMemuat(true);
@@ -263,13 +284,31 @@ export default function Admin() {
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-brand-600"><ShieldCheck size={14} /> Staf HEP · {sesi.nama}</p>
-          <h1 className="text-2xl font-extrabold text-ink-900">Surat Pengesahan Pelajar</h1>
+          <h1 className="text-2xl font-extrabold text-ink-900">Panel Staf HEP</h1>
         </div>
         <div className="flex gap-2">
-          <button onClick={muat} className="btn-garis !py-2"><RefreshCw size={15} className={memuat ? 'animate-spin' : ''} /> Muat semula</button>
+          {panel === 'surat' && <button onClick={muat} className="btn-garis !py-2"><RefreshCw size={15} className={memuat ? 'animate-spin' : ''} /> Muat semula</button>}
           <button onClick={keluar} className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold text-slate-600 hover:bg-slate-100"><LogOut size={15} /> Keluar</button>
         </div>
       </div>
+
+      <div className="no-scrollbar mb-6 flex gap-1 overflow-x-auto border-b border-slate-200">
+        {([
+          ['surat', FileBadge, 'Surat Pengesahan'],
+          ['hebahan', Megaphone, 'Hebahan & Aktiviti'],
+          ['telegram', Send, 'Telegram'],
+        ] as const).map(([k, I, l]) => (
+          <button key={k} onClick={() => setPanel(k)} className={`-mb-px flex items-center gap-2 whitespace-nowrap border-b-2 px-4 py-3 text-sm font-bold transition ${panel === k ? 'border-brand-600 text-brand-700' : 'border-transparent text-slate-500 hover:text-ink-900'}`}>
+            <I size={16} /> {l}
+            {k === 'surat' && kiraan.MENUNGGU > 0 && <span className="rounded-full bg-amber-500 px-2 text-xs text-white">{kiraan.MENUNGGU}</span>}
+          </button>
+        ))}
+      </div>
+
+      {panel === 'hebahan' && <PanelHebahan api={apiS} telegramAktif={tgAktif} />}
+      {panel === 'telegram' && <PanelTelegram api={apiS} onStatus={setTgAktif} />}
+
+      {panel === 'surat' && (<>
 
       <div className="mb-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="no-scrollbar flex gap-2 overflow-x-auto">
@@ -308,6 +347,8 @@ export default function Admin() {
           </ul>
         )}
       </div>
+
+      </>)}
 
       {pilih && (
         <Butiran
