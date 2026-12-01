@@ -22,7 +22,7 @@ export default function Footer() {
     <footer className="tiada-cetak mt-20 bg-ink-900 text-slate-400">
       <div className="kontena grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <img src="./logo-kkkulim.png" alt="Logo Kolej Komuniti Kulim" className="mb-4 h-16 w-auto rounded-xl bg-white p-2" />
+          <img src="./logo-kkkulim-putih-besar.png" alt="Logo Kolej Komuniti Kulim" className="mb-5 h-14 w-auto" />
           <p className="text-sm leading-relaxed">
             Portal sehenti pelajar untuk borang, jadual, hebahan dan khidmat kebajikan {KOLEJ.unit}.
           </p>
