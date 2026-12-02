@@ -7,12 +7,13 @@ import {
 } from 'lucide-react';
 import { BORANG, DIREKTORI, PAUTAN, TARIKH_PENTING, TOPIK, type Hebahan } from '@/data/portal';
 import { SENARAI_KELAS, SESI_JADUAL, SESI_TAKWIM } from '@/data/akademik';
-import { statusTakwim, useKandungan } from '@/lib/data';
+import { useKandungan } from '@/lib/data';
 import TajukSeksyen from '@/components/TajukSeksyen';
 import HabInformasi from '@/components/HabInformasi';
 import KelasHariIni from '@/components/KelasHariIni';
 import Modal from '@/components/Modal';
 import StatPelawat from '@/components/StatPelawat';
+import BarSemester from '@/components/BarSemester';
 import gambarHero from '@/assets/hero-kkkulim.webp';
 
 const bukaPembantu = () => window.dispatchEvent(new Event('buka-pembantu'));
@@ -123,7 +124,6 @@ export default function Utama() {
   const [kunciHab, setKunciHab] = useState(0);
   const [dipilih, setDipilih] = useState<Hebahan | null>(null);
   const habRef = useRef<HTMLElement>(null);
-  const status = statusTakwim();
 
   const pergiTopik = (id: string) => {
     setTopikAwal(id);
@@ -232,17 +232,17 @@ export default function Utama() {
       {/* PAPAN PEMUKA */}
       <section className="kontena -mt-px pt-12">
         <TajukSeksyen ikon={Gauge} tajuk="Papan Pemuka Capaian Pantas" />
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-3 gap-3 sm:gap-4">
+          <BarSemester />
           {[
-            { nilai: status.minggu ? `Minggu ${status.minggu}` : status.label, label: status.minggu ? 'Status Kuliah Semasa' : 'Status Takwim', sub: status.perincian, warna: 'text-brand-600' },
             { nilai: SENARAI_KELAS.length, label: 'Kelas Berjadual', sub: SESI_JADUAL, warna: 'text-ink-900' },
             { nilai: BORANG.length, label: 'Borang Dalam Talian', sub: 'Portal, Google Form & Telegram', warna: 'text-emerald-600' },
             { nilai: TOPIK.length, label: 'Panduan Pelajar', sub: 'Dalam Hab Informasi', warna: 'text-amber-600' },
           ].map((s) => (
-            <div key={s.label} className="kad p-5 text-center">
-              <p className={`text-lg font-extrabold leading-tight sm:text-2xl ${s.warna}`}>{s.nilai}</p>
-              <p className="mt-1 text-xs font-bold uppercase tracking-wider text-slate-600">{s.label}</p>
-              <p className="mt-0.5 text-[11px] text-slate-400">{s.sub}</p>
+            <div key={s.label} className="kad px-2 py-4 text-center sm:p-5">
+              <p className={`text-xl font-extrabold leading-tight sm:text-2xl ${s.warna}`}>{s.nilai}</p>
+              <p className="mt-1 text-[10px] font-bold uppercase leading-tight tracking-wider text-slate-600 sm:text-xs">{s.label}</p>
+              <p className="mt-0.5 hidden text-[11px] text-slate-400 sm:block">{s.sub}</p>
             </div>
           ))}
         </div>

@@ -123,3 +123,75 @@ export function hariJadual(hari = new Date()): string | null {
   const nama = ['AHAD', 'ISNIN', 'SELASA', 'RABU', 'KHAMIS', null, null][hari.getDay()];
   return nama;
 }
+
+// ---------------------------------------------------------------- Bar kemajuan semester (Minggu 1 → 14)
+export interface SegmenSemester {
+  label: string; // '1'..'14' atau 'C'
+  nama: string; // 'Minggu Kuliah 1' / 'Cuti Pertengahan Semester'
+  tarikh: string;
+  aktiviti: string[];
+  cuti: boolean;
+  isi: number; // 0..1
+  kini: boolean;
+}
+
+export interface KemajuanSemester {
+  segmen: SegmenSemester[];
+  peratus: number; // peratus tempoh kuliah (Minggu 1 hingga 14) yang telah berlalu
+  mingguKini: number | null;
+  tajuk: string; // 'Minggu 1 daripada 14' / 'Cuti Pertengahan Semester' / 'Minggu Ulang Kaji'
+  perincian: string;
+}
+
+const tajukCuti = (s: string) => s.toLowerCase().replace(/(^|\s)(\w)/g, (_, a, c) => a + c.toUpperCase());
+
+export function kemajuanSemester(hari = new Date()): KemajuanSemester {
+  const kini = new Date(hari.getFullYear(), hari.getMonth(), hari.getDate());
+  const iMula = TAKWIM.findIndex((r) => r.week === '1');
+  const iAkhir = TAKWIM.findIndex((r) => r.week === '14');
+  const baris = TAKWIM.slice(iMula, iAkhir + 1);
+  const HARI = 86_400_000;
+  let mingguKini: number | null = null;
+  let semasa: SegmenSemester | null = null;
+
+  const segmen = baris.map((r) => {
+    const [mula, tamat] = r.date.split('–').map(keTarikh);
+    const isi = kini > tamat ? 1 : kini < mula ? 0 : Math.min(1, (Math.round((kini.getTime() - mula.getTime()) / HARI) + 1) / 7);
+    const dalam = kini >= mula && kini <= tamat;
+    const cuti = !r.week;
+    const s: SegmenSemester = {
+      label: cuti ? 'C' : r.week,
+      nama: cuti ? tajukCuti(r.activities[0]) : `Minggu Kuliah ${r.week}`,
+      tarikh: r.date.replace(/\/20(\d\d)/g, '/$1'),
+      aktiviti: r.activities.filter((a) => !/^Minggu Kuliah/.test(a) && !(cuti && a === r.activities[0])),
+      cuti,
+      isi,
+      kini: dalam,
+    };
+    if (dalam) {
+      semasa = s;
+      if (!cuti) mingguKini = Number(r.week);
+    }
+    return s;
+  });
+
+  const jumlahHari = segmen.length * 7;
+  const berlalu = segmen.reduce((a, s) => a + s.isi * 7, 0);
+  const peratus = Math.round((berlalu / jumlahHari) * 100);
+  const st = statusTakwim(hari);
+
+  let tajuk: string;
+  let perincian: string;
+  const sm = semasa as SegmenSemester | null;
+  if (sm && !sm.cuti) {
+    tajuk = `Minggu ${mingguKini} daripada 14`;
+    perincian = sm.tarikh;
+  } else if (sm) {
+    tajuk = sm.nama;
+    perincian = sm.tarikh;
+  } else {
+    tajuk = st.label === st.label.toUpperCase() ? tajukCuti(st.label) : st.label;
+    perincian = st.perincian;
+  }
+  return { segmen, peratus, mingguKini, tajuk, perincian };
+}
