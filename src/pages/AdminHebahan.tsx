@@ -276,6 +276,11 @@ export function PanelTelegram({ api, onStatus }: { api: Api; onStatus: (aktif: b
           </button>
         )}
         {s.channelInfo?.bolehPost && (
+          <button onClick={() => jalan('telegram-segerak', 'Semua post hebahan di channel telah dikemas kini kepada format terkini (tiada notifikasi baharu dihantar).')} disabled={!!sibuk} className="btn-garis !py-2" title="Kemas kini teks post sedia ada, cth. tambah baris 'Tanya bot 24/7'">
+            {sibuk === 'telegram-segerak' ? <Loader2 size={15} className="animate-spin" /> : <RefreshCw size={15} />} Kemas Kini Post Channel
+          </button>
+        )}
+        {s.channelInfo?.bolehPost && (
           <button onClick={() => jalan('telegram-uji', 'Mesej ujian berjaya dihantar ke channel (dan dipadam semula).')} disabled={!!sibuk} className="btn-garis !py-2">
             Uji Channel
           </button>

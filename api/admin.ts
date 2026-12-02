@@ -237,6 +237,23 @@ async function urusTelegram(aksi: string, req: VercelRequest, res: VercelRespons
     return res.status(200).json({ ok: true, webhook: webhookUrl });
   }
 
+  // Kemas kini semua post hebahan sedia ada di channel (format terkini) — tiada notifikasi baharu
+  if (aksi === 'telegram-segerak' && req.method === 'POST') {
+    const urlPortal = `${urlAsas(req)}/#/aktiviti`;
+    const xs = (await senaraiHebahan(200)).filter((h) => h.telegram?.mesejId);
+    let berjaya = 0;
+    const gagal: string[] = [];
+    for (const h of xs) {
+      try {
+        await kemaskiniDiChannel(h, urlPortal);
+        berjaya++;
+      } catch (e) {
+        gagal.push(`${h.tajuk}: ${(e as Error).message}`);
+      }
+    }
+    return res.status(200).json({ ok: true, berjaya, jumlah: xs.length, gagal });
+  }
+
   if (aksi === 'telegram-uji' && req.method === 'POST') {
     if (!CHANNEL()) return res.status(400).json({ error: 'TELEGRAM_CHANNEL belum ditetapkan.' });
     const m = await tg<{ message_id: number }>('sendMessage', { chat_id: CHANNEL(), text: '✅ Ujian sambungan daripada portal ePelajar KKKULIM. Mesej ini akan dipadam.' });

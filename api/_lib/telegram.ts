@@ -34,7 +34,7 @@ export const mdKeHtml = (s: string) =>
     .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
     .replace(/^\s*[-*]\s+/gm, '• ');
 
-export function teksHebahan(h: ItemHebahan, urlPortal: string) {
+export function teksHebahan(h: ItemHebahan, urlPortal: string, bot?: string) {
   const baris = [
     `📢 <b>${escHtml(h.tajuk)}</b>`,
     `<i>${escHtml(h.kategori)}</i>`,
@@ -45,14 +45,15 @@ export function teksHebahan(h: ItemHebahan, urlPortal: string) {
     h.kandungan ? `\n${escHtml(h.kandungan)}` : '',
     '',
     `🔗 <a href="${escHtml(urlPortal)}">Lihat di portal ePelajar</a>`,
+    bot ? `💬 Ada soalan? Tanya bot 24/7 👉 @${escHtml(bot)}` : '',
   ];
-  return baris.filter((b, i, a) => !(b === '' && a[i - 1] === '')).join('\n').slice(0, 4000);
+  return baris.filter((b, i, a) => !(b === '' && a[i - 1] === '')).join('\n').trim().slice(0, 4000);
 }
 
 export async function hantarKeChannel(h: ItemHebahan, urlPortal: string): Promise<number> {
   const m = await tg<{ message_id: number }>('sendMessage', {
     chat_id: CHANNEL(),
-    text: teksHebahan(h, urlPortal),
+    text: teksHebahan(h, urlPortal, await usernameBotIni()),
     parse_mode: 'HTML',
     link_preview_options: { is_disabled: true },
   });
@@ -65,7 +66,7 @@ export async function kemaskiniDiChannel(h: ItemHebahan, urlPortal: string) {
     await tg('editMessageText', {
       chat_id: CHANNEL(),
       message_id: h.telegram.mesejId,
-      text: teksHebahan(h, urlPortal),
+      text: teksHebahan(h, urlPortal, await usernameBotIni()),
       parse_mode: 'HTML',
       link_preview_options: { is_disabled: true },
     });
@@ -86,14 +87,19 @@ export const pautanChannel = () => {
 
 // Pautan awam untuk portal (bot & channel). Username bot dicache dalam memori fungsi.
 let usernameBot: string | null = null;
-export async function infoTelegram(): Promise<{ channel?: string; bot?: string }> {
-  if (!telegramSedia()) return {};
+export async function usernameBotIni(): Promise<string> {
+  if (!telegramSedia()) return '';
   if (usernameBot === null) {
     try {
       usernameBot = (await tg<{ username: string }>('getMe')).username;
     } catch {
-      usernameBot = '';
+      return '';
     }
   }
+  return usernameBot;
+}
+export async function infoTelegram(): Promise<{ channel?: string; bot?: string }> {
+  if (!telegramSedia()) return {};
+  await usernameBotIni();
   return { channel: pautanChannel(), bot: usernameBot ? `https://t.me/${usernameBot}` : undefined };
 }
