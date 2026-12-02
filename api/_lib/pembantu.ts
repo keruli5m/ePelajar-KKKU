@@ -2,6 +2,7 @@ import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import { BORANG, DIREKTORI, KOLEJ, PAUTAN, TARIKH_PENTING, TOPIK } from '../../src/data/portal.js';
 import { JADUAL_KELAS, SENARAI_KELAS, SESI_JADUAL, SESI_TAKWIM, TAKWIM } from '../../src/data/akademik.js';
 import { senaraiHebahan } from './hebahan.js';
+import { konteksPanduan } from './panduan.js';
 
 // Otak "Pembantu ePelajar" — dikongsi oleh chatbot portal (/api/chat) dan bot Telegram (/api/telegram).
 
@@ -51,6 +52,8 @@ Peraturan:
 - Gunakan HANYA maklumat dalam PENGETAHUAN di bawah untuk fakta khusus kolej (nama, pautan, tarikh). Jangan reka yuran, polisi, nombor telefon atau pautan lain.
 - Jika maklumat tiada, katakan dengan jujur dan cadangkan pelajar menghubungi HEP melalui Telegram atau pegawai berkaitan. JANGAN berikan sebarang nombor telefon atau pautan WhatsApp.
 - Sertakan pautan penuh apabila relevan. Gunakan senarai bertitik untuk langkah.
+- Untuk soalan peraturan, pakaian, disiplin, kehadiran, kenderaan atau hukuman, jawab berdasarkan PETIKAN BUKU PANDUAN dan sebut bab rujukan. Jika petikan tidak menjawab soalan, jangan teka — cadangkan rujuk buku penuh atau HEP.
+- Untuk perkara khusus kolej ini (tarikh, jadual, borang, pegawai), utamakan PENGETAHUAN portal.
 - Untuk isu kesihatan mental atau kecemasan, galakkan pelajar mendapatkan sesi kaunseling melalui HEP dan, jika dalam bahaya segera, hubungi talian kecemasan 999.
 
 PENGETAHUAN:
@@ -87,7 +90,9 @@ export async function jawab(mesej: Mesej[], tambahan = ''): Promise<string> {
     .map((m) => ({ role: m.role, parts: [{ text: m.text.slice(0, 1500) }] }));
   if (!bersih.length || bersih[bersih.length - 1].role !== 'user') throw new Error('Tiada soalan.');
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-  const systemInstruction = ARAHAN_ASAS + (await konteksHebahan()) + tambahan;
+  // Cari petikan Buku Panduan berdasarkan 2 soalan terakhir pelajar (untuk soalan susulan)
+  const soalanTerkini = mesej.filter((m) => m.role === 'user').slice(-2).map((m) => m.text).join(' ');
+  const systemInstruction = ARAHAN_ASAS + konteksPanduan(soalanTerkini) + (await konteksHebahan()) + tambahan;
   let ralatAkhir: unknown;
   for (const model of RANTAI) {
     for (const denganThinking of [true, false]) {

@@ -44,7 +44,7 @@ export const DIREKTORI: Staf[] = [
 export const stafById = (id: string) => DIREKTORI.find((s) => s.id === id);
 
 // ---------------------------------------------------------------- Borang
-export type KategoriBorang = 'Akademik' | 'Bantuan' | 'Aktiviti' | 'Pentadbiran' | 'Kemudahan' | 'Aduan';
+export type KategoriBorang = 'Akademik' | 'Bantuan' | 'Aktiviti' | 'Pentadbiran' | 'Kemudahan' | 'Aduan' | 'Panduan';
 
 export interface Borang {
   id: string;
@@ -52,7 +52,7 @@ export interface Borang {
   keterangan: string;
   kategori: KategoriBorang;
   url: string;
-  jenis: 'gform' | 'telegram' | 'dalaman';
+  jenis: 'gform' | 'telegram' | 'dalaman' | 'pdf';
 }
 
 export const BORANG: Borang[] = [
@@ -61,6 +61,7 @@ export const BORANG: Borang[] = [
   { id: 'pelepasan-kuliah', tajuk: 'Borang Pelepasan Kuliah', keterangan: 'Rekod ketidakhadiran rasmi bagi pelajar yang mewakili kolej dalam aktiviti luar. Boleh lampirkan surat jemputan.', kategori: 'Aktiviti', url: '#/borang/pelepasan-kuliah', jenis: 'dalaman' },
   { id: 'kad-matrik', tajuk: 'Permohonan Kad Matrik (Gantian)', keterangan: 'Cetakan semula kad matrik yang hilang, rosak atau dicuri (bayaran RM35/kad).', kategori: 'Pentadbiran', url: '#/borang/kad-matrik', jenis: 'dalaman' },
   { id: 'rumah-sewa', tajuk: 'Permohonan Rumah Sewa', keterangan: 'Mohon menduduki rumah sewa seliaan kolej melalui En. Anas.', kategori: 'Kemudahan', url: PAUTAN.telegramRumahSewa, jenis: 'telegram' },
+  { id: 'buku-panduan', tajuk: 'Buku Panduan & Peraturan Am Pelajar', keterangan: 'Edisi Kedua 2026 (JPPKK) — peraturan pakaian, kehadiran, kenderaan, tatatertib Akta 174 dan lain-lain. PDF 1.9 MB.', kategori: 'Panduan', url: '/dokumen/buku-panduan-peraturan-am-pelajar-edisi-2.pdf', jenis: 'pdf' },
   { id: 'aduan', tajuk: 'Borang Aduan Rasmi', keterangan: 'Salurkan aduan fasiliti atau akademik untuk tindakan segera.', kategori: 'Aduan', url: PAUTAN.aduan, jenis: 'gform' },
 ];
 

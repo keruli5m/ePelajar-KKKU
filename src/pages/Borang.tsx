@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CalendarDays, ChevronRight, ClipboardList, Download, ExternalLink, FileText, Search, Send } from 'lucide-react';
+import { CalendarDays, ChevronRight, ClipboardList, Download, ExternalLink, FileText, Search, Send, BookOpen } from 'lucide-react';
 import { BORANG, type KategoriBorang } from '@/data/portal';
 import { SENARAI_KELAS, SESI_JADUAL } from '@/data/akademik';
 import KepalaHalaman from '@/components/KepalaHalaman';
 import TajukSeksyen from '@/components/TajukSeksyen';
 
-const KATEGORI: ('Semua' | KategoriBorang)[] = ['Semua', 'Akademik', 'Bantuan', 'Aktiviti', 'Pentadbiran', 'Kemudahan', 'Aduan'];
+const KATEGORI: ('Semua' | KategoriBorang)[] = ['Semua', 'Akademik', 'Bantuan', 'Aktiviti', 'Pentadbiran', 'Kemudahan', 'Aduan', 'Panduan'];
 
 export default function BorangPage() {
   const [q, setQ] = useState('');
@@ -45,14 +45,14 @@ export default function BorangPage() {
             <article key={b.id} className="kad flex flex-col p-6 transition hover:shadow-xl">
               <div className="flex items-start justify-between">
                 <span className={`grid h-11 w-11 place-items-center rounded-xl ${b.jenis === 'telegram' ? 'bg-sky-50 text-sky-600' : 'bg-brand-50 text-brand-600'}`}>
-                  {b.jenis === 'telegram' ? <Send size={21} /> : <FileText size={21} />}
+                  {b.jenis === 'telegram' ? <Send size={21} /> : b.jenis === 'pdf' ? <BookOpen size={21} /> : <FileText size={21} />}
                 </span>
                 <span className="lencana border-slate-200 bg-slate-50 text-slate-500">{b.kategori}</span>
               </div>
               <h3 className="mt-4 text-base font-extrabold text-ink-900">{b.tajuk}</h3>
               <p className="mt-1 flex-1 text-sm text-slate-500">{b.keterangan}</p>
               <a href={b.url} {...(b.jenis === 'dalaman' ? {} : { target: '_blank', rel: 'noopener noreferrer' })} className={`mt-5 w-full ${b.jenis === 'telegram' ? 'inline-flex items-center justify-center gap-2 rounded-full bg-[#229ED9] px-5 py-2.5 text-sm font-bold text-white hover:brightness-110' : 'btn-pejal'}`}>
-                {b.jenis === 'telegram' ? <>Mohon via Telegram <Send size={15} /></> : b.jenis === 'dalaman' ? <>Mohon Sekarang <ChevronRight size={15} /></> : <>Buka Borang <ExternalLink size={15} /></>}
+                {b.jenis === 'telegram' ? <>Mohon via Telegram <Send size={15} /></> : b.jenis === 'dalaman' ? <>Mohon Sekarang <ChevronRight size={15} /></> : b.jenis === 'pdf' ? <>Muat Turun PDF <Download size={15} /></> : <>Buka Borang <ExternalLink size={15} /></>}
               </a>
             </article>
           ))}
