@@ -31,11 +31,11 @@ export interface Staf {
 }
 
 export const DIREKTORI: Staf[] = [
-  { id: 'khairul', nama: 'En. Khairulanwar bin Harun', jawatan: 'Pegawai Pembangunan Pelajar', unit: 'Unit Pembangunan Pelajar', telegram: 'khairulxnwar', jenis: 'HEP' },
+  { id: 'khairul', nama: 'En. Khairulanwar bin Harun', jawatan: 'Pegawai Pembangunan Pelajar / Bantuan Zakat', unit: 'Unit Pembangunan Pelajar', telegram: 'khairulxnwar', jenis: 'HEP' },
   { id: 'faezah', nama: 'Pn. Faezah binti Dol', jawatan: 'Penyelaras Pembangunan Pelajar / JPP', unit: 'Unit Pembangunan Pelajar', telegram: 'FaezaDol', jenis: 'HEP' },
   { id: 'atiqah', nama: 'Pn. Nurul Atiqah binti Mohamad', jawatan: 'Penyelaras Sukan & Insurans', unit: 'Unit Pembangunan Pelajar', telegram: 'tqamohd', jenis: 'PENYELARAS' },
   { id: 'anas', nama: 'En. Anas bin Harun', jawatan: 'Penyelaras Disiplin / Rumah Sewa', unit: 'Unit Pembangunan Pelajar', telegram: 'anasharunace', jenis: 'PENYELARAS' },
-  { id: 'norsyariza', nama: 'Pn. Norsyariza Hanim binti Mohd Sabri', jawatan: 'Penyelaras Bantuan Kewangan / OKU', unit: 'Unit Pembangunan Pelajar', telegram: 'Shanemsabri', jenis: 'PENYELARAS' },
+  { id: 'norsyariza', nama: 'Pn. Norsyariza Hanim binti Mohd Sabri', jawatan: 'Penyelaras Bantuan Kewangan Pelajar KK / OKU', unit: 'Unit Pembangunan Pelajar', telegram: 'Shanemsabri', jenis: 'PENYELARAS' },
   { id: 'suriati', nama: 'Pn. Suriati binti Ahmad Suhaimi', jawatan: 'Penyelaras Bakat Seni / BRiSK', unit: 'Unit Pembangunan Pelajar', telegram: 'suriati87', jenis: 'PENYELARAS' },
   { id: 'ydp', nama: "Nur Il'lia Marissa binti Nor Redzuan", jawatan: 'Yang Di-Pertua JPP', unit: 'JPP 2024/2025', telegram: 'iliamarisaa', jenis: 'JPP' },
   { id: 'nydp', nama: 'Irdinia Batrisya binti Che Hussin', jawatan: 'Naib Yang Di-Pertua JPP', unit: 'JPP 2024/2025', telegram: 'luvlydyna', jenis: 'JPP' },
@@ -106,6 +106,7 @@ export interface Topik {
   langkah: string[];
   borang?: string[]; // id borang
   staf?: string[]; // id staf
+  stafNota?: Record<string, string>; // urusan khusus pegawai dalam topik ini
   pautan?: { label: string; url: string }[];
 }
 
@@ -115,10 +116,16 @@ export const TOPIK: Topik[] = [
     tajuk: 'Bantuan Kewangan & Zakat',
     ringkas: 'Bantuan zakat & kewangan pelajar',
     ikon: 'HandCoins',
-    pengenalan: 'Pelajar yang memerlukan bantuan kewangan boleh memohon Bantuan Zakat Pelajar. Permohonan disemak oleh Penyelaras Bantuan Kewangan.',
-    langkah: ['Isi Borang Bantuan Zakat Pelajar dalam portal ini.', 'Simpan pautan semakan status yang diberi selepas menghantar.', 'Hubungi penyelaras melalui Telegram jika ada pertanyaan.'],
+    pengenalan: 'Bantuan Zakat Pelajar dimohon terus dalam portal ini dan diuruskan oleh En. Khairulanwar. Bagi Bantuan Kewangan Pelajar Kolej Komuniti dan bantuan OKU, hubungi Pn. Norsyariza Hanim.',
+    langkah: [
+      'Bantuan Zakat: isi Borang Bantuan Zakat Pelajar dalam portal ini.',
+      'Simpan pautan semakan status yang diberi selepas menghantar.',
+      'Pertanyaan zakat: hubungi En. Khairulanwar melalui Telegram.',
+      'Bantuan Kewangan Pelajar Kolej Komuniti / OKU: hubungi Pn. Norsyariza Hanim melalui Telegram.',
+    ],
     borang: ['bantuan-zakat'],
-    staf: ['norsyariza'],
+    staf: ['khairul', 'norsyariza'],
+    stafNota: { khairul: 'Bantuan Zakat', norsyariza: 'Bantuan Kewangan Pelajar KK & OKU' },
   },
   {
     id: 'kaunseling',
@@ -165,7 +172,7 @@ export const TOPIK: Topik[] = [
     tajuk: 'Pelajar OKU',
     ringkas: 'Sokongan pelajar berkeperluan khas',
     ikon: 'Accessibility',
-    pengenalan: 'Pelajar OKU boleh mendapatkan sokongan dan maklumat bantuan melalui Penyelaras Bantuan Kewangan / OKU.',
+    pengenalan: 'Pelajar OKU boleh mendapatkan sokongan dan maklumat bantuan OKU melalui Pn. Norsyariza Hanim (Penyelaras Bantuan Kewangan Pelajar KK / OKU).',
     langkah: ['Hubungi penyelaras melalui Telegram.', 'Maklumkan keperluan sokongan anda.'],
     staf: ['norsyariza'],
   },

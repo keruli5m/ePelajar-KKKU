@@ -127,6 +127,7 @@ export default function HabInformasi({ awal }: { awal?: string }) {
                       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-sky-500 text-white"><Send size={16} /></span>
                       <span className="min-w-0">
                         <span className="block truncate text-sm font-bold text-ink-900">{s.nama}</span>
+                        {topik.stafNota?.[id] && <span className="mt-0.5 inline-block rounded-full bg-brand-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-700">{topik.stafNota[id]}</span>}
                         <span className="block truncate text-xs text-slate-500">{s.jawatan}</span>
                       </span>
                     </a>
