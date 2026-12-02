@@ -220,7 +220,7 @@ export default function Utama() {
             <Bell size={13} /> Hebahan Rasmi
           </span>
           <div className="relative flex-1 overflow-hidden py-2.5">
-            <div className="marquee flex w-max gap-12 whitespace-nowrap pl-6 text-xs font-semibold text-white/90">
+            <div onClick={(e) => e.currentTarget.classList.toggle('dijeda')} title="Klik untuk jeda / sambung" className="marquee flex w-max cursor-pointer gap-12 whitespace-nowrap pl-6 text-xs font-semibold text-white/90">
               {[...tickerTeks, ...tickerTeks].map((t, i) => (
                 <span key={i} className="flex items-center gap-3"><span className="text-sun-400">◆</span>{t}</span>
               ))}

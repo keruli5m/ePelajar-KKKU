@@ -66,7 +66,8 @@
 .marquee {
   animation: marquee 40s linear infinite;
 }
-.marquee:hover {
+.marquee:hover,
+.marquee.dijeda {
   animation-play-state: paused;
 }
 
@@ -124,7 +125,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee { animation: none; }
+  /* Ticker hebahan ialah kandungan, bukan hiasan — kekal bergerak tetapi lebih perlahan (boleh dijeda dengan hover/sentuh) */
+  .marquee { animation-duration: 70s; }
   .isi-gerak { animation: none; }
   html { scroll-behavior: auto; }
 }
