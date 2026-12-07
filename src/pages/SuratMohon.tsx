@@ -24,7 +24,7 @@ const label = 'block text-sm font-bold text-slate-700';
 export default function SuratMohon() {
   const nav = useNavigate();
   const [b, setB] = useState({
-    nama: '', ic: '', matrik: '', program: PROGRAM[0], programLain: '', semester: '', bulan: '', tahun: '', telefon: '', tujuan: '', setuju: false,
+    nama: '', ic: '', matrik: '', program: PROGRAM[0], programLain: '', semester: '', bulan: '', tahun: '', telefon: '', emel: '', tujuan: '', setuju: false,
   });
   const [ralat, setRalat] = useState('');
   const [menghantar, setMenghantar] = useState(false);
@@ -44,6 +44,7 @@ export default function SuratMohon() {
       semester: Number(b.semester),
       tamat: b.bulan && b.tahun ? `${b.bulan} ${b.tahun}` : '',
       telefon: b.telefon,
+      emel: b.emel,
       tujuan: b.tujuan,
     };
     const semak = sahkanButiran(butiran);
@@ -133,7 +134,11 @@ export default function SuratMohon() {
               <input value={b.telefon} onChange={set('telefon')} className={input} placeholder="cth: 012-345 6789" inputMode="tel" autoComplete="tel" required />
               <span className="mt-1 block text-xs font-normal text-slate-500">Staf HEP akan menghubungi jika ada pembetulan.</span>
             </label>
-            <label className={label}>Tujuan surat
+            <label className={label}>Emel
+              <input type="email" value={b.emel} onChange={set('emel')} className={input} placeholder="cth: nama@gmail.com" inputMode="email" autoComplete="email" maxLength={100} required />
+              <span className="mt-1 block text-xs font-normal text-slate-500">Surat PDF akan dihantar ke emel ini selepas diluluskan. Pastikan ejaan betul.</span>
+            </label>
+            <label className={`${label} sm:col-span-2`}>Tujuan surat
               <input value={b.tujuan} onChange={set('tujuan')} className={input} placeholder="cth: Urusan bank / biasiswa / majikan" maxLength={200} required />
             </label>
           </div>
@@ -157,7 +162,7 @@ export default function SuratMohon() {
               {[
                 [FileBadge, 'Isi borang & hantar. Anda akan dapat pautan semakan status.'],
                 [Clock, 'Staf HEP menyemak maklumat anda (biasanya dalam hari bekerja).'],
-                [CheckCircle2, 'Bila diluluskan, muat turun surat PDF rasmi dari pautan yang sama.'],
+                [CheckCircle2, 'Bila diluluskan, surat PDF rasmi dihantar ke emel anda — boleh juga dimuat turun dari pautan semakan.'],
                 [ShieldCheck, 'Surat mempunyai kod QR — pihak luar boleh imbas untuk sahkan kesahihannya.'],
               ].map(([I, t], i) => {
                 const Ikon = I as typeof FileBadge;

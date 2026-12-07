@@ -112,6 +112,14 @@ export default function SuratStatus() {
               </div>
             )}
 
+            {data.status === 'LULUS' && data.emelDihantar && data.emelBertopeng && (
+              <p className="mx-6 mb-4 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+                📧 Surat telah dihantar ke emel <b>{data.emelBertopeng}</b>. Semak juga folder <i>Spam</i> / <i>Promotions</i>.
+              </p>
+            )}
+            {data.status === 'MENUNGGU' && data.emelBertopeng && (
+              <p className="mx-6 mb-4 text-sm text-slate-500">Surat akan dihantar ke <b>{data.emelBertopeng}</b> selepas diluluskan.</p>
+            )}
             <div className="flex flex-wrap gap-3 border-t border-slate-100 p-6">
               {data.status === 'LULUS' && (
                 <>

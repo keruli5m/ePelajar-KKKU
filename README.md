@@ -25,6 +25,9 @@ Hebahan & aktiviti baharu ditambah melalui Google Sheets terbitan (tiada perlu d
 |---|---|---|
 | `GEMINI_API_KEY` | Ya (untuk Pembantu AI) | Kunci Google AI Studio. **Jangan** letak awalan `VITE_`. |
 | `GEMINI_MODEL` | Tidak | Model pilihan (dicuba dahulu). Lalai: rantaian `gemini-3.5-flash-lite` → `gemini-3.6-flash` → `gemini-3.8-flash` jika sibuk. |
+| `EMEL_PENGIRIM` | Untuk emel surat | Alamat Gmail pengirim surat pengesahan (cth. akaun rasmi HEP). |
+| `EMEL_APP_PASSWORD` | Untuk emel surat | App Password 16 aksara dari myaccount.google.com/apppasswords (perlu 2-Step Verification). |
+| `EMEL_NAMA` | Tidak | Nama paparan pengirim. Lalai: `Unit Pembangunan Pelajar KK Kulim`. |
 | `KV_REST_API_URL` / `KV_REST_API_TOKEN` | Ya (surat) | Diisi automatik bila Upstash Redis disambung melalui Vercel Marketplace. |
 | `ADMIN_PASSWORD` | Ya (surat) | Kata laluan halaman staf `#/admin` (minimum 8 aksara). |
 | `SURAT_RUJ_AWALAN` | Tidak | Lalai `KKKU/PELJ/600-1/17 JLD 5`. |

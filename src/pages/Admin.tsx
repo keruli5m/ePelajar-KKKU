@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { BarChart3, CheckCircle2, ClipboardList, Clock, Eye, Copy, FileBadge, Loader2, LockKeyhole, LogOut, Megaphone, RefreshCw, Save, Search, Send, ShieldCheck, XCircle } from 'lucide-react';
+import { BarChart3, CheckCircle2, Mail, ClipboardList, Clock, Eye, Copy, FileBadge, Loader2, LockKeyhole, LogOut, Megaphone, RefreshCw, Save, Search, Send, ShieldCheck, XCircle } from 'lucide-react';
 import { BULAN, PROGRAM, formatIC, tarikhMelayu, type Permohonan, type StatusSurat } from '@/data/surat';
 import Modal from '@/components/Modal';
 import ButangPadam from '@/components/ButangPadam';
@@ -86,7 +86,12 @@ const LENCANA: Record<StatusSurat, string> = {
   DITOLAK: 'border-red-200 bg-red-50 text-red-700',
 };
 
-function Butiran({ p, sesi, onKemaskini, onTutup, onPadam }: { p: Permohonan; sesi: Sesi; onKemaskini: (p: Permohonan) => void; onTutup: () => void; onPadam: () => void }) {
+interface InfoEmel {
+  sedia: boolean;
+  dari: string;
+}
+
+function Butiran({ p, sesi, emel, onKemaskini, onTutup, onPadam }: { p: Permohonan; sesi: Sesi; emel: InfoEmel; onKemaskini: (p: Permohonan) => void; onTutup: () => void; onPadam: () => void }) {
   const [b, setB] = useState(() => ({ ...p, bulan: p.tamat.split(' ')[0], tahun: p.tamat.split(' ')[1] }));
   const [ralat, setRalat] = useState('');
   const [sibuk, setSibuk] = useState('');
@@ -94,8 +99,10 @@ function Butiran({ p, sesi, onKemaskini, onTutup, onPadam }: { p: Permohonan; se
   const [modTolak, setModTolak] = useState(false);
   const [sahLulus, setSahLulus] = useState(false);
   const [disalin, setDisalin] = useState(false);
+  const [maklumEmel, setMaklumEmel] = useState(true);
+  const bolehEmel = emel.sedia && Boolean(p.emel);
   const bolehUbah = p.status !== 'LULUS';
-  const berubah = ['nama', 'ic', 'matrik', 'program', 'semester', 'telefon', 'tujuan'].some((k) => String(b[k as keyof typeof b]) !== String(p[k as keyof Permohonan])) || `${b.bulan} ${b.tahun}` !== p.tamat;
+  const berubah = ['nama', 'ic', 'matrik', 'program', 'semester', 'telefon', 'emel', 'tujuan'].some((k) => String(b[k as keyof typeof b] ?? '') !== String(p[k as keyof Permohonan] ?? '')) || `${b.bulan} ${b.tahun}` !== p.tamat;
 
   const jalan = async (aksi: string, body: unknown) => {
     setSibuk(aksi);
@@ -113,7 +120,7 @@ function Butiran({ p, sesi, onKemaskini, onTutup, onPadam }: { p: Permohonan; se
   };
 
   const simpanUbah = () =>
-    jalan('kemaskini', { butiran: { nama: b.nama, ic: b.ic, matrik: b.matrik, program: b.program, semester: Number(b.semester), tamat: `${b.bulan} ${b.tahun}`, telefon: b.telefon, tujuan: b.tujuan } });
+    jalan('kemaskini', { butiran: { nama: b.nama, ic: b.ic, matrik: b.matrik, program: b.program, semester: Number(b.semester), tamat: `${b.bulan} ${b.tahun}`, telefon: b.telefon, emel: b.emel, tujuan: b.tujuan } });
 
   const lihatPdf = async () => {
     setSibuk('pdf');
@@ -166,11 +173,24 @@ function Butiran({ p, sesi, onKemaskini, onTutup, onPadam }: { p: Permohonan; se
             <label className="text-xs font-bold text-slate-600">Tahun<input value={b.tahun} onChange={(e) => setB({ ...b, tahun: e.target.value.replace(/\D/g, '').slice(0, 4) })} className={medan} inputMode="numeric" /></label>
           </div>
           <label className="text-xs font-bold text-slate-600">Telefon<input value={b.telefon} onChange={(e) => setB({ ...b, telefon: e.target.value })} className={medan} /></label>
-          <label className="text-xs font-bold text-slate-600">Tujuan<input value={b.tujuan} onChange={(e) => setB({ ...b, tujuan: e.target.value })} className={medan} /></label>
+          <label className="text-xs font-bold text-slate-600">Emel<input type="email" value={b.emel ?? ''} onChange={(e) => setB({ ...b, emel: e.target.value.trim() })} className={medan} placeholder="Tiada — isi untuk hantar surat" /></label>
+          <label className="text-xs font-bold text-slate-600 sm:col-span-2">Tujuan<input value={b.tujuan} onChange={(e) => setB({ ...b, tujuan: e.target.value })} className={medan} /></label>
         </fieldset>
         {!bolehUbah && <p className="text-xs text-slate-500">Surat telah diluluskan — butiran dikunci.</p>}
 
         {p.status === 'DITOLAK' && p.sebabTolak && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700"><b>Sebab ditolak:</b> {p.sebabTolak}</p>}
+        {p.status !== 'MENUNGGU' && (
+          p.emelDihantar ? (
+            <p className="flex flex-wrap items-center gap-2 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+              <Mail size={15} /> Emel dihantar ke <b>{p.emel}</b> pada {new Date(p.emelDihantar).toLocaleString('ms-MY')}
+            </p>
+          ) : (
+            <p className="flex flex-wrap items-center gap-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">
+              <Mail size={15} /> Belum diemel kepada pelajar.
+              {p.emelRalat ? <> Ralat terakhir: {p.emelRalat}</> : !p.emel ? ' Tiada alamat emel dalam permohonan.' : !emel.sedia ? ' Emel belum dikonfigurasi.' : ''}
+            </p>
+          )
+        )}
         {ralat && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-700">{ralat}</p>}
 
         {modTolak && (
@@ -178,8 +198,13 @@ function Butiran({ p, sesi, onKemaskini, onTutup, onPadam }: { p: Permohonan; se
             <label className="text-sm font-bold text-red-800">Sebab tidak diluluskan (akan dilihat pelajar)
               <textarea value={sebab} onChange={(e) => setSebab(e.target.value)} rows={2} maxLength={300} className="mt-1.5 w-full rounded-lg border border-red-200 bg-white px-3 py-2 text-sm outline-none" placeholder="cth: Nama tidak sepadan dengan rekod pelajar" />
             </label>
+            {bolehEmel && (
+              <label className="mt-2 flex items-center gap-2 text-sm text-red-900">
+                <input type="checkbox" checked={maklumEmel} onChange={(e) => setMaklumEmel(e.target.checked)} /> Maklumkan pelajar melalui emel ({p.emel})
+              </label>
+            )}
             <div className="mt-2 flex gap-2">
-              <button onClick={async () => (await jalan('tolak', { sebab })) && setModTolak(false)} disabled={!!sibuk} className="rounded-full bg-red-600 px-4 py-2 text-sm font-bold text-white disabled:opacity-60">Sahkan Tolak</button>
+              <button onClick={async () => (await jalan('tolak', { sebab, hantarEmel: bolehEmel && maklumEmel })) && setModTolak(false)} disabled={!!sibuk} className="rounded-full bg-red-600 px-4 py-2 text-sm font-bold text-white disabled:opacity-60">Sahkan Tolak</button>
               <button onClick={() => setModTolak(false)} className="rounded-full px-4 py-2 text-sm font-bold text-slate-600">Batal</button>
             </div>
           </div>
@@ -187,9 +212,25 @@ function Butiran({ p, sesi, onKemaskini, onTutup, onPadam }: { p: Permohonan; se
 
         {sahLulus && (
           <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
-            <p>Luluskan dan keluarkan surat dengan nombor rujukan baharu? Butiran akan dikunci selepas ini.</p>
-            <div className="mt-2 flex gap-2">
-              <button onClick={async () => (await jalan('lulus', {})) && setSahLulus(false)} disabled={!!sibuk} className="rounded-full bg-emerald-600 px-4 py-2 text-sm font-bold text-white disabled:opacity-60">{sibuk === 'lulus' ? 'Memproses…' : 'Ya, Luluskan'}</button>
+            <p>
+              Sahkan surat dengan nombor rujukan baharu{bolehEmel ? <> dan hantar PDF ke <b>{p.emel}</b></> : ''}? Butiran akan dikunci selepas ini.
+            </p>
+            {!bolehEmel && (
+              <p className="mt-1 text-xs text-amber-700">
+                {!p.emel ? 'Permohonan ini tiada emel — isi emel pelajar di atas & simpan dahulu jika mahu surat diemel.' : 'Emel belum dikonfigurasi di Vercel — surat tidak akan diemel.'}
+              </p>
+            )}
+            <div className="mt-2 flex flex-wrap gap-2">
+              {bolehEmel ? (
+                <>
+                  <button onClick={async () => (await jalan('lulus', { hantarEmel: true })) && setSahLulus(false)} disabled={!!sibuk} className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-2 text-sm font-bold text-white disabled:opacity-60">
+                    {sibuk === 'lulus' ? <><Loader2 size={15} className="animate-spin" /> Menjana & menghantar…</> : <><Mail size={15} /> Ya, Sahkan & Hantar Emel</>}
+                  </button>
+                  <button onClick={async () => (await jalan('lulus', { hantarEmel: false })) && setSahLulus(false)} disabled={!!sibuk} className="rounded-full px-3 py-2 text-xs font-bold text-emerald-800 underline-offset-2 hover:underline">Sahkan sahaja (tanpa emel)</button>
+                </>
+              ) : (
+                <button onClick={async () => (await jalan('lulus', { hantarEmel: false })) && setSahLulus(false)} disabled={!!sibuk} className="rounded-full bg-emerald-600 px-4 py-2 text-sm font-bold text-white disabled:opacity-60">{sibuk === 'lulus' ? 'Memproses…' : 'Ya, Sahkan'}</button>
+              )}
               <button onClick={() => setSahLulus(false)} className="rounded-full px-4 py-2 text-sm font-bold text-slate-600">Batal</button>
             </div>
           </div>
@@ -198,10 +239,15 @@ function Butiran({ p, sesi, onKemaskini, onTutup, onPadam }: { p: Permohonan; se
         <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-4">
           {bolehUbah && berubah && <button onClick={simpanUbah} disabled={!!sibuk} className="btn-garis !py-2"><Save size={15} /> Simpan Pembetulan</button>}
           {p.status !== 'LULUS' && !berubah && (
-            <button onClick={() => { setSahLulus(true); setModTolak(false); }} className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-2 text-sm font-bold text-white hover:bg-emerald-700"><CheckCircle2 size={16} /> Luluskan</button>
+            <button onClick={() => { setSahLulus(true); setModTolak(false); }} className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-2 text-sm font-bold text-white hover:bg-emerald-700">{bolehEmel ? <Mail size={16} /> : <CheckCircle2 size={16} />} {bolehEmel ? 'Sahkan & Hantar Emel' : 'Sahkan'}</button>
           )}
           {p.status === 'MENUNGGU' && !berubah && (
             <button onClick={() => { setModTolak(true); setSahLulus(false); }} className="inline-flex items-center gap-2 rounded-full border-2 border-red-500 px-5 py-1.5 text-sm font-bold text-red-600 hover:bg-red-50"><XCircle size={16} /> Tolak</button>
+          )}
+          {p.status !== 'MENUNGGU' && bolehEmel && !berubah && (
+            <button onClick={() => jalan('emel-semula', {})} disabled={!!sibuk} className="btn-garis !py-2">
+              {sibuk === 'emel-semula' ? <Loader2 size={15} className="animate-spin" /> : <Mail size={15} />} {p.emelDihantar ? 'Hantar Semula Emel' : 'Hantar Emel'}
+            </button>
           )}
           {p.status === 'LULUS' && <button onClick={lihatPdf} disabled={!!sibuk} className="btn-pejal !py-2">{sibuk === 'pdf' ? <Loader2 size={15} className="animate-spin" /> : <Eye size={15} />} Lihat Surat PDF</button>}
           <button
@@ -238,6 +284,8 @@ const TAB: ('MENUNGGU' | 'LULUS' | 'DITOLAK' | 'SEMUA')[] = ['MENUNGGU', 'LULUS'
 export default function Admin() {
   const [sesi, setSesi] = useState<Sesi | null>(bacaSesi);
   const [data, setData] = useState<Permohonan[]>([]);
+  const [emel, setEmel] = useState<InfoEmel>({ sedia: false, dari: '' });
+  const [ujiEmel, setUjiEmel] = useState('');
   const [memuat, setMemuat] = useState(false);
   const [ralat, setRalat] = useState('');
   const [tab, setTab] = useState<(typeof TAB)[number]>('MENUNGGU');
@@ -275,8 +323,9 @@ export default function Admin() {
     setMemuat(true);
     setRalat('');
     try {
-      const d = await api<{ senarai: Permohonan[] }>(sesi, 'senarai');
+      const d = await api<{ senarai: Permohonan[]; emel?: InfoEmel }>(sesi, 'senarai');
       setData(d.senarai);
+      if (d.emel) setEmel(d.emel);
     } catch (e) {
       if ((e as { kod?: number }).kod === 401) keluar();
       else setRalat((e as Error).message);
@@ -343,6 +392,32 @@ export default function Admin() {
 
       {panel === 'surat' && (<>
 
+      <div className={`mb-5 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border px-4 py-3 text-sm ${emel.sedia ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-amber-200 bg-amber-50 text-amber-800'}`}>
+        <Mail size={16} className="shrink-0" />
+        {emel.sedia ? (
+          <span>Emel aktif — surat dihantar dari <b>{emel.dari}</b></span>
+        ) : (
+          <span>Emel belum dikonfigurasi. Tetapkan <code>EMEL_PENGIRIM</code> & <code>EMEL_APP_PASSWORD</code> di Vercel untuk menghantar surat ke emel pelajar.</span>
+        )}
+        {emel.sedia && (
+          <button
+            onClick={async () => {
+              setUjiEmel('…');
+              try {
+                await api(sesi, 'emel-uji', { body: {} });
+                setUjiEmel(`Emel ujian dihantar ke ${emel.dari} ✓`);
+              } catch (e) {
+                setUjiEmel((e as Error).message);
+              }
+            }}
+            className="ml-auto rounded-full border border-emerald-300 bg-white px-3 py-1 text-xs font-bold hover:bg-emerald-100"
+          >
+            Uji Emel
+          </button>
+        )}
+        {ujiEmel && <span className="w-full text-xs font-semibold">{ujiEmel}</span>}
+      </div>
+
       <div className="mb-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="no-scrollbar flex gap-2 overflow-x-auto">
           {TAB.map((t) => (
@@ -388,6 +463,7 @@ export default function Admin() {
           key={pilih.id + pilih.status + (pilih.diproses ?? '')}
           p={pilih}
           sesi={sesi}
+          emel={emel}
           onTutup={() => setPilih(null)}
           onPadam={() => {
             setData((xs) => xs.filter((x) => x.id !== pilih.id));

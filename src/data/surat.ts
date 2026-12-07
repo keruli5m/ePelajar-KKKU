@@ -10,6 +10,7 @@ export interface ButiranPelajar {
   semester: number;
   tamat: string; // contoh: "Oktober 2027"
   telefon: string;
+  emel: string; // surat PDF dihantar ke emel ini selepas diluluskan
   tujuan: string;
 }
 
@@ -22,6 +23,8 @@ export interface Permohonan extends ButiranPelajar {
   ruj?: string;
   tarikhSurat?: string; // ISO (tarikh pada surat)
   sebabTolak?: string;
+  emelDihantar?: string; // ISO — kali terakhir surat/notis berjaya diemel
+  emelRalat?: string;
 }
 
 // Paparan awam (semakan status / pengesahan QR) — tiada no. KP penuh / telefon
@@ -37,6 +40,8 @@ export interface PermohonanAwam {
   ruj?: string;
   tarikhSurat?: string;
   sebabTolak?: string;
+  emelBertopeng?: string;
+  emelDihantar?: string;
 }
 
 export const PROGRAM = ['SIJIL MULTIMEDIA KREATIF PENGIKLANAN', 'SIJIL PENGOPERASIAN PERNIAGAAN'];
@@ -58,6 +63,14 @@ export const topengIC = (ic: string) => {
   return d.length === 12 ? `${d.slice(0, 4)}**-**-**${d.slice(10)}` : '****';
 };
 
+export const topengEmel = (e?: string) => {
+  if (!e || !e.includes('@')) return undefined;
+  const [u, d] = e.split('@');
+  return `${u.slice(0, 2)}${'*'.repeat(Math.max(2, Math.min(6, u.length - 2)))}@${d}`;
+};
+
+export const RE_EMEL = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+
 export const tarikhMelayu = (iso: string) => {
   const d = new Date(iso);
   // Zon waktu Malaysia (UTC+8)
@@ -75,6 +88,7 @@ export function sahkanButiran(b: Partial<ButiranPelajar>): { ok: boolean; data: 
   const semester = Number(b.semester);
   const tamat = String(b.tamat ?? '').trim();
   const telefon = String(b.telefon ?? '').replace(/[^\d+]/g, '');
+  const emel = String(b.emel ?? '').trim().toLowerCase();
   const tujuan = String(b.tujuan ?? '').trim();
 
   if (nama.length < 5 || nama.length > 100 || !/^[A-Z@'.\-/ ]+$/.test(nama)) return gagal('Nama penuh tidak sah (huruf sahaja, seperti dalam kad pengenalan).');
@@ -84,9 +98,10 @@ export function sahkanButiran(b: Partial<ButiranPelajar>): { ok: boolean; data: 
   if (!Number.isInteger(semester) || semester < 1 || semester > 6) return gagal('Semester mesti antara 1 hingga 6.');
   if (!new RegExp(`^(${BULAN.join('|')}) 20\\d{2}$`).test(tamat)) return gagal('Sila pilih bulan & tahun tamat pengajian.');
   if (!/^\+?\d{9,13}$/.test(telefon)) return gagal('No. telefon tidak sah.');
+  if (emel.length > 100 || !RE_EMEL.test(emel)) return gagal('Alamat emel tidak sah. Surat akan dihantar ke emel ini.');
   if (tujuan.length < 3 || tujuan.length > 200) return gagal('Sila nyatakan tujuan surat (maksimum 200 aksara).');
 
-  return { ok: true, data: { nama, ic, matrik, program, semester, tamat, telefon, tujuan }, ralat: '' };
+  return { ok: true, data: { nama, ic, matrik, program, semester, tamat, telefon, emel, tujuan }, ralat: '' };
 }
 
 export const keAwam = (p: Permohonan): PermohonanAwam => ({
@@ -101,4 +116,6 @@ export const keAwam = (p: Permohonan): PermohonanAwam => ({
   ruj: p.ruj,
   tarikhSurat: p.tarikhSurat,
   sebabTolak: p.sebabTolak,
+  emelBertopeng: topengEmel(p.emel),
+  emelDihantar: p.emelDihantar,
 });

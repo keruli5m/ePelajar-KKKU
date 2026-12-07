@@ -12,6 +12,7 @@ import { dapatkanBorang, padamBorang, senaraiBorang, simpanBorang } from './_lib
 import { ambilFailTelegram, buangStaf, janaKodDaftar, maklumkanStaf, senaraiStaf } from './_lib/staf.js';
 import { BORANG_DALAMAN, type StatusBorang } from '../src/data/borangDalaman.js';
 import { statistikPenuh } from './_lib/statistik.js';
+import { alamatPengirim, emelSedia, emelSuratLulus, emelSuratTolak, hantarEmel } from './_lib/emel.js';
 import { CHANNEL, hantarKeChannel, kemaskiniDiChannel, padamDiChannel, rahsiaWebhook, telegramSedia, tg } from './_lib/telegram.js';
 
 // Format rujukan: "<awalan> (<nombor>)" — contoh: KKKU/PELJ/600-1/17 JLD 5 (29)
@@ -40,7 +41,22 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (!staf) return res.status(401).json({ error: 'Sesi tamat. Sila log masuk semula.' });
 
     if (aksi === 'senarai' && req.method === 'GET') {
-      return res.status(200).json({ senarai: await senarai(), awalanRuj: AWALAN_RUJ });
+      return res.status(200).json({ senarai: await senarai(), awalanRuj: AWALAN_RUJ, emel: { sedia: emelSedia(), dari: alamatPengirim() } });
+    }
+
+    if (aksi === 'emel-uji' && req.method === 'POST') {
+      if (!emelSedia()) return res.status(400).json({ error: 'Emel belum dikonfigurasi di Vercel (EMEL_PENGIRIM / EMEL_APP_PASSWORD).' });
+      try {
+        await hantarEmel({
+          kepada: alamatPengirim(),
+          subjek: 'Ujian emel portal ePelajar KKKULIM',
+          html: '<p>✅ Sambungan emel portal ePelajar KKKULIM berfungsi. Surat pengesahan pelajar akan dihantar dari alamat ini.</p>',
+          teks: 'Sambungan emel portal ePelajar KKKULIM berfungsi.',
+        });
+        return res.status(200).json({ ok: true });
+      } catch (e) {
+        return res.status(400).json({ error: `Gagal: ${(e as Error).message}` });
+      }
     }
 
     if (aksi === 'statistik' && req.method === 'GET') {
@@ -103,6 +119,25 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(200).json(p);
     }
 
+    // Hantar surat PDF (atau notis tolak) ke emel pelajar; rekod keputusan dalam permohonan
+    const pautanStatus = `${urlAsas(req)}/#/surat/${p.id}`;
+    const emelkan = async (): Promise<string> => {
+      if (!p.emel) return 'Permohonan ini tiada alamat emel — sila isi emel pelajar dahulu.';
+      if (!emelSedia()) return 'Emel belum dikonfigurasi di Vercel (EMEL_PENGIRIM / EMEL_APP_PASSWORD).';
+      try {
+        if (p.status === 'LULUS') await emelSuratLulus(p, await janaPdfSurat(p, urlSemak(req, p.id)), pautanStatus);
+        else if (p.status === 'DITOLAK') await emelSuratTolak(p, pautanStatus);
+        else return 'Permohonan belum diproses.';
+        p.emelDihantar = new Date().toISOString();
+        p.emelRalat = undefined;
+        return '';
+      } catch (e) {
+        console.error('Emel gagal', e);
+        p.emelRalat = (e as Error).message.slice(0, 200);
+        return `Emel gagal dihantar: ${p.emelRalat}`;
+      }
+    };
+
     if (aksi === 'lulus') {
       if (p.status === 'LULUS') return res.status(200).json(p);
       const n = await nomborSeterusnya(RUJ_MULA);
@@ -116,7 +151,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         sebabTolak: undefined,
       });
       await simpan(p);
-      return res.status(200).json(p);
+      const amaranEmel = b.hantarEmel ? await emelkan() : '';
+      if (b.hantarEmel) await simpan(p);
+      return res.status(200).json({ ...p, amaranEmel });
     }
 
     if (aksi === 'tolak') {
@@ -124,7 +161,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       const sebab = String(b.sebab || '').trim().slice(0, 300);
       if (sebab.length < 3) return res.status(400).json({ error: 'Sila nyatakan sebab.' });
       Object.assign(p, { status: 'DITOLAK', sebabTolak: sebab, diproses: new Date().toISOString(), diprosesOleh: staf.nama });
+      const amaranEmel = b.hantarEmel ? await emelkan() : '';
       await simpan(p);
+      return res.status(200).json({ ...p, amaranEmel });
+    }
+
+    if (aksi === 'emel-semula') {
+      const amaranEmel = await emelkan();
+      await simpan(p);
+      if (amaranEmel) return res.status(400).json({ error: amaranEmel });
       return res.status(200).json(p);
     }
 
