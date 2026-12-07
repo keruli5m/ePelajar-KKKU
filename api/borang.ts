@@ -28,6 +28,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const b = bacaBadan(req);
     const def = borangDalaman(String(b.borang || ''));
     if (!def) return res.status(400).json({ error: 'Borang tidak sah.' });
+    if (def.ditutup) return res.status(403).json({ error: def.ditutup });
     if (b.setuju !== true) return res.status(400).json({ error: 'Sila tandakan pengesahan & persetujuan.' });
     const semak = sahkanJawapan(def, (b.jawapan || {}) as Record<string, unknown>);
     if (!semak.ok) return res.status(400).json({ error: semak.ralat });

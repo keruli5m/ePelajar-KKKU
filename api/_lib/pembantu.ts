@@ -1,4 +1,5 @@
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
+import { BORANG_DALAMAN } from '../../src/data/borangDalaman.js';
 import { BORANG, DIREKTORI, KOLEJ, PAUTAN, TARIKH_PENTING, TOPIK } from '../../src/data/portal.js';
 import { JADUAL_KELAS, SENARAI_KELAS, SESI_JADUAL, SESI_TAKWIM, TAKWIM } from '../../src/data/akademik.js';
 import { senaraiHebahan } from './hebahan.js';
@@ -26,6 +27,7 @@ const PENGETAHUAN = [
   `Borang Aduan Rasmi: ${PAUTAN.aduan}`,
   '',
   'BORANG:',
+  ...BORANG_DALAMAN.filter((d) => d.ditutup).map((d) => `- PENTING: ${d.tajuk} DITUTUP buat masa ini. ${d.ditutup}`),
   ...BORANG.map((b) => `- ${b.tajuk} (${b.kategori}): ${b.keterangan} Pautan: ${b.jenis === 'dalaman' ? `halaman portal ${b.url} (menu Borang & Dokumen)` : b.url.split('?')[0]}`),
   '',
   'DIREKTORI (hubungi melalui Telegram https://t.me/<username>):',

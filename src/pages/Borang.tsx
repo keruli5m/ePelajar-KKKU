@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CalendarDays, ChevronRight, ClipboardList, Download, ExternalLink, FileText, Search, Send, BookOpen } from 'lucide-react';
 import { BORANG, type KategoriBorang } from '@/data/portal';
+import { borangDalaman } from '@/data/borangDalaman';
 import { SENARAI_KELAS, SESI_JADUAL } from '@/data/akademik';
 import KepalaHalaman from '@/components/KepalaHalaman';
 import TajukSeksyen from '@/components/TajukSeksyen';
@@ -51,8 +52,11 @@ export default function BorangPage() {
               </div>
               <h3 className="mt-4 text-base font-extrabold text-ink-900">{b.tajuk}</h3>
               <p className="mt-1 flex-1 text-sm text-slate-500">{b.keterangan}</p>
+              {b.jenis === 'dalaman' && borangDalaman(b.url.split('/').pop() || '')?.ditutup && (
+                <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold leading-relaxed text-amber-800">🔒 {borangDalaman(b.url.split('/').pop() || '')!.ditutup}</p>
+              )}
               <a href={b.url} {...(b.jenis === 'dalaman' ? {} : { target: '_blank', rel: 'noopener noreferrer' })} className={`mt-5 w-full ${b.jenis === 'telegram' ? 'inline-flex items-center justify-center gap-2 rounded-full bg-[#229ED9] px-5 py-2.5 text-sm font-bold text-white hover:brightness-110' : 'btn-pejal'}`}>
-                {b.jenis === 'telegram' ? <>Mohon via Telegram <Send size={15} /></> : b.jenis === 'dalaman' ? <>Mohon Sekarang <ChevronRight size={15} /></> : b.jenis === 'pdf' ? <>Muat Turun PDF <Download size={15} /></> : <>Buka Borang <ExternalLink size={15} /></>}
+                {b.jenis === 'telegram' ? <>Mohon via Telegram <Send size={15} /></> : b.jenis === 'dalaman' ? <>{borangDalaman(b.url.split('/').pop() || '')?.ditutup ? 'Lihat Makluman' : 'Mohon Sekarang'} <ChevronRight size={15} /></> : b.jenis === 'pdf' ? <>Muat Turun PDF <Download size={15} /></> : <>Buka Borang <ExternalLink size={15} /></>}
               </a>
             </article>
           ))}

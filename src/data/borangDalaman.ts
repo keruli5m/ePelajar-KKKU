@@ -18,6 +18,7 @@ export interface DefinisiBorang {
   keterangan: string;
   medan: Medan[];
   ringkasan: string[]; // medan untuk dipaparkan dalam senarai admin & notifikasi
+  ditutup?: string; // jika diisi: permohonan ditutup & mesej ini dipaparkan kepada pelajar
 }
 
 const NAMA: Medan = { id: 'nama', label: 'Nama Penuh', jenis: 'teks', wajib: true, placeholder: 'NAMA SEPERTI DALAM MYKAD' };
@@ -28,6 +29,8 @@ export const BORANG_DALAMAN: DefinisiBorang[] = [
     id: 'zakat',
     tajuk: 'Borang Bantuan Zakat Pelajar',
     keterangan: 'Untuk pelajar muslim sahaja.',
+    // Padam baris di bawah untuk membuka semula permohonan
+    ditutup: 'Permohonan masih ditutup kerana peruntukan zakat daripada Lembaga Zakat Negeri Kedah masih belum diterima. Jangkaan penerimaan pada awal Februari 2027.',
     medan: [
       NAMA,
       { id: 'telefon', label: 'No. Tel', jenis: 'telefon', wajib: true, placeholder: 'cth: 012-345 6789' },

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
-import { ClipboardList, FileUp, Loader2, Paperclip, X } from 'lucide-react';
+import { ClipboardList, FileUp, Loader2, Lock, Paperclip, Send, X } from 'lucide-react';
 import KepalaHalaman from '@/components/KepalaHalaman';
 import { borangDalaman, JENIS_FAIL, MAKS_FAIL, sahkanJawapan, type Medan } from '@/data/borangDalaman';
 
@@ -143,6 +143,22 @@ export default function BorangIsi() {
     <>
       <KepalaHalaman ikon={ClipboardList} tajuk={def.tajuk} sub={def.keterangan} />
       <section className="kontena max-w-3xl pt-10">
+        {def.ditutup ? (
+          <div className="kad p-6 sm:p-8">
+            <div className="flex gap-4 rounded-xl border border-amber-200 bg-amber-50 p-5 text-amber-900">
+              <Lock size={24} className="mt-0.5 shrink-0 text-amber-600" />
+              <div>
+                <p className="text-base font-extrabold">Permohonan ditutup buat sementara waktu</p>
+                <p className="mt-1 text-sm leading-relaxed">{def.ditutup}</p>
+                <p className="mt-3 text-sm">Sila semak semula portal ini atau ikuti channel Telegram HEP untuk makluman pembukaan permohonan.</p>
+              </div>
+            </div>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link to="/borang" className="btn-garis">Kembali ke Borang & Dokumen</Link>
+              <a href="https://t.me/hepkkkulim" target="_blank" rel="noopener noreferrer" className="btn-pejal"><Send size={16} /> Ikuti Channel HEP</a>
+            </div>
+          </div>
+        ) : (
         <form onSubmit={hantar} className="kad space-y-5 p-6 sm:p-8" noValidate>
           {def.medan.map((m) => <div key={m.id}>{paparMedan(m)}</div>)}
 
@@ -160,6 +176,7 @@ export default function BorangIsi() {
             Selepas dihantar, anda akan mendapat pautan untuk menyemak status. <Link to="/borang" className="font-bold text-brand-700">Kembali ke Borang & Dokumen</Link>
           </p>
         </form>
+        )}
       </section>
     </>
   );
