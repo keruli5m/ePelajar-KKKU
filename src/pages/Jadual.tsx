@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
+import TakwimHep from '@/components/TakwimHep';
 import { CalendarDays, Download, ExternalLink, GraduationCap, MapPin, Printer, User } from 'lucide-react';
 import { HARI, JADUAL_KELAS, SENARAI_KELAS, SESI_JADUAL, SESI_TAKWIM, TAKWIM, TAKWIM_PDF } from '@/data/akademik';
 import { PAUTAN } from '@/data/portal';
@@ -13,7 +14,8 @@ const LAJUR = [['8.00', '9.00'], ['10.15', '11.15'], ['2.00']];
 
 export default function Jadual() {
   const [params, setParams] = useSearchParams();
-  const [tab, setTab] = useState<'kelas' | 'takwim'>(params.get('tab') === 'takwim' ? 'takwim' : 'kelas');
+  const tabAwal = params.get('tab');
+  const [tab, setTab] = useState<'kelas' | 'takwim' | 'hep'>(tabAwal === 'takwim' || tabAwal === 'hep' ? tabAwal : 'kelas');
   const [kelas, setKelas] = useKelasSaya();
   const hariIni = hariJadual();
   const status = statusTakwim();
@@ -33,11 +35,11 @@ export default function Jadual() {
 
   return (
     <>
-      <KepalaHalaman ikon={CalendarDays} tajuk="Jadual & Takwim" sub={`Takwim akademik ${SESI_TAKWIM} dan jadual waktu kelas.`}>
+      <KepalaHalaman ikon={CalendarDays} tajuk="Jadual & Takwim" sub={`Jadual waktu kelas, takwim akademik dan takwim HEP ${SESI_TAKWIM}.`}>
         <div className="mt-7 flex flex-wrap gap-2">
-          {(['kelas', 'takwim'] as const).map((t) => (
+          {(['kelas', 'takwim', 'hep'] as const).map((t) => (
             <button key={t} onClick={() => setTab(t)} className={`rounded-full px-5 py-2 text-sm font-bold transition ${tab === t ? 'bg-brand-600 text-white' : 'bg-white/10 text-slate-200 hover:bg-white/20'}`}>
-              {t === 'kelas' ? 'Jadual Kelas' : 'Takwim Akademik'}
+              {t === 'kelas' ? 'Jadual Kelas' : t === 'takwim' ? 'Takwim Akademik' : 'Takwim HEP'}
             </button>
           ))}
           <a href={PAUTAN.ccms} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2 text-sm font-bold text-slate-200 hover:bg-white/20">
@@ -46,7 +48,7 @@ export default function Jadual() {
         </div>
       </KepalaHalaman>
 
-      {tab === 'kelas' ? (
+      {tab === 'kelas' && (
         <section className="kontena pt-8">
           <div className="tiada-cetak no-scrollbar mb-6 flex gap-2 overflow-x-auto pb-1">
             {SENARAI_KELAS.map((k) => (
@@ -138,7 +140,8 @@ export default function Jadual() {
           </div>
           <p className="mt-3 text-xs text-slate-500">Rujuk PDF rasmi sekiranya terdapat perbezaan atau perubahan jadual.</p>
         </section>
-      ) : (
+      )}
+      {tab === 'takwim' && (
         <section className="kontena pt-8">
           <div className="kad mb-6 flex flex-wrap items-center justify-between gap-4 border-l-4 border-l-brand-600 p-5">
             <div>
@@ -151,10 +154,6 @@ export default function Jadual() {
               <button onClick={() => window.print()} className="btn-garis"><Printer size={15} /> Cetak</button>
             </div>
           </div>
-          <Link to="/aktiviti?ke=takwim" className="tiada-cetak mb-6 flex items-center justify-between gap-3 rounded-xl border border-brand-100 bg-brand-50 px-5 py-3 text-sm font-semibold text-brand-800 hover:bg-brand-100">
-            <span>📅 Lihat juga <b>Takwim Unit Pembangunan Pelajar</b> — perhimpunan, PRK, kem kepimpinan, program Ramadan & cuti umum Kedah</span>
-            <span className="shrink-0 font-bold">→</span>
-          </Link>
 
           <div className="kad overflow-hidden">
             <div className="overflow-x-auto">
@@ -191,6 +190,7 @@ export default function Jadual() {
           </div>
         </section>
       )}
+      {tab === 'hep' && <TakwimHep atas />}
     </>
   );
 }

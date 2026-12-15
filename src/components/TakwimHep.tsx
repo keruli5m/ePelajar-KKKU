@@ -11,7 +11,7 @@ const GAYA: Record<JenisTakwimHep, { titik: string; lencana: string }> = {
 
 type Tapis = 'semua' | JenisTakwimHep;
 
-export default function TakwimHep() {
+export default function TakwimHep({ atas = false }: { atas?: boolean }) {
   const [tapis, setTapis] = useState<Tapis>('semua');
   const [sorokLepas, setSorokLepas] = useState(true);
 
@@ -32,7 +32,7 @@ export default function TakwimHep() {
   const bilLepas = TAKWIM_HEP.filter((i) => statusItemHep(i) === 'lepas').length;
 
   return (
-    <section id="takwim-hep" className="kontena pt-16">
+    <section id="takwim-hep" className={`kontena ${atas ? 'pt-8' : 'pt-16'}`}>
       <TajukSeksyen ikon={CalendarCheck} tajuk={`Takwim Unit Pembangunan Pelajar · ${SESI_TAKWIM_HEP}`} />
 
       <div className="mb-4 flex flex-wrap items-center gap-2">
