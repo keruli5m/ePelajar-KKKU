@@ -61,7 +61,7 @@ export const JADUAL_KELAS: Record<string, JadualKelas> = {
     KHAMIS: [
       { time: '8.00 - 10.00', subject: 'ASAS PENGURUSAN', lecturer: 'NURUL HUDA', location: 'KENARI 13' },
       { time: '11.15 - 1.15', subject: 'APLIKASI KOMPUTER PERNIAGAAN', lecturer: 'SALZA', location: 'KENARI 16' },
-      { time: '2.00 - 4.00', subject: 'PERJUMPAAN PELAJAR BERSAMA PENASIHAT AKADEMIK' },
+      { time: '2.00 - 4.00', subject: 'PERJUMPAAN PELAJAR BERSAMA PENASIHAT AKADEMIK', location: 'KENARI 13' },
     ],
   },
   SPP2A: {
@@ -84,7 +84,7 @@ export const JADUAL_KELAS: Record<string, JadualKelas> = {
       { time: '2.00 - 4.00', subject: 'MIKROEKONOMI', lecturer: 'ANAS (Assist: NAZLIZA)', location: 'KENARI 11' },
     ],
     KHAMIS: [
-      { time: '8.00 - 10.00', subject: 'KEUSAHAWANAN DIGITAL', lecturer: 'SITI AISHAH', location: 'KENARI 16' },
+      { time: '8.00 - 10.00', subject: 'KEUSAHAWANAN DIGITAL', lecturer: 'SITI AISHAH', location: 'KENARI 1' },
       { time: '11.15 - 1.15', subject: 'ASAS KOMUNIKASI PERNIAGAAN', lecturer: 'NURUL HUDA', location: 'KENARI 11' },
       { time: '2.00 - 4.00', subject: 'PERJUMPAAN PELAJAR BERSAMA PENASIHAT AKADEMIK', location: 'KENARI 11' },
     ],
@@ -102,7 +102,7 @@ export const JADUAL_KELAS: Record<string, JadualKelas> = {
     SELASA: [
       { time: '8.00 - 10.00', subject: 'PENDIDIKAN ISLAM / PENDIDIKAN MORAL', lecturer: 'NOR AZIAN / NUR SYUHAILA', location: 'E-TECH / BILIK PERSIDANGAN' },
       { time: '11.15 - 1.15', subject: 'ETIKA PERNIAGAAN', lecturer: 'SITI JARIAH', location: 'KENARI 12' },
-      { time: '2.00 - 4.00', subject: 'KEUSAHAWANAN DIGITAL', lecturer: 'SITI AISHAH', location: 'KENARI 16' },
+      { time: '2.00 - 4.00', subject: 'KEUSAHAWANAN DIGITAL', lecturer: 'SITI AISHAH', location: 'KENARI 1' },
     ],
     RABU: [
       { time: '11.15 - 1.15', subject: 'ASAS KOMUNIKASI PERNIAGAAN', lecturer: 'NURUL HUDA', location: 'KENARI 12' },
@@ -128,21 +128,21 @@ export const JADUAL_KELAS: Record<string, JadualKelas> = {
     SELASA: [
       { time: '8.00 - 10.00', subject: 'MAKROEKONOMI', lecturer: 'ANAS', location: 'KENARI 14' },
       { time: '11.15 - 1.15', subject: 'PENGURUSAN PROSES PERNIAGAAN', lecturer: 'NURUL HUDA', location: 'KENARI 14' },
-      { time: '2.00 - 4.00', subject: 'STATISTIK', lecturer: 'SITI JARIAH', location: 'KENARI 1' },
+      { time: '2.00 - 4.00', subject: 'STATISTIK', lecturer: 'SITI JARIAH', location: 'KENARI 16' },
     ],
     RABU: [
       { time: '8.00 - 10.00', subject: 'PERNIAGAAN ANTARABANGSA', lecturer: 'ANAS', location: 'E-TECH' },
       { time: '11.15 - 1.15', subject: 'PENGURUSAN SISTEM MAKLUMAT', lecturer: 'SURIATI (Assist: NAZLIZA)', location: 'E-TECH' },
     ],
     KHAMIS: [
-      { time: '8.00 - 10.00', subject: 'STATISTIK', lecturer: 'SITI JARIAH', location: 'KENARI 1' },
+      { time: '8.00 - 10.00', subject: 'STATISTIK', lecturer: 'SITI JARIAH', location: 'KENARI 16' },
       { time: '11.15 - 1.15', subject: 'PENGURUSAN SUMBER MANUSIA', lecturer: 'NAZLIZA', location: 'E-TECH' },
       { time: '2.00 - 4.00', subject: 'PERJUMPAAN PELAJAR BERSAMA PENASIHAT AKADEMIK', location: 'E-TECH' },
     ],
   },
   SMP1A: {
     AHAD: [
-      { time: '11.15 - 1.15', subject: 'PENGENALAN PENGIKLANAN', lecturer: 'ENAMUL SHAH', location: 'KENARI 15' },
+      { time: '8.00 - 10.00', subject: 'PENGENALAN PENGIKLANAN', lecturer: 'ENAMUL SHAH', location: 'KENARI 15' },
       { time: '2.00 - 5.00', subject: 'ASAS SENI REKA', lecturer: 'AHMAD SOBRI', location: 'KENARI 15' },
     ],
     ISNIN: [
@@ -161,18 +161,19 @@ export const JADUAL_KELAS: Record<string, JadualKelas> = {
     ],
     KHAMIS: [
       { time: '8.00 - 10.00', subject: 'APLIKASI PERISIAN GRAFIK', lecturer: 'FAEZAH', location: 'KENARI 15' },
-      { time: '10.15 - 1.15', subject: 'TEKNIK LUKISAN DIGITAL', lecturer: 'AHMAD SOBRI', location: 'KENARI 15' },
+      { time: '10.15 - 1.15', subject: 'TEKNIK LUKISAN DIGITAL', lecturer: 'AHMAD SOBRI (Assist: MUHAMMAD FAHMI)', location: 'KENARI 15' },
       { time: '2.00 - 4.00', subject: 'PERJUMPAAN PELAJAR BERSAMA PENASIHAT AKADEMIK', location: 'KENARI 15' },
     ],
   },
   SMP2A: {
     AHAD: [
       { time: '8.00 - 10.00', subject: 'PRODUKSI VIDEO PENGIKLANAN', lecturer: 'MUHAMMAD FAHMI (Assist: FAEZAH)', location: 'KENARI 10' },
+      { time: '10.15 - 1.15', subject: 'IDEA NARATIF', lecturer: 'ENAMUL SHAH', location: 'KENARI 10' },
       { time: '2.00 - 4.00', subject: 'TIPOGRAFI PENGIKLANAN', lecturer: 'ANIS AMIZAN', location: 'KENARI 10' },
     ],
     ISNIN: [
-      { time: '11.15 - 1.15', subject: 'PENDIDIKAN ISLAM / PENDIDIKAN MORAL', lecturer: 'NOR AZIAN / NUR SYUHAILA', location: 'KENARI 14 / BILIK PERSIDANGAN' },
-      { time: '2.00 - 5.00', subject: 'REKA BENTUK PENGIKLANAN', lecturer: 'NOORSHAKIRA (Assist: MUHAMMAD FAHMI)', location: 'KENARI 10' },
+      { time: '8.00 - 10.00', subject: 'PENDIDIKAN ISLAM / PENDIDIKAN MORAL', lecturer: 'NOR AZIAN / NUR SYUHAILA', location: 'KENARI 14 / BILIK PERSIDANGAN' },
+      { time: '10.15 - 1.15', subject: 'REKA BENTUK PENGIKLANAN', lecturer: 'NOORSHAKIRA (Assist: MUHAMMAD FAHMI)', location: 'KENARI 10' },
     ],
     SELASA: [
       { time: '9.00 - 10.00', subject: 'WORKPLACE ENGLISH', lecturer: 'NORSYARIZA HANIM', location: 'KENARI 1' },
@@ -182,7 +183,6 @@ export const JADUAL_KELAS: Record<string, JadualKelas> = {
     RABU: [
       { time: '8.00 - 10.00', subject: 'FOTOGRAFI DIGITAL', lecturer: 'FAEZAH (Assist: ENAMUL SHAH)', location: 'KENARI 10' },
       { time: '10.15 - 1.15', subject: 'PRODUKSI VIDEO PENGIKLANAN', lecturer: 'MUHAMMAD FAHMI (Assist: FAEZAH)', location: 'KENARI 10' },
-      { time: '2.00 - 5.00', subject: 'IDEA NARATIF', lecturer: 'ENAMUL SHAH', location: 'KENARI 10' },
     ],
     KHAMIS: [
       { time: '8.00 - 10.00', subject: 'REKA BENTUK PENGIKLANAN', lecturer: 'NOORSHAKIRA (Assist: MUHAMMAD FAHMI)', location: 'KENARI 10' },
@@ -192,7 +192,7 @@ export const JADUAL_KELAS: Record<string, JadualKelas> = {
   },
   SMP3A: {
     AHAD: [
-      { time: '10.15 - 1.15', subject: 'E-PORTFOLIO', lecturer: 'AHMAD SOBRI', location: 'KENARI 7' },
+      { time: '10.15 - 1.15', subject: 'E-PORTFOLIO', lecturer: 'AHMAD SOBRI (Assist: FAEZAH)', location: 'KENARI 7' },
       { time: '2.00 - 5.00', subject: 'PENGIKLANAN KREATIF', lecturer: 'KHAIRULANWAR', location: 'KENARI 7' },
     ],
     ISNIN: [
