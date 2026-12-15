@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { CalendarDays, Download, ExternalLink, GraduationCap, MapPin, Printer, User } from 'lucide-react';
 import { HARI, JADUAL_KELAS, SENARAI_KELAS, SESI_JADUAL, SESI_TAKWIM, TAKWIM, TAKWIM_PDF } from '@/data/akademik';
 import { PAUTAN } from '@/data/portal';
@@ -151,6 +151,10 @@ export default function Jadual() {
               <button onClick={() => window.print()} className="btn-garis"><Printer size={15} /> Cetak</button>
             </div>
           </div>
+          <Link to="/aktiviti?ke=takwim" className="tiada-cetak mb-6 flex items-center justify-between gap-3 rounded-xl border border-brand-100 bg-brand-50 px-5 py-3 text-sm font-semibold text-brand-800 hover:bg-brand-100">
+            <span>📅 Lihat juga <b>Takwim Unit Pembangunan Pelajar</b> — perhimpunan, PRK, kem kepimpinan, program Ramadan & cuti umum Kedah</span>
+            <span className="shrink-0 font-bold">→</span>
+          </Link>
 
           <div className="kad overflow-hidden">
             <div className="overflow-x-auto">

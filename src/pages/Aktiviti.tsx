@@ -1,15 +1,21 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CalendarDays, Clock, MapPin, Megaphone, RefreshCw, Send } from 'lucide-react';
 import { useKandungan } from '@/lib/data';
 import type { Aktiviti, Hebahan } from '@/data/portal';
 import KepalaHalaman from '@/components/KepalaHalaman';
 import TajukSeksyen from '@/components/TajukSeksyen';
 import Modal from '@/components/Modal';
+import TakwimHep from '@/components/TakwimHep';
+import { useLocation } from 'react-router-dom';
 
 export default function AktivitiPage() {
   const { hebahan, aktiviti, memuat, muatSemula, telegram } = useKandungan();
   const [pilihH, setPilihH] = useState<Hebahan | null>(null);
   const [pilihA, setPilihA] = useState<Aktiviti | null>(null);
+  const { search } = useLocation();
+  useEffect(() => {
+    if (new URLSearchParams(search).get('ke') === 'takwim') setTimeout(() => document.getElementById('takwim-hep')?.scrollIntoView({ behavior: 'smooth' }), 100);
+  }, [search]);
 
   return (
     <>
@@ -47,6 +53,8 @@ export default function AktivitiPage() {
         </div>
         {aktiviti.length === 0 && <div className="kad p-10 text-center text-sm text-slate-500">Tiada aktiviti dijadualkan buat masa ini.</div>}
       </section>
+
+      <TakwimHep />
 
       <section className="kontena pt-16">
         <TajukSeksyen ikon={Megaphone} tajuk="Papan Kenyataan" />

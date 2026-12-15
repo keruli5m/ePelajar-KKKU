@@ -1,5 +1,6 @@
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import { BORANG_DALAMAN } from '../../src/data/borangDalaman.js';
+import { LABEL_JENIS_HEP, SESI_TAKWIM_HEP, TAKWIM_HEP } from '../../src/data/takwimHep.js';
 import { BORANG, DIREKTORI, KOLEJ, PAUTAN, TARIKH_PENTING, TOPIK } from '../../src/data/portal.js';
 import { JADUAL_KELAS, SENARAI_KELAS, SESI_JADUAL, SESI_TAKWIM, TAKWIM } from '../../src/data/akademik.js';
 import { senaraiHebahan } from './hebahan.js';
@@ -25,6 +26,9 @@ const PENGETAHUAN = [
   `Hubungi HEP (En. Khairul) melalui Telegram sahaja: ${PAUTAN.telegramHep}`,
   `Sistem CCMS (keputusan peperiksaan): ${PAUTAN.ccms}`,
   `Borang Aduan Rasmi: ${PAUTAN.aduan}`,
+  '',
+  `TAKWIM UNIT PEMBANGUNAN PELAJAR (HEP) ${SESI_TAKWIM_HEP} — aktiviti pelajar, cuti umum Kedah & kalendar akademik (tertakluk perubahan):`,
+  ...TAKWIM_HEP.map((i) => `- ${i.tarikh} ${i.mula.slice(0, 4)}: ${i.aktiviti} [${LABEL_JENIS_HEP[i.jenis]}]`),
   '',
   'BORANG:',
   ...BORANG_DALAMAN.filter((d) => d.ditutup).map((d) => `- PENTING: ${d.tajuk} DITUTUP buat masa ini. ${d.ditutup}`),
